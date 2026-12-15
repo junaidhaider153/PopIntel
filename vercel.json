@@ -3,7 +3,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "excludeFiles": "{tests/**,notebooks/**,data/raw/**,data/processed/**,artifacts/**,.venv/**,src/popintel/ui/**,docs/templates/**,code.html,screen.png}"
+      "excludeFiles": "{tests/**,notebooks/**,data/raw/**,data/processed/**,artifacts/**,.venv/**,src/popintel/ui/**,code.html,screen.png}"
     }
   }
 }

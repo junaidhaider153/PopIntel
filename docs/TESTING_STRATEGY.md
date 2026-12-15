@@ -19,7 +19,7 @@
 ## 2. Mandatory Test Suites & Exact Assertions
 
 ### 2.1 Repo Consistency & Architecture Guard Tests (`tests/unit/test_repo_scaffold.py` & `test_ui_decoupling.py`)
-- Executes `scripts/check_consistency.py` verifying Python version alignment (`.python-version`, `pyproject.toml`, `AGENTS.md`, `TRD.md`), cutoff year (`2023`), embargo gap (`5`), and contiguous ADR numbering.
+- Executes `scripts/check_consistency.py` verifying Python version alignment (`.python-version`, `pyproject.toml`, `README.md`, `TRD.md`), cutoff year (`2023`), embargo gap (`5`), and contiguous ADR numbering.
 - AST import inspection across `src/popintel/ui/`: **FAILS** if any UI module imports `duckdb`, `sklearn`, `xgboost`, `lightgbm`, `shap`, or `popintel.db`.
 
 ### 2.2 Data Contracts & Governance (`tests/unit/test_data_contracts.py`)

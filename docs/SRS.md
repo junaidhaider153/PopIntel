@@ -87,7 +87,7 @@
 
 ## 3. Traceability Matrix
 
-Every requirement maps to a module, a verifying test and the ticket(s) in `docs/DEVELOPMENT_PLAN.md`. `check_consistency.py` fails if an ID is missing here or from the plan.
+Every requirement maps to a module and a verifying test/artifact. `check_consistency.py` fails if an ID is missing from the traceability matrix below.
 
 | ID | FR | Primary module(s) | Verifying test / artifact | Ticket |
 | :--- | :---: | :--- | :--- | :---: |

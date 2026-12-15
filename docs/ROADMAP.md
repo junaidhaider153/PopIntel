@@ -1,8 +1,8 @@
 # Development Roadmap — PopIntel
 
-**Version:** 1.3.1 | **Date:** 2026-12-14 | **Companion:** `docs/DEVELOPMENT_PLAN.md` (ticket-level steps, hour ranges, tiers)
+**Version:** 1.3.1 | **Date:** 2026-12-14
 
-> **Build order:** follow `docs/MVP_FAST_TRACK.md` (thin API + 3-screen UI pulled forward, ADR-013). Every phase ends with a mandatory **Exit Gate**; never start Phase N+1 until Phase N is green.
+> **Build order:** thin API + 3-screen UI pulled forward (ADR-013). Every phase ends with a mandatory **Exit Gate**; never start Phase N+1 until Phase N is green.
 
 **Objective:** a working, demoable, scientifically rigorous MVP built by one developer. Realistic effort is **~94–127 focused hours** for v0.1.0 (≈ 5 weeks at 20 h/week, ≈ 3 weeks at 40 h/week); a credible Demo 1 exists after **37–49 h**. Ranges include ~20% for data surprises.
 
@@ -42,7 +42,7 @@ Cut **strictly in this order** (never compromise data governance, embargo splits
 2. **Cut first:** RAG (T5.5): the agent still answers from deterministic tools; document the gap.
 3. **Cut second:** clustering + twins (T4.7) and the UN-variant cross-check (T2.6).
 4. **Cut third:** Docker Compose (T7.2); keep `pip install -e ".[all]"` + Makefile.
-5. **Stop at a tier:** Tier A (Demo 1) or Tier B (Science MVP) is a legitimate stopping point (`docs/DEVELOPMENT_PLAN.md` §1).
+5. **Stop at a tier:** Tier A (Demo 1) or Tier B (Science MVP) is a legitimate stopping point.
 6. **Never cut:** `<=2023` cutoff guard, 5-year embargo + calibration protocol, Persistence/Momentum honest benchmark, Leslie simulator, Numeric Claim Auditor, FastAPI + FastMCP dual interface.
 
 ---

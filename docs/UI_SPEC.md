@@ -1,6 +1,6 @@
 # UI Specification — Streamlit MVP (Thin API-Only Client)
 
-**Version:** 1.3.1 | **Date:** 2026-12-14 | **Rules:** `.agents/rules/ui-and-deploy.md` (API-only via httpx, provenance everywhere). Each screen ships in the slice that creates its endpoint.
+**Version:** 1.3.1 | **Date:** 2026-12-14 | **Rules:** Strict API-only client via `httpx`, provenance everywhere. Each screen ships in the slice that creates its endpoint.
 
 ## Global Requirements (every screen)
 - **Provenance strip:** year range, source badge (`UN WPP 2024`, `World Bank WDI`, `Leslie Cohort Sim`, `PopIntel ML`), `dataset_version`.

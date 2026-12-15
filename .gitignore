@@ -22,7 +22,7 @@ artifacts/*
 *.duckdb.wal
 .DS_Store
 
-# Antigravity: do NOT ignore .agents/ (rules/skills would stop loading). Keep local-only tweaks in .git/info/exclude.
+# Local env overrides (keep .env.example committed)
 .env.*
 !.env.example
 *.joblib

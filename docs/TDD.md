@@ -17,11 +17,6 @@
 
 ```text
 popintel/
-├── AGENTS.md                        # Always-on agent constitution (kept lean: Antigravity 24 KB/file, 20k-token always-on budget)
-├── ANTIGRAVITY_MASTER_PROMPT.md     # Index of skills + one-time session prompt + guardrail prompts
-├── .agents/
-│   ├── rules/                       # Flat *.md with frontmatter (ml-protocol, python-quality, ai-agent-grounding, ui-and-deploy)
-│   └── skills/<name>/SKILL.md       # /bootstrap, /phase-1-data-core ... /phase-6-release, /audit-leakage, /honest-metrics, /scope-guard, /docs-sync
 ├── configs/                         # sources.yaml, modeling.yaml, agent.yaml (executable source of truth)
 ├── sql/schema.sql                   # Canonical DuckDB / PostgreSQL-portable DDL
 ├── data/

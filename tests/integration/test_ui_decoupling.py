@@ -1,4 +1,4 @@
-"""AST decoupling guard for src/popintel/ui/ (T3.4 / .agents/rules/ui-and-deploy.md).
+"""AST decoupling guard for src/popintel/ui/ (API-only UI isolation).
 
 Fails CI if any Streamlit UI file imports DuckDB, ML libraries, raw CSV/tabular readers,
 or backend PopIntel packages (db, data, simulation, services, analytics, ml, config, api).

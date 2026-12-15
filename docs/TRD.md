@@ -7,7 +7,7 @@
 
 ## 1. Verified Technology Stack & Rationale
 
-Versions below were resolved together with `uv pip compile` on 2026-12-11 (see `docs/RESEARCH_AND_VERIFICATION.md`).
+Versions below were resolved together with `uv pip compile` on 2026-12-11 and pinned in `pyproject.toml`.
 
 | Layer | Technology | Version Window | Architectural Justification |
 | :--- | :--- | :--- | :--- |

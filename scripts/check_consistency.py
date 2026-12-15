@@ -1,8 +1,8 @@
-"""Repo consistency checker: configs/*.yaml are the executable source of truth (AGENTS.md).
+"""Repo consistency checker: configs/*.yaml are the executable source of truth.
 
 Verifies Python alignment, the 2023 observation cutoff, embargo/calibration fold arithmetic,
-backtest origins, SQL guards, Antigravity rules/skills validity, licence-banned terms, doc
-cross-references, requirement-ID traceability and docs-version sync.
+backtest origins, SQL guards, licence-banned terms, doc cross-references, requirement-ID
+traceability and docs-version sync.
 
 Run: python scripts/check_consistency.py
 """
@@ -21,9 +21,7 @@ errors: list[str] = []
 
 # Docs that may legitimately mention retired/banned tools (they describe the history of a decision).
 HISTORICAL = {
-    "RESEARCH_AND_VERIFICATION.md",
     "CHANGELOG.md",
-    "PROJECT_REVIEW_v1.3.md",
     "decision_log.md",
 }
 BANNED_TERMS = {
@@ -31,24 +29,8 @@ BANNED_TERMS = {
     r"(?i)pymupdf|\bfitz\b": "PyMuPDF is AGPL-3.0; use pypdf (ADR-021)",
     r"(?i)mlflow": "MLflow was dropped (ADR-015); use reports/experiments.csv + model_registry",
 }
-REQUIRED_SKILLS = [
-    "bootstrap",
-    "phase-1-data-core",
-    "phase-2-simulator",
-    "slice-2-api-ui",
-    "phase-3-ml-benchmark",
-    "phase-4-agent-auditor",
-    "phase-5-mcp-hardening",
-    "phase-6-release",
-    "audit-leakage",
-    "honest-metrics",
-    "scope-guard",
-    "docs-sync",
-]
 # Docs that may name excluded tools when stating the licence policy:
-LICENSE_NOTE_OK = {"TRD.md", "README.md", "ANTIGRAVITY_GUIDE.md", "AGENTS.md"}
-# Produced in Phase 6 from measured outputs:
-GENERATED_LATER = {"docs/MODEL_CARD.md", "docs/DATA_CARD.md"}
+LICENSE_NOTE_OK = {"TRD.md", "README.md", "MODEL_CARD.md", "DATA_CARD.md"}
 ID_RE = re.compile(r"\b(DATA|FEAT|FORE|MODEL|XAI|AGENT|API|UI|NFR)-(\d{2})\b")
 
 
@@ -68,20 +50,10 @@ def md_files() -> list[Path]:
     return sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".venv" not in p.parts)
 
 
-def split_frontmatter(text: str) -> tuple[dict[str, object], str] | None:
-    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
-    if not m:
-        return None
-    meta = yaml.safe_load(m.group(1)) or {}
-    return (meta if isinstance(meta, dict) else {}), m.group(2)
-
-
 def check_files() -> None:
     required = [
         "README.md",
-        "AGENTS.md",
         "CHANGELOG.md",
-        "ANTIGRAVITY_MASTER_PROMPT.md",
         "pyproject.toml",
         ".python-version",
         "Makefile",
@@ -89,16 +61,11 @@ def check_files() -> None:
         "configs/sources.yaml",
         "configs/modeling.yaml",
         "configs/agent.yaml",
-        ".agents/rules/ml-protocol.md",
-        ".agents/rules/python-quality.md",
-        ".agents/rules/ai-agent-grounding.md",
-        ".agents/rules/ui-and-deploy.md",
         "docs/PRD.md",
         "docs/TRD.md",
         "docs/TDD.md",
         "docs/SRS.md",
         "docs/ROADMAP.md",
-        "docs/DEVELOPMENT_PLAN.md",
         "docs/ARCHITECTURE.md",
         "docs/AI_AGENT_ARCHITECTURE.md",
         "docs/DATABASE_SCHEMA.md",
@@ -106,15 +73,11 @@ def check_files() -> None:
         "docs/UI_SPEC.md",
         "docs/TESTING_STRATEGY.md",
         "docs/DATA_GOVERNANCE_AND_LINEAGE.md",
+        "docs/MODEL_CARD.md",
+        "docs/DATA_CARD.md",
         "docs/decision_log.md",
-        "docs/MVP_FAST_TRACK.md",
-        "docs/ANTIGRAVITY_GUIDE.md",
-        "docs/PROJECT_REVIEW_v1.3.md",
-        "docs/RESEARCH_AND_VERIFICATION.md",
-        "docs/templates/MODEL_CARD.template.md",
-        "docs/templates/DATA_CARD.template.md",
+        "reports/ml_benchmark.md",
     ]
-    required += [f".agents/skills/{s}/SKILL.md" for s in REQUIRED_SKILLS]
     for f in required:
         if not (ROOT / f).exists():
             err(f"Missing required deliverable: {f}")
@@ -133,7 +96,7 @@ def check_python() -> None:
     pv = tuple(map(int, pyver.split(".")[:2]))
     if not (lo <= pv < hi):
         err(f".python-version ({pyver}) outside pyproject window ({req_py})")
-    for doc in ("AGENTS.md", "docs/TRD.md"):
+    for doc in ("README.md", "docs/TRD.md"):
         if f"3.{pv[1]}" not in read(doc):
             err(f"{doc} does not reference Python 3.{pv[1]}")
     deps = " ".join(pp["project"]["dependencies"])
@@ -300,65 +263,17 @@ def check_versions() -> str:
     return version
 
 
-def check_agent_files() -> None:
-    agents = ROOT / "AGENTS.md"
-    if agents.exists():
-        if agents.stat().st_size > 24_000:
-            err("AGENTS.md exceeds Antigravity's 24 KB per-rule-file limit")
-        if agents.read_text(encoding="utf-8").startswith("---"):
-            err("AGENTS.md must not have frontmatter (Antigravity treats it as always_on text)")
-    valid = {"always_on", "model_decision", "glob", "manual"}
-    for p in sorted((ROOT / ".agents" / "rules").glob("*.md")):
-        rel = p.relative_to(ROOT)
-        fm = split_frontmatter(p.read_text(encoding="utf-8"))
-        if fm is None:
-            err(f"{rel}: missing YAML frontmatter (Antigravity silently discards the rule)")
-            continue
-        meta, _ = fm
-        trig = meta.get("trigger")
-        if trig not in valid:
-            err(f"{rel}: invalid trigger {trig!r}; must be one of {sorted(valid)}")
-        if trig == "glob" and not meta.get("globs"):
-            err(f"{rel}: trigger 'glob' requires globs")
-        if trig == "model_decision" and not meta.get("description"):
-            err(f"{rel}: trigger 'model_decision' requires description")
-        if p.stat().st_size > 24_000:
-            err(f"{rel}: exceeds the 24 KB rule-file limit")
-    for d in sorted((ROOT / ".agents" / "skills").glob("*/")):
-        sk = d / "SKILL.md"
-        if not sk.exists():
-            err(f"{d.relative_to(ROOT)}: missing SKILL.md")
-            continue
-        fm = split_frontmatter(sk.read_text(encoding="utf-8"))
-        rel = sk.relative_to(ROOT)
-        if fm is None:
-            err(f"{rel}: missing frontmatter")
-            continue
-        meta, body = fm
-        if meta.get("name") != d.name:
-            err(f"{rel}: frontmatter name must equal folder name '{d.name}'")
-        desc = str(meta.get("description", ""))
-        if not desc or len(desc) > 1024:
-            err(f"{rel}: description missing or > 1024 chars")
-        if len(str(meta.get("name", ""))) > 64 or body.count("\n") > 500:
-            err(f"{rel}: name > 64 chars or body > 500 lines")
-
-
 def check_references() -> None:
     path_re = re.compile(r"`((?:docs|configs|scripts|sql)/[A-Za-z0-9_./-]+\.(?:md|yaml|py|sql))`")
-    skill_re = re.compile(r"\.agents/skills/([a-z0-9-]+)")
     for p in md_files():
         if p.name in HISTORICAL:
             continue
         txt = p.read_text(encoding="utf-8")
         for ref in sorted(set(path_re.findall(txt))):
-            if "*" in ref or "{" in ref or ref in GENERATED_LATER:
+            if "*" in ref or "{" in ref:
                 continue
             if not (ROOT / ref).exists():
                 err(f"{p.relative_to(ROOT)} references missing file {ref}")
-        for sk in sorted(set(skill_re.findall(txt))):
-            if not (ROOT / ".agents" / "skills" / sk).exists():
-                err(f"{p.relative_to(ROOT)} references missing skill {sk}")
     prd = read("docs/PRD.md")
     frs = sorted({int(x) for x in re.findall(r"FR-(\d+)", prd)})
     if frs and f"FR-01`–`FR-{frs[-1]:02d}" not in read("README.md"):
@@ -373,15 +288,12 @@ def check_requirements() -> None:
         err("No requirement IDs found in docs/SRS.md")
         return
     trace = srs.split("## 3.", 1)[1] if "## 3." in srs else ""
-    plan = read("docs/DEVELOPMENT_PLAN.md")
     for rid in sorted(defined):
         if rid not in trace:
             err(f"{rid} missing from the SRS traceability matrix (section 3)")
-        if rid not in plan:
-            err(f"{rid} not covered by any ticket in docs/DEVELOPMENT_PLAN.md")
     scan = [*md_files(), *(ROOT / "configs").glob("*.yaml")]
     for p in scan:
-        if p.name in {"SRS.md", "CHANGELOG.md", "PROJECT_REVIEW_v1.3.md"}:
+        if p.name in {"SRS.md", "CHANGELOG.md"}:
             continue
         for m in ID_RE.finditer(p.read_text(encoding="utf-8")):
             rid = f"{m.group(1)}-{m.group(2)}"
@@ -397,7 +309,6 @@ def main() -> int:
     n_adrs = check_adrs()
     check_text_hygiene()
     version = check_versions()
-    check_agent_files()
     check_references()
     check_requirements()
     if errors:
@@ -407,7 +318,7 @@ def main() -> int:
         return 1
     print(
         f"CONSISTENCY CHECK PASSED: docs v{version}, cutoff={cutoff}, embargo={embargo}y, "
-        f"{n_adrs} contiguous ADRs, {len(REQUIRED_SKILLS)} skills."
+        f"{n_adrs} contiguous ADRs."
     )
     return 0
 

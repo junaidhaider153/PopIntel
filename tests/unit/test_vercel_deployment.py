@@ -219,7 +219,6 @@ def test_vercel_json_contract_and_exclusions() -> None:
         "artifacts/**",
         ".venv/**",
         "src/popintel/ui/**",
-        "docs/templates/**",
     ):
         assert required_pattern in exclude_glob, f"Missing excludeFiles pattern: {required_pattern}"
 

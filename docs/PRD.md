@@ -1,9 +1,9 @@
 # Product Requirements Document (PRD) — PopIntel
 
 **Product Name:** PopIntel — AI-Powered Country Population Intelligence System  
-**Document Version:** 1.3.1 | **Date:** 2026-12-14 | **Status:** Development-ready (solo developer, Antigravity)  
+**Document Version:** 1.3.1 | **Date:** 2026-12-14 | **Status:** Released (`v0.1.0`)  
 **Owner:** Junaid Haider (AI/ML Intern, InvoZone)  
-**Companion Docs:** `docs/TRD.md`, `docs/TDD.md`, `docs/SRS.md`, `docs/ROADMAP.md`, `docs/DEVELOPMENT_PLAN.md`, `docs/AI_AGENT_ARCHITECTURE.md`
+**Companion Docs:** `docs/TRD.md`, `docs/TDD.md`, `docs/SRS.md`, `docs/ROADMAP.md`, `docs/AI_AGENT_ARCHITECTURE.md`
 
 ---
 
@@ -73,7 +73,7 @@ Demographic dynamics—fertility decline, population aging, youth bulges, migrat
 
 ## 5. Delivery Constraints & Assumptions (Solo Developer)
 
-- **One developer, AI-assisted (Google Antigravity).** Scope is organised in tiers (`docs/DEVELOPMENT_PLAN.md` §1): A Demo 1 (37–49 h), B Science MVP (60–79 h), C AI MVP (86–115 h), D Release (94–127 h). Each tier is a legitimate stopping point.
+- **Solo-maintainable architecture.** Scope is organised in progressive release tiers (`docs/ROADMAP.md`): A Demo 1, B Science MVP, C AI MVP, D Release. Each tier is a valid stopping point.
 - **Zero paid services required.** Local Ollama is the default LLM; cloud providers are optional and safe because of the claim auditor.
 - **Out of scope for v0.1.0 (deferred, ADR-015):** multi-agency disagreement (`FR-09`), standalone classifier zoo, Next.js UI, auth on `/mcp`, true real-time (vintage) evaluation.
 - **Self-set decisions (`T0.3`, 5 minutes):** pick your target tier (A–D) and a finish date, and whether to use local Ollama or a cloud key in Phase 4. No external approvals are required.
