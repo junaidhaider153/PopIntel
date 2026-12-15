@@ -1,0 +1,322 @@
+{
+  "provider": "gemini",
+  "model_name": "gemini-3.5-flash-lite",
+  "executed_at_utc": "2026-12-14T20:18:51.322490Z",
+  "min_schema_valid_rate": 0.9,
+  "delay_seconds": 8.0,
+  "winning_output_mode": "tool",
+  "passes_spike_gate": true,
+  "modes": [
+    {
+      "output_mode": "tool",
+      "total_prompts": 10,
+      "transport_error_count": 1,
+      "evaluable_prompts": 9,
+      "schema_valid_count": 9,
+      "schema_valid_rate": 0.9,
+      "schema_valid_rate_evaluable": 1.0,
+      "first_pass_audit_count": 4,
+      "first_pass_audit_rate": 0.4,
+      "p50_ms": 8627.77,
+      "p95_ms": 18133.07,
+      "meets_min_schema_valid_rate": true,
+      "results": [
+        {
+          "prompt_id": "p01_profile_pak_2023",
+          "category": "country_profile",
+          "output_mode": "tool",
+          "schema_valid": false,
+          "first_pass_audit_passed": false,
+          "error_category": "transport_or_api",
+          "error_message": "ModelUnavailableError: status_code: 503, model_name: gemini-3.5-flash-lite, body: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'statu",
+          "tool_calls_count": 0,
+          "latency_ms": 1450.86,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p02_compare_pak_jpn",
+          "category": "compare_countries",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 3,
+          "latency_ms": 17916.73,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p03_momentum_pak_30y",
+          "category": "demographic_momentum",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 2,
+          "latency_ms": 10552.53,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "stage_a_path_error",
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p04_sim_jpn_2053",
+          "category": "cohort_simulation",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 2918.97,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p05_ml_predict_pak_2018",
+          "category": "ml_prediction",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 11825.84,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p06_twins_pak_2023",
+          "category": "demographic_twins",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 18310.07,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p07_trends_ind_tfr",
+          "category": "country_trends",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 3791.42,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p08_ml_benchmarks",
+          "category": "ml_benchmarks",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 9274.8,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "provenance_missing_key_figures",
+            "stage_a_year_mismatch",
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p09_unknown_country_abstain",
+          "category": "unknown_country_abstention",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 2,
+          "latency_ms": 5811.67,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p10_compare_nga_deu",
+          "category": "compare_countries",
+          "output_mode": "tool",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 7980.75,
+          "attempts": 1,
+          "audit_violation_codes": []
+        }
+      ]
+    },
+    {
+      "output_mode": "prompted",
+      "total_prompts": 10,
+      "transport_error_count": 4,
+      "evaluable_prompts": 6,
+      "schema_valid_count": 6,
+      "schema_valid_rate": 0.6,
+      "schema_valid_rate_evaluable": 1.0,
+      "first_pass_audit_count": 4,
+      "first_pass_audit_rate": 0.4,
+      "p50_ms": 6836.87,
+      "p95_ms": 13815.58,
+      "meets_min_schema_valid_rate": false,
+      "results": [
+        {
+          "prompt_id": "p01_profile_pak_2023",
+          "category": "country_profile",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 6246.44,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p02_compare_pak_jpn",
+          "category": "compare_countries",
+          "output_mode": "prompted",
+          "schema_valid": false,
+          "first_pass_audit_passed": false,
+          "error_category": "transport_or_api",
+          "error_message": "ModelUnavailableError: status_code: 503, model_name: gemini-3.5-flash-lite, body: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'statu",
+          "tool_calls_count": 1,
+          "latency_ms": 4886.75,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p03_momentum_pak_30y",
+          "category": "demographic_momentum",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 7486.55,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p04_sim_jpn_2053",
+          "category": "cohort_simulation",
+          "output_mode": "prompted",
+          "schema_valid": false,
+          "first_pass_audit_passed": false,
+          "error_category": "transport_or_api",
+          "error_message": "ModelUnavailableError: status_code: 503, model_name: gemini-3.5-flash-lite, body: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'statu",
+          "tool_calls_count": 1,
+          "latency_ms": 7427.3,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p05_ml_predict_pak_2018",
+          "category": "ml_prediction",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 11444.35,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p06_twins_pak_2023",
+          "category": "demographic_twins",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 15488.52,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p07_trends_ind_tfr",
+          "category": "country_trends",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": true,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 2780.36,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p08_ml_benchmarks",
+          "category": "ml_benchmarks",
+          "output_mode": "prompted",
+          "schema_valid": true,
+          "first_pass_audit_passed": false,
+          "error_category": "none",
+          "error_message": null,
+          "tool_calls_count": 1,
+          "latency_ms": 4397.03,
+          "attempts": 1,
+          "audit_violation_codes": [
+            "provenance_missing_key_figures",
+            "stage_a_year_mismatch",
+            "stage_b_unverified_number"
+          ]
+        },
+        {
+          "prompt_id": "p09_unknown_country_abstain",
+          "category": "unknown_country_abstention",
+          "output_mode": "prompted",
+          "schema_valid": false,
+          "first_pass_audit_passed": false,
+          "error_category": "transport_or_api",
+          "error_message": "ModelUnavailableError: status_code: 503, model_name: gemini-3.5-flash-lite, body: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'statu",
+          "tool_calls_count": 1,
+          "latency_ms": 11770.87,
+          "attempts": 1,
+          "audit_violation_codes": []
+        },
+        {
+          "prompt_id": "p10_compare_nga_deu",
+          "category": "compare_countries",
+          "output_mode": "prompted",
+          "schema_valid": false,
+          "first_pass_audit_passed": false,
+          "error_category": "transport_or_api",
+          "error_message": "ModelUnavailableError: status_code: 503, model_name: gemini-3.5-flash-lite, body: {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'statu",
+          "tool_calls_count": 1,
+          "latency_ms": 3269.83,
+          "attempts": 1,
+          "audit_violation_codes": []
+        }
+      ]
+    }
+  ]
+}

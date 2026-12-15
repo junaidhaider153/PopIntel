@@ -1,0 +1,446 @@
+{
+  "generated_at_utc": "2026-12-15T10:51:20.243980+00:00",
+  "schema_meta": {
+    "built_at_utc": "2026-12-14T08:32:45.512076+00:00",
+    "dataset_version": "2026.12",
+    "ingest_mode": "full",
+    "rag_embedder_name": "BAAI/bge-small-en-v1.5",
+    "schema_version": "1.3"
+  },
+  "sources": [
+    {
+      "source_id": "un_wpp_2024",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "dataset_name": "World Population Prospects 2024",
+      "release_version": "World Population Prospects 2024 (including Jan 2026 rev.1 Togo interim update)",
+      "license": "CC BY 3.0 IGO",
+      "file_sha256": "4d98535fb50ee32634bfe78a92dc2dd6dae508735e138eca2c688763163844ac",
+      "notes": "Togo Jan 2026 interim update overlaid on count tables (demo=True, pop_single_age=True); rate tables (ASFR, life tables) not overlaid."
+    },
+    {
+      "source_id": "world_bank_wdi",
+      "publisher": "World Bank Group",
+      "dataset_name": "World Development Indicators (API v2)",
+      "release_version": "2026.12",
+      "license": "CC BY 4.0",
+      "file_sha256": null,
+      "notes": "World Bank WDI API v2; aggregates filtered via region.id != 'NA' and region.value != 'Aggregates'; historical cutoff <= 2023."
+    }
+  ],
+  "country_coverage": {
+    "total_countries": 237,
+    "sovereign_countries": 200,
+    "non_sovereign_entities": 37,
+    "regions": {
+      "Africa": 58,
+      "Asia": 51,
+      "Europe": 50,
+      "Latin America and the Caribbean": 50,
+      "Northern America": 5,
+      "Oceania": 23
+    },
+    "namibia_iso2_preserved": true
+  },
+  "demographics": {
+    "total_rows": 774267,
+    "year_min": 1950,
+    "year_max": 2100,
+    "estimated_max_year": 2023,
+    "projected_min_year": 2024,
+    "projected_max_year": 2100,
+    "observation_type_counts": {
+      "estimated": 298146,
+      "observed": 165888,
+      "projected": 310233
+    },
+    "indicators": [
+      {
+        "indicator_id": "births",
+        "source_id": "un_wpp_2024",
+        "domain": "fertility",
+        "unit": "persons",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "crude_birth_rate",
+        "source_id": "un_wpp_2024",
+        "domain": "fertility",
+        "unit": "per_1000_population",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "crude_death_rate",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "per_1000_population",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "deaths",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "persons",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "gdp_growth_annual_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "economy",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 2816,
+        "missing_rate": 0.203704
+      },
+      {
+        "indicator_id": "gdp_per_capita_ppp_const",
+        "source_id": "world_bank_wdi",
+        "domain": "economy",
+        "unit": "constant_2021_intl_usd",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 7227,
+        "missing_rate": 0.522786
+      },
+      {
+        "indicator_id": "health_exp_per_capita_usd",
+        "source_id": "world_bank_wdi",
+        "domain": "health",
+        "unit": "current_usd",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 9287,
+        "missing_rate": 0.671803
+      },
+      {
+        "indicator_id": "infant_mortality_per_1000",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "per_1000_live_births",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "labor_force_participation_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "economy",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 7504,
+        "missing_rate": 0.542824
+      },
+      {
+        "indicator_id": "life_expectancy_both",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "years",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "life_expectancy_female",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "years",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "life_expectancy_male",
+        "source_id": "un_wpp_2024",
+        "domain": "mortality",
+        "unit": "years",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "maternal_mortality_per_100k",
+        "source_id": "world_bank_wdi",
+        "domain": "health",
+        "unit": "per_100k_live_births",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 6258,
+        "missing_rate": 0.452691
+      },
+      {
+        "indicator_id": "median_age",
+        "source_id": "un_wpp_2024",
+        "domain": "age_structure",
+        "unit": "years",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "net_migrants",
+        "source_id": "un_wpp_2024",
+        "domain": "migration",
+        "unit": "persons",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "net_migration_rate_per_1000",
+        "source_id": "un_wpp_2024",
+        "domain": "migration",
+        "unit": "per_1000_population",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "nrr",
+        "source_id": "un_wpp_2024",
+        "domain": "fertility",
+        "unit": "daughters_per_woman",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "population_jan1",
+        "source_id": "un_wpp_2024",
+        "domain": "population",
+        "unit": "persons",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "population_july1",
+        "source_id": "un_wpp_2024",
+        "domain": "population",
+        "unit": "persons",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "secondary_enrollment_gross_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "education",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 7662,
+        "missing_rate": 0.554253
+      },
+      {
+        "indicator_id": "srb",
+        "source_id": "un_wpp_2024",
+        "domain": "fertility",
+        "unit": "male_per_100_female_births",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "tfr",
+        "source_id": "un_wpp_2024",
+        "domain": "fertility",
+        "unit": "births_per_woman",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "un_pop_growth_rate_pct",
+        "source_id": "un_wpp_2024",
+        "domain": "population",
+        "unit": "percent",
+        "country_count": 237,
+        "year_min": 1950,
+        "year_max": 2100,
+        "total_rows": 35787,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "under5_mortality_per_1000",
+        "source_id": "world_bank_wdi",
+        "domain": "health",
+        "unit": "per_1000_live_births",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 2159,
+        "missing_rate": 0.156178
+      },
+      {
+        "indicator_id": "unemployment_rate_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "economy",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 7690,
+        "missing_rate": 0.556279
+      },
+      {
+        "indicator_id": "urban_population_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "urbanization",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 0,
+        "missing_rate": 0.0
+      },
+      {
+        "indicator_id": "wb_population_total",
+        "source_id": "world_bank_wdi",
+        "domain": "population_crosscheck",
+        "unit": "persons",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 30,
+        "missing_rate": 0.00217
+      },
+      {
+        "indicator_id": "wb_tfr",
+        "source_id": "world_bank_wdi",
+        "domain": "fertility_crosscheck",
+        "unit": "births_per_woman",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 32,
+        "missing_rate": 0.002315
+      },
+      {
+        "indicator_id": "youth_literacy_rate_pct",
+        "source_id": "world_bank_wdi",
+        "domain": "education",
+        "unit": "percent",
+        "country_count": 216,
+        "year_min": 1960,
+        "year_max": 2023,
+        "total_rows": 13824,
+        "missing_rows": 12583,
+        "missing_rate": 0.910229
+      }
+    ]
+  },
+  "cohorts": {
+    "total_rows": 7228974,
+    "country_count": 237,
+    "year_min": 1950,
+    "year_max": 2100,
+    "age_min": 0,
+    "age_max": 100,
+    "sexes": [
+      "F",
+      "M"
+    ],
+    "observation_type_counts": {
+      "estimated": 3542676,
+      "projected": 3686298
+    },
+    "pyramid_vs_indicator_compared_country_years": 35787,
+    "pyramid_vs_indicator_max_abs_diff_persons": 1.1920928955078125e-7,
+    "pyramid_vs_indicator_max_rel_diff": 1.1368281330561766e-16
+  },
+  "accounting_identity": {
+    "max_estimated_identity_year": 2022,
+    "checked_country_years": 17301,
+    "max_abs_residual_persons": 4862.0,
+    "max_residual_pct_of_pop": 4.329004329004329
+  },
+  "indicator_lineage": [
+    {
+      "indicator_id": "wb_population_total",
+      "upstream_source_id": "un_wpp_2024",
+      "relationship_type": "republished",
+      "notes": "World Bank WDI series SP.POP.TOTL republishes/derives from un_wpp_2024; do not treat as independent corroboration."
+    },
+    {
+      "indicator_id": "wb_tfr",
+      "upstream_source_id": "un_wpp_2024",
+      "relationship_type": "republished",
+      "notes": "World Bank WDI series SP.DYN.TFRT.IN republishes/derives from un_wpp_2024; do not treat as independent corroboration."
+    }
+  ]
+}

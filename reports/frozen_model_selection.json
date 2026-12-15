@@ -1,0 +1,2032 @@
+{
+  "selection_id": "tune_20261214T151013Z_9d0a05",
+  "created_at_utc": "2026-12-14T15:11:53.233244+00:00",
+  "git_commit": "uncommitted",
+  "dataset_version": "2026.12",
+  "target_name": "annualized_5y_growth_pct",
+  "horizon_years": 5,
+  "tuning_folds": [
+    "fold_1",
+    "fold_2"
+  ],
+  "sealed_holdout_fold": "fold_3_holdout",
+  "selection_metric": "mae_pp",
+  "selected_hyperparams": {
+    "ridge_regression": {
+      "alpha": 500.0
+    },
+    "random_forest_regressor": {
+      "n_estimators": 200,
+      "max_depth": 8,
+      "min_samples_leaf": 5
+    },
+    "lightgbm_regressor": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20
+    },
+    "xgboost_regressor": {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "max_depth": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    }
+  },
+  "mean_tuning_mae_by_candidate": {
+    "persistence_baseline": 0.454137,
+    "demographic_momentum_baseline": 0.350897,
+    "ridge_regression": 0.351814,
+    "random_forest_regressor": 0.441983,
+    "lightgbm_regressor": 0.38757,
+    "xgboost_regressor": 0.37047
+  },
+  "best_overall_candidate": "demographic_momentum_baseline",
+  "headline_ml_model_family": "ridge_regression",
+  "best_tree_model_family": "xgboost_regressor",
+  "tuning_fold_results": [
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "persistence_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 0.0,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.43812,
+        "rmse_pp": 0.928439,
+        "bias_pp": 0.092107,
+        "r2": 0.643532,
+        "rel_mae_vs_persistence": 1.0,
+        "implied_pop_mae_persons": 465185.58,
+        "implied_pop_mape_pct": 2.162534,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.43812,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": 0.0,
+          "diff_ci_low": 0.0,
+          "diff_ci_high": 0.0,
+          "rel_mae_vs_persistence": 1.0,
+          "rel_mae_ci_low": 1.0,
+          "rel_mae_ci_high": 1.0,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 2.024379,
+          "abs_error_pp": 5.541891,
+          "signed_error_pp": -5.541891,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.898394,
+          "y_pred_pp": 12.932167,
+          "abs_error_pp": 5.033772,
+          "signed_error_pp": 5.033772,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 2.479556,
+          "y_pred_pp": 6.862032,
+          "abs_error_pp": 4.382476,
+          "signed_error_pp": 4.382476,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.865135,
+          "y_pred_pp": 4.040355,
+          "abs_error_pp": 3.17522,
+          "signed_error_pp": 3.17522,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "ARE",
+          "country_name": "United Arab Emirates",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.9322,
+          "y_pred_pp": 8.096867,
+          "abs_error_pp": 3.164667,
+          "signed_error_pp": 3.164667,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRQ",
+          "country_name": "Iraq",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.008177,
+          "y_pred_pp": 1.417647,
+          "abs_error_pp": 2.59053,
+          "signed_error_pp": -2.59053,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 1.950259,
+          "y_pred_pp": 3.986978,
+          "abs_error_pp": 2.036719,
+          "signed_error_pp": 2.036719,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 2.092318,
+          "abs_error_pp": 1.875072,
+          "signed_error_pp": 1.875072,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRL",
+          "country_name": "Ireland",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.69838,
+          "y_pred_pp": 2.370555,
+          "abs_error_pp": 1.672175,
+          "signed_error_pp": 1.672175,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.523189,
+          "y_pred_pp": 2.123933,
+          "abs_error_pp": 1.600743,
+          "signed_error_pp": 1.600743,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "demographic_momentum_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 2.0846,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.335365,
+        "rmse_pp": 0.733947,
+        "bias_pp": 0.033933,
+        "r2": 0.777237,
+        "rel_mae_vs_persistence": 0.765464,
+        "implied_pop_mae_persons": 312019.2,
+        "implied_pop_mape_pct": 1.640551,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.335365,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": -0.102755,
+          "diff_ci_low": -0.152403,
+          "diff_ci_high": -0.057976,
+          "rel_mae_vs_persistence": 0.765464,
+          "rel_mae_ci_low": 0.68168,
+          "rel_mae_ci_high": 0.845085,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 2.274219,
+          "abs_error_pp": 5.292051,
+          "signed_error_pp": -5.292051,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 2.479556,
+          "y_pred_pp": 5.423754,
+          "abs_error_pp": 2.944198,
+          "signed_error_pp": 2.944198,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.865135,
+          "y_pred_pp": 3.668494,
+          "abs_error_pp": 2.803359,
+          "signed_error_pp": 2.803359,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRQ",
+          "country_name": "Iraq",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.008177,
+          "y_pred_pp": 1.695886,
+          "abs_error_pp": 2.312291,
+          "signed_error_pp": -2.312291,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.898394,
+          "y_pred_pp": 10.071559,
+          "abs_error_pp": 2.173164,
+          "signed_error_pp": 2.173164,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 1.950259,
+          "y_pred_pp": 3.971336,
+          "abs_error_pp": 2.021077,
+          "signed_error_pp": 2.021077,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "ARE",
+          "country_name": "United Arab Emirates",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.9322,
+          "y_pred_pp": 6.871929,
+          "abs_error_pp": 1.939729,
+          "signed_error_pp": 1.939729,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 2.064048,
+          "abs_error_pp": 1.846802,
+          "signed_error_pp": 1.846802,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.523189,
+          "y_pred_pp": 2.2167,
+          "abs_error_pp": 1.693511,
+          "signed_error_pp": 1.693511,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRL",
+          "country_name": "Ireland",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.69838,
+          "y_pred_pp": 2.368626,
+          "abs_error_pp": 1.670246,
+          "signed_error_pp": 1.670246,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "persistence_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 0.0,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.470154,
+        "rmse_pp": 0.939199,
+        "bias_pp": 0.125943,
+        "r2": 0.590042,
+        "rel_mae_vs_persistence": 1.0,
+        "implied_pop_mae_persons": 616059.17,
+        "implied_pop_mape_pct": 2.362686,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.470154,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": 0.0,
+          "diff_ci_low": 0.0,
+          "diff_ci_high": 0.0,
+          "rel_mae_vs_persistence": 1.0,
+          "rel_mae_ci_low": 1.0,
+          "rel_mae_ci_high": 1.0,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.467399,
+        "rmse_pp": 0.939445,
+        "bias_pp": 0.120981,
+        "r2": 0.551167,
+        "rel_mae_vs_persistence": 1.0,
+        "implied_pop_mae_persons": 619256.49,
+        "implied_pop_mape_pct": 2.350419,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.467399,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": 0.0,
+          "diff_ci_low": 0.0,
+          "diff_ci_high": 0.0,
+          "rel_mae_vs_persistence": 1.0,
+          "rel_mae_ci_low": 1.0,
+          "rel_mae_ci_high": 1.0,
+          "beats_persistence_significantly": false
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 4.997412,
+          "abs_error_pp": 6.920611,
+          "signed_error_pp": 6.920611,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 1.950259,
+          "abs_error_pp": 4.403208,
+          "signed_error_pp": -4.403208,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": 0.865135,
+          "abs_error_pp": 3.986115,
+          "signed_error_pp": 3.986115,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.148599,
+          "y_pred_pp": 7.56627,
+          "abs_error_pp": 3.417671,
+          "signed_error_pp": 3.417671,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SOM",
+          "country_name": "Somalia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 3.731467,
+          "y_pred_pp": 1.870222,
+          "abs_error_pp": 1.861245,
+          "signed_error_pp": -1.861245,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BDI",
+          "country_name": "Burundi",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.574056,
+          "y_pred_pp": 4.290645,
+          "abs_error_pp": 1.716589,
+          "signed_error_pp": 1.716589,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.123238,
+          "y_pred_pp": 3.828757,
+          "abs_error_pp": 1.705519,
+          "signed_error_pp": 1.705519,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SGP",
+          "country_name": "Singapore",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.970036,
+          "y_pred_pp": 2.588426,
+          "abs_error_pp": 1.61839,
+          "signed_error_pp": 1.61839,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.479556,
+          "abs_error_pp": 1.581399,
+          "signed_error_pp": -1.581399,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.281363,
+          "y_pred_pp": 5.849107,
+          "abs_error_pp": 1.567744,
+          "signed_error_pp": 1.567744,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "demographic_momentum_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 2.1106,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.366429,
+        "rmse_pp": 0.754177,
+        "bias_pp": 0.004571,
+        "r2": 0.735655,
+        "rel_mae_vs_persistence": 0.77938,
+        "implied_pop_mae_persons": 403182.91,
+        "implied_pop_mape_pct": 1.829133,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.366429,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": -0.103725,
+          "diff_ci_low": -0.156225,
+          "diff_ci_high": -0.055125,
+          "rel_mae_vs_persistence": 0.77938,
+          "rel_mae_ci_low": 0.703368,
+          "rel_mae_ci_high": 0.867582,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.361067,
+        "rmse_pp": 0.750435,
+        "bias_pp": 0.012311,
+        "r2": 0.713603,
+        "rel_mae_vs_persistence": 0.772501,
+        "implied_pop_mae_persons": 404801.22,
+        "implied_pop_mape_pct": 1.805626,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.361067,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": -0.106333,
+          "diff_ci_low": -0.159181,
+          "diff_ci_high": -0.055062,
+          "rel_mae_vs_persistence": 0.772501,
+          "rel_mae_ci_low": 0.692231,
+          "rel_mae_ci_high": 0.859223,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 4.227841,
+          "abs_error_pp": 6.15104,
+          "signed_error_pp": 6.15104,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 3.384479,
+          "abs_error_pp": 2.968988,
+          "signed_error_pp": -2.968988,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.148599,
+          "y_pred_pp": 6.688908,
+          "abs_error_pp": 2.540309,
+          "signed_error_pp": 2.540309,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.104281,
+          "abs_error_pp": 1.956674,
+          "signed_error_pp": -1.956674,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.627123,
+          "y_pred_pp": 4.422934,
+          "abs_error_pp": 1.795811,
+          "signed_error_pp": 1.795811,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 1.731586,
+          "y_pred_pp": -0.035101,
+          "abs_error_pp": 1.766687,
+          "signed_error_pp": -1.766687,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": -1.508507,
+          "abs_error_pp": 1.612473,
+          "signed_error_pp": 1.612473,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.123238,
+          "y_pred_pp": 3.501336,
+          "abs_error_pp": 1.378098,
+          "signed_error_pp": 1.378098,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BDI",
+          "country_name": "Burundi",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.574056,
+          "y_pred_pp": 3.843495,
+          "abs_error_pp": 1.269439,
+          "signed_error_pp": 1.269439,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.99851,
+          "y_pred_pp": 5.795606,
+          "abs_error_pp": 1.202903,
+          "signed_error_pp": -1.202903,
+          "known_shock_flags": [
+            "gulf_migration_booms"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "ridge_regression",
+      "hyperparams": {
+        "alpha": 500.0
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 0.0573,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.343907,
+        "rmse_pp": 0.694389,
+        "bias_pp": -0.020609,
+        "r2": 0.800603,
+        "rel_mae_vs_persistence": 0.784962,
+        "implied_pop_mae_persons": 298051.26,
+        "implied_pop_mape_pct": 1.669384,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.343907,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": -0.094212,
+          "diff_ci_low": -0.194251,
+          "diff_ci_high": -0.005017,
+          "rel_mae_vs_persistence": 0.784962,
+          "rel_mae_ci_low": 0.621693,
+          "rel_mae_ci_high": 0.986088,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 1.85925,
+          "abs_error_pp": 5.70702,
+          "signed_error_pp": -5.70702,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 5.849107,
+          "y_pred_pp": 3.031739,
+          "abs_error_pp": 2.817368,
+          "signed_error_pp": -2.817368,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.523189,
+          "y_pred_pp": 2.436977,
+          "abs_error_pp": 1.913788,
+          "signed_error_pp": 1.913788,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.865135,
+          "y_pred_pp": 2.636714,
+          "abs_error_pp": 1.771579,
+          "signed_error_pp": 1.771579,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 1.835432,
+          "abs_error_pp": 1.618186,
+          "signed_error_pp": 1.618186,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 2.479556,
+          "y_pred_pp": 4.092586,
+          "abs_error_pp": 1.61303,
+          "signed_error_pp": 1.61303,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.997412,
+          "y_pred_pp": 3.569307,
+          "abs_error_pp": 1.428105,
+          "signed_error_pp": -1.428105,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRQ",
+          "country_name": "Iraq",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.008177,
+          "y_pred_pp": 2.600963,
+          "abs_error_pp": 1.407214,
+          "signed_error_pp": -1.407214,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SOM",
+          "country_name": "Somalia",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 1.870222,
+          "y_pred_pp": 3.259529,
+          "abs_error_pp": 1.389307,
+          "signed_error_pp": 1.389307,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 1.950259,
+          "y_pred_pp": 3.255445,
+          "abs_error_pp": 1.305187,
+          "signed_error_pp": 1.305187,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "ridge_regression",
+      "hyperparams": {
+        "alpha": 500.0
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 0.0683,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.359721,
+        "rmse_pp": 0.661429,
+        "bias_pp": -0.020218,
+        "r2": 0.796675,
+        "rel_mae_vs_persistence": 0.765113,
+        "implied_pop_mae_persons": 462565.33,
+        "implied_pop_mape_pct": 1.789944,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.359721,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": -0.110433,
+          "diff_ci_low": -0.186272,
+          "diff_ci_high": -0.041858,
+          "rel_mae_vs_persistence": 0.765113,
+          "rel_mae_ci_low": 0.660377,
+          "rel_mae_ci_high": 0.893752,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.349904,
+        "rmse_pp": 0.64604,
+        "bias_pp": -0.008226,
+        "r2": 0.787743,
+        "rel_mae_vs_persistence": 0.74862,
+        "implied_pop_mae_persons": 464030.93,
+        "implied_pop_mape_pct": 1.746738,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.349904,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": -0.117495,
+          "diff_ci_low": -0.188014,
+          "diff_ci_high": -0.052243,
+          "rel_mae_vs_persistence": 0.74862,
+          "rel_mae_ci_low": 0.650896,
+          "rel_mae_ci_high": 0.862885,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 3.264108,
+          "abs_error_pp": 5.187307,
+          "signed_error_pp": 5.187307,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 3.79849,
+          "abs_error_pp": 2.554977,
+          "signed_error_pp": -2.554977,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": -0.630631,
+          "abs_error_pp": 2.490349,
+          "signed_error_pp": 2.490349,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.99851,
+          "y_pred_pp": 5.107416,
+          "abs_error_pp": 1.891094,
+          "signed_error_pp": -1.891094,
+          "known_shock_flags": [
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.627123,
+          "y_pred_pp": 4.510543,
+          "abs_error_pp": 1.88342,
+          "signed_error_pp": 1.88342,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.493036,
+          "abs_error_pp": 1.567919,
+          "signed_error_pp": -1.567919,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "NZL",
+          "country_name": "New Zealand",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 1.884277,
+          "y_pred_pp": 0.677646,
+          "abs_error_pp": 1.20663,
+          "signed_error_pp": -1.20663,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "VEN",
+          "country_name": "Venezuela (Bolivarian Republic of)",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.393767,
+          "y_pred_pp": 1.33004,
+          "abs_error_pp": 0.936273,
+          "signed_error_pp": 0.936273,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.123238,
+          "y_pred_pp": 2.952668,
+          "abs_error_pp": 0.82943,
+          "signed_error_pp": 0.82943,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.850064,
+          "y_pred_pp": 1.661038,
+          "abs_error_pp": 0.810974,
+          "signed_error_pp": 0.810974,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "random_forest_regressor",
+      "hyperparams": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 5.9643,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.481038,
+        "rmse_pp": 1.143596,
+        "bias_pp": -0.176746,
+        "r2": 0.459173,
+        "rel_mae_vs_persistence": 1.097959,
+        "implied_pop_mae_persons": 503224.48,
+        "implied_pop_mape_pct": 2.255328,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.481038,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": 0.042918,
+          "diff_ci_low": -0.044856,
+          "diff_ci_high": 0.144252,
+          "rel_mae_vs_persistence": 1.097959,
+          "rel_mae_ci_low": 0.899801,
+          "rel_mae_ci_high": 1.344203,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.898394,
+          "y_pred_pp": 0.091446,
+          "abs_error_pp": 7.806948,
+          "signed_error_pp": -7.806948,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 5.849107,
+          "y_pred_pp": -0.832048,
+          "abs_error_pp": 6.681155,
+          "signed_error_pp": -6.681155,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 1.45669,
+          "abs_error_pp": 6.10958,
+          "signed_error_pp": -6.10958,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "ARE",
+          "country_name": "United Arab Emirates",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.9322,
+          "y_pred_pp": 0.637043,
+          "abs_error_pp": 4.295157,
+          "signed_error_pp": -4.295157,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRQ",
+          "country_name": "Iraq",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.008177,
+          "y_pred_pp": 1.860417,
+          "abs_error_pp": 2.14776,
+          "signed_error_pp": -2.14776,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 2.479556,
+          "y_pred_pp": 0.578839,
+          "abs_error_pp": 1.900717,
+          "signed_error_pp": -1.900717,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 3.828757,
+          "y_pred_pp": 2.002326,
+          "abs_error_pp": 1.826431,
+          "signed_error_pp": -1.826431,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRL",
+          "country_name": "Ireland",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.69838,
+          "y_pred_pp": 2.401205,
+          "abs_error_pp": 1.702825,
+          "signed_error_pp": 1.702825,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 1.87423,
+          "abs_error_pp": 1.656984,
+          "signed_error_pp": 1.656984,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "MDA",
+          "country_name": "Republic of Moldova",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -2.02174,
+          "y_pred_pp": -0.385071,
+          "abs_error_pp": 1.636669,
+          "signed_error_pp": 1.636669,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "random_forest_regressor",
+      "hyperparams": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 6.8941,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.402929,
+        "rmse_pp": 0.805087,
+        "bias_pp": -0.115334,
+        "r2": 0.698762,
+        "rel_mae_vs_persistence": 0.857016,
+        "implied_pop_mae_persons": 491031.56,
+        "implied_pop_mape_pct": 1.971207,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.402929,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": -0.067225,
+          "diff_ci_low": -0.139761,
+          "diff_ci_high": 0.005849,
+          "rel_mae_vs_persistence": 0.857016,
+          "rel_mae_ci_low": 0.734483,
+          "rel_mae_ci_high": 1.013698,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.377287,
+        "rmse_pp": 0.726664,
+        "bias_pp": -0.087848,
+        "r2": 0.73146,
+        "rel_mae_vs_persistence": 0.807205,
+        "implied_pop_mae_persons": 490847.76,
+        "implied_pop_mape_pct": 1.862365,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.377287,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": -0.090112,
+          "diff_ci_low": -0.151065,
+          "diff_ci_high": -0.029452,
+          "rel_mae_vs_persistence": 0.807205,
+          "rel_mae_ci_low": 0.714749,
+          "rel_mae_ci_high": 0.917462,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 2.939897,
+          "abs_error_pp": 4.863096,
+          "signed_error_pp": 4.863096,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.99851,
+          "y_pred_pp": 2.595369,
+          "abs_error_pp": 4.403141,
+          "signed_error_pp": -4.403141,
+          "known_shock_flags": [
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 2.936235,
+          "abs_error_pp": 3.417231,
+          "signed_error_pp": -3.417231,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": -0.469172,
+          "abs_error_pp": 2.651808,
+          "signed_error_pp": 2.651808,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.281363,
+          "y_pred_pp": 1.901892,
+          "abs_error_pp": 2.379471,
+          "signed_error_pp": -2.379471,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.148599,
+          "y_pred_pp": 1.842636,
+          "abs_error_pp": 2.305963,
+          "signed_error_pp": -2.305963,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.076852,
+          "abs_error_pp": 1.984103,
+          "signed_error_pp": -1.984103,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.123238,
+          "y_pred_pp": 0.157163,
+          "abs_error_pp": 1.966075,
+          "signed_error_pp": -1.966075,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.850064,
+          "y_pred_pp": 2.305907,
+          "abs_error_pp": 1.455843,
+          "signed_error_pp": 1.455843,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "NZL",
+          "country_name": "New Zealand",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 1.884277,
+          "y_pred_pp": 0.59224,
+          "abs_error_pp": 1.292037,
+          "signed_error_pp": -1.292037,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "lightgbm_regressor",
+      "hyperparams": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 0.6864,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.427681,
+        "rmse_pp": 0.856728,
+        "bias_pp": -0.072361,
+        "r2": 0.696471,
+        "rel_mae_vs_persistence": 0.976174,
+        "implied_pop_mae_persons": 349748.54,
+        "implied_pop_mape_pct": 2.050278,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.427681,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": -0.010438,
+          "diff_ci_low": -0.09881,
+          "diff_ci_high": 0.071463,
+          "rel_mae_vs_persistence": 0.976174,
+          "rel_mae_ci_low": 0.80639,
+          "rel_mae_ci_high": 1.184898,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 1.4338,
+          "abs_error_pp": 6.13247,
+          "signed_error_pp": -6.13247,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.898394,
+          "y_pred_pp": 3.04796,
+          "abs_error_pp": 4.850435,
+          "signed_error_pp": -4.850435,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 5.849107,
+          "y_pred_pp": 2.15632,
+          "abs_error_pp": 3.692787,
+          "signed_error_pp": -3.692787,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 2.430078,
+          "abs_error_pp": 2.212832,
+          "signed_error_pp": 2.212832,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "ARE",
+          "country_name": "United Arab Emirates",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.9322,
+          "y_pred_pp": 2.913827,
+          "abs_error_pp": 2.018373,
+          "signed_error_pp": -2.018373,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 3.828757,
+          "y_pred_pp": 1.966821,
+          "abs_error_pp": 1.861936,
+          "signed_error_pp": -1.861936,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.523189,
+          "y_pred_pp": 2.289808,
+          "abs_error_pp": 1.766618,
+          "signed_error_pp": 1.766618,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BIH",
+          "country_name": "Bosnia and Herzegovina",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -1.812536,
+          "y_pred_pp": -0.298929,
+          "abs_error_pp": 1.513607,
+          "signed_error_pp": 1.513607,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "MDA",
+          "country_name": "Republic of Moldova",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -2.02174,
+          "y_pred_pp": -0.714043,
+          "abs_error_pp": 1.307697,
+          "signed_error_pp": 1.307697,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRL",
+          "country_name": "Ireland",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.69838,
+          "y_pred_pp": 1.872478,
+          "abs_error_pp": 1.174098,
+          "signed_error_pp": 1.174098,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "lightgbm_regressor",
+      "hyperparams": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 0.7931,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.34746,
+        "rmse_pp": 0.63292,
+        "bias_pp": -0.029312,
+        "r2": 0.813824,
+        "rel_mae_vs_persistence": 0.739035,
+        "implied_pop_mae_persons": 533379.43,
+        "implied_pop_mape_pct": 1.727733,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.34746,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": -0.122694,
+          "diff_ci_low": -0.199512,
+          "diff_ci_high": -0.052745,
+          "rel_mae_vs_persistence": 0.739035,
+          "rel_mae_ci_low": 0.636718,
+          "rel_mae_ci_high": 0.865156,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.339335,
+        "rmse_pp": 0.62164,
+        "bias_pp": -0.019147,
+        "r2": 0.803474,
+        "rel_mae_vs_persistence": 0.726007,
+        "implied_pop_mae_persons": 535511.27,
+        "implied_pop_mape_pct": 1.691869,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.339335,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": -0.128064,
+          "diff_ci_low": -0.203668,
+          "diff_ci_high": -0.055963,
+          "rel_mae_vs_persistence": 0.726007,
+          "rel_mae_ci_low": 0.627942,
+          "rel_mae_ci_high": 0.847924,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 2.53208,
+          "abs_error_pp": 4.455278,
+          "signed_error_pp": 4.455278,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": -0.024304,
+          "abs_error_pp": 3.096676,
+          "signed_error_pp": 3.096676,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SAU",
+          "country_name": "Saudi Arabia",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.123238,
+          "y_pred_pp": -0.096083,
+          "abs_error_pp": 2.219322,
+          "signed_error_pp": -2.219322,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 4.457683,
+          "abs_error_pp": 1.895783,
+          "signed_error_pp": -1.895783,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.99851,
+          "y_pred_pp": 5.383511,
+          "abs_error_pp": 1.614999,
+          "signed_error_pp": -1.614999,
+          "known_shock_flags": [
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.600953,
+          "abs_error_pp": 1.460003,
+          "signed_error_pp": -1.460003,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SGP",
+          "country_name": "Singapore",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.970036,
+          "y_pred_pp": 2.189982,
+          "abs_error_pp": 1.219946,
+          "signed_error_pp": 1.219946,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "NZL",
+          "country_name": "New Zealand",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 1.884277,
+          "y_pred_pp": 0.695102,
+          "abs_error_pp": 1.189175,
+          "signed_error_pp": -1.189175,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.850064,
+          "y_pred_pp": 1.968785,
+          "abs_error_pp": 1.118721,
+          "signed_error_pp": 1.118721,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "VEN",
+          "country_name": "Venezuela (Bolivarian Republic of)",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.393767,
+          "y_pred_pp": 1.465649,
+          "abs_error_pp": 1.071883,
+          "signed_error_pp": 1.071883,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_1",
+      "eval_origin": 2008,
+      "is_sealed_holdout": false,
+      "model_family": "xgboost_regressor",
+      "hyperparams": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 1.7233,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.417764,
+        "rmse_pp": 0.829065,
+        "bias_pp": -0.050388,
+        "r2": 0.715756,
+        "rel_mae_vs_persistence": 0.953538,
+        "implied_pop_mae_persons": 427722.74,
+        "implied_pop_mape_pct": 2.012036,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.417764,
+          "mae_persistence_pp": 0.43812,
+          "mae_diff_pp": -0.020356,
+          "diff_ci_low": -0.090891,
+          "diff_ci_high": 0.045563,
+          "rel_mae_vs_persistence": 0.953538,
+          "rel_mae_ci_low": 0.81452,
+          "rel_mae_ci_high": 1.131973,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": null,
+      "worst_errors": [
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.56627,
+          "y_pred_pp": 1.708711,
+          "abs_error_pp": 5.857559,
+          "signed_error_pp": -5.857559,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 7.898394,
+          "y_pred_pp": 3.100852,
+          "abs_error_pp": 4.797543,
+          "signed_error_pp": -4.797543,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 5.849107,
+          "y_pred_pp": 2.7209,
+          "abs_error_pp": 3.128207,
+          "signed_error_pp": -3.128207,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "ARE",
+          "country_name": "United Arab Emirates",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 4.9322,
+          "y_pred_pp": 2.714856,
+          "abs_error_pp": 2.217344,
+          "signed_error_pp": -2.217344,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LBY",
+          "country_name": "Libya",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.217246,
+          "y_pred_pp": 2.119408,
+          "abs_error_pp": 1.902162,
+          "signed_error_pp": 1.902162,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "MDA",
+          "country_name": "Republic of Moldova",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -2.02174,
+          "y_pred_pp": -0.225993,
+          "abs_error_pp": 1.795747,
+          "signed_error_pp": 1.795747,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 2.479556,
+          "y_pred_pp": 4.197618,
+          "abs_error_pp": 1.718062,
+          "signed_error_pp": 1.718062,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": 0.523189,
+          "y_pred_pp": 2.134935,
+          "abs_error_pp": 1.611746,
+          "signed_error_pp": 1.611746,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BIH",
+          "country_name": "Bosnia and Herzegovina",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -1.812536,
+          "y_pred_pp": -0.412115,
+          "abs_error_pp": 1.400421,
+          "signed_error_pp": 1.400421,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "LTU",
+          "country_name": "Lithuania",
+          "origin_year": 2008,
+          "target_year": 2013,
+          "y_true_pp": -1.542939,
+          "y_pred_pp": -0.203741,
+          "abs_error_pp": 1.339198,
+          "signed_error_pp": 1.339198,
+          "known_shock_flags": []
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_2",
+      "eval_origin": 2013,
+      "is_sealed_holdout": false,
+      "model_family": "xgboost_regressor",
+      "hyperparams": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "selected_features_count": 70,
+      "excluded_high_missing_count": 8,
+      "runtime_seconds": 1.706,
+      "metrics": {
+        "n_evaluated": 157,
+        "mae_pp": 0.323176,
+        "rmse_pp": 0.641862,
+        "bias_pp": -0.023034,
+        "r2": 0.808527,
+        "rel_mae_vs_persistence": 0.687384,
+        "implied_pop_mae_persons": 426500.47,
+        "implied_pop_mape_pct": 1.611479,
+        "bootstrap": {
+          "n_countries": 157,
+          "n_evaluated": 157,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.323176,
+          "mae_persistence_pp": 0.470154,
+          "mae_diff_pp": -0.146978,
+          "diff_ci_low": -0.224688,
+          "diff_ci_high": -0.076838,
+          "rel_mae_vs_persistence": 0.687384,
+          "rel_mae_ci_low": 0.576951,
+          "rel_mae_ci_high": 0.800676,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.311968,
+        "rmse_pp": 0.622187,
+        "bias_pp": -0.009902,
+        "r2": 0.803128,
+        "rel_mae_vs_persistence": 0.667455,
+        "implied_pop_mae_persons": 427597.26,
+        "implied_pop_mape_pct": 1.562111,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.311968,
+          "mae_persistence_pp": 0.467399,
+          "mae_diff_pp": -0.155431,
+          "diff_ci_low": -0.235184,
+          "diff_ci_high": -0.082252,
+          "rel_mae_vs_persistence": 0.667455,
+          "rel_mae_ci_low": 0.566606,
+          "rel_mae_ci_high": 0.779485,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.923199,
+          "y_pred_pp": 3.078347,
+          "abs_error_pp": 5.001546,
+          "signed_error_pp": 5.001546,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -3.12098,
+          "y_pred_pp": -0.327148,
+          "abs_error_pp": 2.793832,
+          "signed_error_pp": 2.793832,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.353467,
+          "y_pred_pp": 3.724391,
+          "abs_error_pp": 2.629075,
+          "signed_error_pp": -2.629075,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 6.99851,
+          "y_pred_pp": 4.926878,
+          "abs_error_pp": 2.071631,
+          "signed_error_pp": -2.071631,
+          "known_shock_flags": [
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.850064,
+          "y_pred_pp": 2.60966,
+          "abs_error_pp": 1.759596,
+          "signed_error_pp": 1.759596,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 4.060955,
+          "y_pred_pp": 2.586671,
+          "abs_error_pp": 1.474285,
+          "signed_error_pp": -1.474285,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "NZL",
+          "country_name": "New Zealand",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 1.884277,
+          "y_pred_pp": 0.665828,
+          "abs_error_pp": 1.218449,
+          "signed_error_pp": -1.218449,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "BIH",
+          "country_name": "Bosnia and Herzegovina",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": -1.279529,
+          "y_pred_pp": -0.322726,
+          "abs_error_pp": 0.956803,
+          "signed_error_pp": 0.956803,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "SGP",
+          "country_name": "Singapore",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 0.970036,
+          "y_pred_pp": 1.917254,
+          "abs_error_pp": 0.947218,
+          "signed_error_pp": 0.947218,
+          "known_shock_flags": []
+        },
+        {
+          "iso3": "IRQ",
+          "country_name": "Iraq",
+          "origin_year": 2013,
+          "target_year": 2018,
+          "y_true_pp": 2.87455,
+          "y_pred_pp": 3.737736,
+          "abs_error_pp": 0.863186,
+          "signed_error_pp": 0.863186,
+          "known_shock_flags": []
+        }
+      ]
+    }
+  ]
+}

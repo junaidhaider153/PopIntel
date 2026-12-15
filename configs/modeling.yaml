@@ -1,0 +1,192 @@
+# Executable single source of truth for ML splits, embargo rules, baselines, forecasting & clustering.
+# v1.3: calibration protocol with inner embargo, corrected backtest origins, simulator mechanics, metric naming.
+
+random_seed: 42
+
+temporal_protocol:
+  # Hard ceiling: UN WPP 2024 values for >=2024 are projections, NEVER ground truth.
+  hard_observed_cutoff_year: 2023
+  allowed_observation_types: ["observed", "estimated"]
+  forecast_horizon_years: 5
+  # Population stock convention (ADR-017): P(t) = Jan-1 stock (TPopulation1Jan), Time = t. Target uses P(t+5) <= 2023.
+  population_stock: "jan1"
+  # Mandatory embargo gap equals forecast horizon to prevent target overlap leakage:
+  # For evaluation origin E, every training/calibration origin c satisfies c + 5 <= E.
+  embargo_gap_years: 5
+  first_origin_year: 1960          # earliest origin entering the panel (features may be NaN; gated by max_missing_rate)
+  # Three-way structure per fold (ADR-017). Let E = eval_origin:
+  #   train_origin_end  = E - 5            outer bound: nothing later than this may be used for fitting OR calibration
+  #   calibration       = [E-9, E-5]       5 origins, held out from fitting (split-conformal residuals)
+  #   fit_origin_end    = calib_start - 5  inner embargo between fit labels and calibration labels
+  # Point-forecast metrics and conformal coverage both describe the SAME model (fit on origins <= fit_origin_end).
+  rolling_origin_folds:
+    - fold_id: "fold_1"
+      eval_origin: 2008            # predicts 2008 -> 2013
+      train_origin_end: 2003
+      calibration_origins: [1999, 2003]
+      fit_origin_end: 1994
+    - fold_id: "fold_2"
+      eval_origin: 2013            # predicts 2013 -> 2018
+      train_origin_end: 2008
+      calibration_origins: [2004, 2008]
+      fit_origin_end: 1999
+    - fold_id: "fold_3_holdout"
+      eval_origin: 2018            # predicts 2018 -> 2023 (final sealed temporal evaluation)
+      train_origin_end: 2013
+      calibration_origins: [2009, 2013]
+      fit_origin_end: 2004
+  # Spatial (unseen-country) audit. NOT temporal: it mixes eras, so it is reported separately and never as the headline.
+  country_holdout_folds: 5         # GroupKFold by iso3, origins <= 2018, point metrics only
+
+targets:
+  primary_regression:
+    name: "annualized_5y_growth_pct"
+    formula: "100.0 * ((P(t+5) / P(t)) ** (1.0 / 5.0) - 1.0)"
+    unit: "percentage_points"
+  secondary_regression:
+    name: "growth_acceleration_5y_pp"
+    formula: "Y(t, t+5) - Y(t-5, t)"
+    unit: "percentage_points"
+  growth_class_thresholds:
+    # Operational configurable thresholds (NOT international demographic standards)
+    negative_lt: 0.0
+    low_lt: 1.0
+    moderate_lt: 2.0
+    # >= 2.0 is 'high'
+
+evaluation:
+  # 'MASE' was a misnomer (it divided by the persistence MAE of the SAME eval set, not an in-sample naive MAE).
+  # The correct name is relative MAE; < 1.0 means the model beats persistence on that fold.
+  reported_metrics: ["mae_pp", "rmse_pp", "bias_pp", "r2", "rel_mae_vs_persistence",
+                     "implied_pop_mae_persons", "implied_pop_mape_pct"]
+  headline_metric: "mae_pp"
+  bootstrap:                       # paired country-block bootstrap of (MAE_model - MAE_persistence)
+    enabled: true
+    n_resamples: 1000
+    resample_unit: "country"
+    ci_level: 0.95
+  worst_error_table_size: 10       # top-N worst country-years printed with every benchmark
+  # Known exogenous shocks: flag in error analysis and the model card. The headline stays on ALL country-years;
+  # a sensitivity row excludes flagged country-years (never replaces the headline).
+  known_shocks:
+    - {id: "covid19", years: [2020, 2021, 2022], scope: "global", affects: ["fold_3_holdout"]}
+    - {id: "ukraine_war_refugees", years: [2022, 2023], scope: "UKR", affects: ["fold_3_holdout"]}
+    - {id: "gulf_migration_booms", years: [2005, 2018], scope: "QAT", affects: ["fold_2", "fold_3_holdout"]}
+  report_sensitivity_excluding_flagged_shocks: true
+  vintage_caveat: >-
+    Features and targets come from ONE data vintage (WPP 2024 / current WDI). Past estimates are revised using later
+    surveys, so this is pseudo-out-of-sample, not a true real-time forecast evaluation. State this in MODEL_CARD.md.
+
+# Selection and tuning policy (ADR-017): fold_3_holdout is SEALED. Hyperparameters, model choice, headline model,
+# SHAP model and thresholds are decided on tuning_folds only; the holdout is evaluated exactly once per frozen config.
+model_selection_policy:
+  tuning_folds: ["fold_1", "fold_2"]
+  sealed_holdout_fold: "fold_3_holdout"
+  tuning_method: "fixed_defaults_or_small_grid"   # small grid scored by mean tuning-fold MAE; default = fixed library defaults
+  max_grid_points_per_model: 12
+  selection_metric: "mae_pp"
+  freeze_before_holdout: true                      # write the chosen config + git commit to reports/ before touching fold_3
+  holdout_evaluations_allowed: 1                   # a re-run after seeing fold_3 must be logged as holdout_reuse=true and reported
+
+feature_governance:
+  max_missing_rate_for_feature: 0.40
+  max_vif_warning_threshold: 10.0
+  imputation_strategy: "median_fit_on_train_only_with_missing_indicator"
+  lag_years: [1, 5, 10]
+  rolling_window_years: [5, 10]
+  shap_domain_groups:
+    fertility: ["tfr", "tfr_delta_5y", "crude_birth_rate", "adolescent_fertility_rate"]
+    mortality_health: ["life_expectancy_both", "under5_mortality_per_1000", "crude_death_rate"]
+    age_structure: ["median_age", "age_0_14_pct", "age_15_64_pct", "age_65_plus_pct", "dependency_ratio_total"]
+    migration: ["net_migration_rate_per_1000", "net_migration_rate_5y_mean"]
+    socioeconomic: ["gdp_per_capita_ppp_const", "urban_population_pct", "secondary_enrollment_gross_pct"]
+
+candidates:
+  regression:
+    - "persistence_baseline"          # Y_hat(t, t+5) = Y(t-5, t)
+    - "demographic_momentum_baseline" # frozen-rate cohort projection at origin t (see cohort_simulator.backtest)
+    - "ridge_regression"
+    - "random_forest_regressor"
+    - "lightgbm_regressor"
+    - "xgboost_regressor"
+  classification:
+    mode: "derived_from_regression"   # ADR-015: classes come from calibrated regression output, no separate model zoo
+    baselines: ["majority_baseline", "persistence_class_baseline"]
+    extended_standalone:              # v0.2+ only
+      - "logistic_regression"
+      - "decision_tree_classifier"
+      - "random_forest_classifier"
+      - "xgboost_classifier"
+
+uncertainty:
+  conformal_method: "split_conformal_mapie"
+  target_coverage_levels: [0.80, 0.90]
+  coverage_reported_as: "empirical_not_guaranteed"   # exchangeability does not hold for embargoed temporal panels
+
+explainability:
+  # TreeSHAP needs a tree model. Explain the best tree-based candidate (ranked on the tuning folds); if Ridge wins
+  # overall, still explain the best tree model and also show Ridge coefficients grouped by domain. SHAP values are
+  # then computed on the sealed fold once, after the model is frozen.
+  shap_model_selection: "best_tree_model_on_tuning_folds"   # chosen on folds 1-2 only; never on the sealed holdout
+  additivity_tolerance: 1.0e-4
+
+clustering:
+  preprocessing: "yeo_johnson_and_robust_scaler"
+  algorithms: ["hdbscan", "gmm", "kmeans_baseline"]
+  kmeans_k_range: [3, 4, 5, 6, 7, 8]
+  twin_trajectory_window_years: 20
+  twin_metric: "standardized_euclidean_trajectory"
+  twin_features: ["tfr", "median_age", "dependency_ratio_total", "urban_population_pct"]
+  twin_exclude_same_country: true     # a country is never its own twin
+  twin_max_end_year: 2003             # window end T' <= 2003 so 20 subsequent OBSERVED years exist (<= 2023)
+
+cohort_simulator:
+  age_max: 100                        # Single-year cohorts 0..100+
+  sex_ratio_at_birth_default: 1.05    # fallback only; per-country-year SRB (UN `SRB`, males per 100 females) is used when present
+  use_country_srb: true
+  default_horizon_years: 30
+  max_horizon_years: 75               # 2023 + 75 = 2098 <= 2100 (UN projection end)
+  # --- scenario mechanics (ADR-018) ---------------------------------------------------------------------------
+  tfr_path: "linear_to_target"        # TFR(t) moves linearly from TFR_0 (= sum of ASFR(15..49)/1000) to target over tfr_convergence_years
+  tfr_default_convergence_years: 15
+  asfr_shape: "frozen_at_origin"      # ASFR_t(x) = ASFR_0(x) * TFR(t)/TFR_0 (no tempo shifts; stated as an assumption)
+  mortality_shift_method: "proportional_hazard_scale"   # p'(x) = p(x)^k; k found by bisection so trapezoid e0 shifts by delta
+  mortality_default_convergence_years: 15
+  migration_baseline_window_years: 5  # trailing mean of UN net migrants (t0-4..t0); single years are too noisy
+  migration_timing: "end_of_period"   # migrants added after survival (exact for totals, negligible age-structure effect)
+  # Age-sex split of the UN TOTAL net migrants (WPP does not publish migration by age). Assumption, echoed in every response.
+  migration_age_schedule:
+    method: "piecewise_share"
+    band_shares: {"0-14": 0.15, "15-39": 0.70, "40-64": 0.14, "65-100": 0.01}   # must sum to 1.0
+    band_shape: {"0-14": "uniform", "15-39": "triangular_peak_25", "40-64": "uniform", "65-100": "uniform"}
+    sex_split: {"M": 0.5, "F": 0.5}
+  replacement_tfr:
+    method: "nrr_equals_one"          # TFR_repl = TFR_0 / NRR_0 computed from the country's own survival schedule
+    fallback: 2.1
+  dividend_window:
+    peak_tolerance_pp: 1.0            # window = years with working-age share >= peak share - 1.0 pp ...
+    max_total_dependency_ratio: 60.0  # ... AND total dependency ratio < 60
+  input_bounds:
+    tfr_target: [0.5, 8.0]
+    life_expectancy_delta_years: [-10.0, 15.0]
+    annual_migration_shock_persons: [-5000000, 5000000]
+    migration_multiplier: [-2.0, 5.0]
+    tfr_convergence_years: [1, 50]
+  # --- backtest (ADR-018) ---------------------------------------------------------------------------------------
+  # Every origin + horizon MUST be <= temporal_protocol.hard_observed_cutoff_year. The v1.2 origin 2015 ended in 2025
+  # (a UN projection year) and was removed; origin 2013 ends exactly in 2023.
+  backtest_validation_origins: [2000, 2005, 2010, 2013]
+  backtest_horizon_years: 10
+  backtest_modes:
+    oracle_rates:  "feed the ACTUAL UN estimated rates each year: validates engine + conventions (should track UN closely)"
+    frozen_rates:  "hold origin-year rates constant: forecast skill of 'no change'; this IS the demographic_momentum_baseline"
+  oracle_mode_max_mape_total_pop_pct: 2.0   # PROVISIONAL tripwire (not an accuracy claim); revise after first measurement + ADR note
+  un_variant_crosscheck:
+    enabled: true                      # FORE-06 (stretch): compare vs official UN variants, reference only (see sources.yaml)
+    pairs: {"instant_replacement_zero_migration": "replacement_tfr_zero_migration", "momentum": "momentum_decomposition_term"}
+
+performance:
+  sim_latency_design_ms: 5             # design target, typical
+  sim_latency_p95_slo_ms: 20           # binding SLO (NFR-01)
+  sim_latency_ci_guard_ms: 50          # CI regression guard on shared runners
+  api_p95_slo_ms: 200                  # NFR-02

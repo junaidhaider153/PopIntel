@@ -1,0 +1,65 @@
+# Executable single source of truth for the PydanticAI orchestrator, hybrid RAG & Claim Auditor.
+# v1.3: evidence-bound figures, precision-aware matching, realistic CPU timeouts, licence-clean retrieval stack.
+
+orchestrator:
+  framework: "pydantic-ai"            # install `pydantic-ai-slim` with only the provider extras you use
+  default_provider: "ollama"          # zero-cost default; cloud providers are drop-in via .env (ADR-009)
+  default_model: "qwen2.5:7b-instruct"  # a STARTING point: Phase 4 spike (T5.3) picks the model that follows tool schemas best
+  temperature: 0.1
+  max_tool_calls_per_turn: 6
+  # A 7-8B model on a laptop CPU needs far more than 45 s for a multi-tool turn. Per-provider budgets:
+  timeout_seconds: {ollama: 240, gemini: 45, openai: 45, anthropic: 45}
+  # PydanticAI output modes: 'tool' (default), 'prompted' (JSON in the prompt), 'native' (provider structured output).
+  # Small local models often fail 'tool'; the spike records which mode each candidate model needs.
+  output_mode: "tool"
+  output_mode_fallback: "prompted"
+  spike:                              # Phase 4 provider spike (T5.3): decide BEFORE writing more agent code
+    prompts: 10
+    min_schema_valid_rate: 0.9        # below this, switch model/provider (documented in ADR-009 notes)
+
+retrieval:
+  engine: "hybrid_rrf"
+  bm25_backend: "in_process"          # default: ~40-line pure-Python BM25 (no extension download, works offline/CI)
+  bm25_backend_optional: "duckdb_fts" # INSTALL fts needs network on first use (verified failing offline 2026-12-11)
+  pdf_parser: "pypdf"                 # BSD-3. PyMuPDF is AGPL-3.0 and is NOT allowed in this MIT project (ADR-021)
+  embedding_model: "BAAI/bge-small-en-v1.5"
+  embedding_dim: 384
+  embedding_test_stub: "hashing_embedder"   # deterministic offline embedder for CI; model download only in needs_data tests
+  chunk_size_chars: 1000
+  chunk_overlap_chars: 150
+  bm25_top_k: 8
+  vector_top_k: 8
+  rrf_k: 60
+  final_top_k: 5
+  treat_retrieved_text_as_untrusted: true   # retrieved chunks are DATA, never instructions (prompt-injection hygiene)
+
+claim_auditor:
+  enabled: true
+  # Stage A (ADR-020): every number the answer relies on must be a `key_figures` entry whose `evidence_ref`
+  # (tool_trace_id + json_path) resolves to the SAME value in the current turn's ledger. Closes the
+  # "right number, wrong country/year" hole that a bag-of-numbers match cannot see.
+  evidence_bound_key_figures: true
+  # Stage B: each numeric token in prose must equal a verified key_figure (or tool input / user number / allow-listed
+  # enumeration) after rounding to the precision the token was PRINTED with.
+  precision_aware_matching: true
+  approximate_qualifiers: ["about", "approximately", "roughly", "around", "nearly", "almost", "~"]
+  numeric_tolerance_rel: 0.015        # used ONLY for tokens preceded by an approximate qualifier, and as a hard cap
+  numeric_tolerance_abs: 0.05
+  max_unverified_numeric_claims: 0    # Zero tolerance: unverified numbers trigger retry or abstention
+  max_repair_retries: 1
+  year_must_appear_in_ledger_or_prompt: true
+  forbid_causal_phrases_without_design:
+    - "proves that"
+    - "directly caused"
+    - "is the sole cause of"
+  require_source_citation: true
+  require_year_range_disclosure: true
+  require_observation_type_disclosure: true
+  false_abstention_review_threshold: 0.05   # if > 5% of valid rounded answers abstain on the eval suite, revisit tolerances (ADR-010)
+
+mcp_server:
+  name: "popintel-mcp"
+  mount_path: "/mcp"
+  transport_cli: "stdio"
+  bind_host: "127.0.0.1"              # v0.1.0 has no auth: do not expose beyond localhost (ADR-011 trigger)
+  auth: "none_local_only"

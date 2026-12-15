@@ -1,0 +1,96 @@
+# PopIntel Local Single-Command Stack (T7.2 / ui-and-deploy.md)
+# Zero external database/cache/broker containers: embedded DuckDB volume shared read-only with API;
+# Streamlit UI is strictly API-only (zero DuckDB volume mounted). All host ports bind 127.0.0.1 only.
+
+services:
+  init-sample:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    environment:
+      POPINTEL_DB_PATH: /app/data/processed/popintel.duckdb
+    volumes:
+      - popintel_data:/app/data/processed
+    command:
+      - sh
+      - -ec
+      - >-
+        if [ ! -f /app/data/processed/popintel.duckdb ]; then
+          popintel ingest --sample --db /app/data/processed/popintel.duckdb &&
+          popintel index-docs --use-hashing-stub --db /app/data/processed/popintel.duckdb;
+        fi
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      init-sample:
+        condition: service_completed_successfully
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POPINTEL_DB_PATH: /app/data/processed/popintel.duckdb
+    volumes:
+      - popintel_data:/app/data/processed:ro
+      - ./reports:/app/reports:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    command:
+      - popintel
+      - serve
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+      - --db
+      - /app/data/processed/popintel.duckdb
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      POPINTEL_API_URL: "http://api:8000"
+    ports:
+      - "127.0.0.1:8501:8501"
+    command:
+      - streamlit
+      - run
+      - src/popintel/ui/app.py
+      - --server.address
+      - "0.0.0.0"
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+      - --browser.gatherUsageStats
+      - "false"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  popintel_data:

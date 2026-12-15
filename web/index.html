@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PopIntel — Evidence-First Global Population Intelligence</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141418',
+            accent: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="/static/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-obsidian text-zinc-100 selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- BEGIN: MainHeader -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a
+        class="flex items-center gap-2.5 text-white focus:outline-none"
+        data-purpose="brand-logo"
+        href="/"
+      >
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400"
+        >
+          <svg
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 3v18h18"></path>
+            <path d="M7 16l4-4 4 4 5-6"></path>
+          </svg>
+        </span>
+        <span class="text-lg font-bold tracking-tight">PopIntel</span>
+      </a>
+
+      <nav
+        aria-label="Primary Navigation"
+        class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex"
+      >
+        <a class="transition-colors hover:text-white" href="#features">Features</a>
+        <a class="transition-colors hover:text-white" href="#data-sources">Data Sources</a>
+        <a class="transition-colors hover:text-white" href="#simulator">Simulator</a>
+        <a class="transition-colors hover:text-white" href="#methodology">Methodology</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a
+          class="hidden text-sm font-medium text-zinc-300 transition-colors hover:text-white sm:inline-block"
+          href="/docs"
+          >API Docs</a
+        >
+        <a
+          class="cta-glow rounded-full bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+          href="/chat"
+        >
+          Try PopIntel
+        </a>
+      </div>
+    </div>
+  </header>
+  <!-- END: MainHeader -->
+
+  <main>
+    <!-- BEGIN: HeroSection -->
+    <section class="galaxy-section relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-24">
+      <div aria-hidden="true" class="galaxy-layer"></div>
+      <div class="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <!-- Pill Badge -->
+        <div
+          class="hero-stagger hero-stagger-1 mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+          <span id="hero-badge-text">UN WPP 2024 + World Bank WDI • 237 Locations • Embedded DuckDB</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1
+          class="hero-stagger hero-stagger-2 text-4xl font-extrabold tracking-tight text-white sm:text-6xl md:text-[4.25rem] md:leading-[1.08]"
+        >
+          Population data is noisy.<br />
+          <span class="text-sky-400">Evidence isn't.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p
+          class="hero-stagger hero-stagger-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+        >
+          PopIntel turns verified UN and World Bank datasets into zero-hallucination demographic
+          analytics, vectorized Leslie cohort simulations, and embargoed ML benchmarks.
+        </p>
+
+        <!-- Centered Dark Search Input Bar -> /chat?q=... -->
+        <form
+          class="composer-shell hero-stagger hero-stagger-4 mx-auto mt-10 flex max-w-xl flex-col gap-2 rounded-2xl border border-white/15 bg-charcoal p-2 shadow-2xl sm:flex-row sm:items-center"
+          id="hero-search-form"
+        >
+          <div class="flex flex-1 items-center gap-3 px-3">
+            <svg
+              class="h-5 w-5 shrink-0 text-zinc-500"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <input
+              aria-label="Ask a demographic question or search any country"
+              class="w-full border-0 bg-transparent py-2 text-sm text-white placeholder-zinc-500 focus:ring-0"
+              id="hero-search-input"
+              placeholder="Ask anything (e.g., Why does India have the largest population?)..."
+              type="text"
+            />
+          </div>
+          <button
+            class="cta-glow rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+            type="submit"
+          >
+            Ask PopIntel
+          </button>
+        </form>
+
+        <!-- Dataset Trust Strip -->
+        <p
+          class="hero-stagger hero-stagger-5 mt-8 text-xs font-medium tracking-wide text-zinc-500"
+          id="hero-trust-strip"
+        >
+          237 locations (200 sovereign) • Schema 1.3 • 1950–2023 observed cutoff • 2024–2100 UN projections • Grouped SHAP
+        </p>
+      </div>
+
+      <!-- Non-overlapping Live Sync Toast cleanly anchored in lower hero flow -->
+      <div class="hero-stagger hero-stagger-5 relative z-10 mx-auto mt-12 max-w-6xl px-6">
+        <div
+          class="inline-flex items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-left shadow-xl"
+          data-purpose="live-sync-toast"
+        >
+          <span
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+          >
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500"></span>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-zinc-900" id="toast-primary">
+              Pakistan (PAK) • 245.67M population (2023 est.)
+            </p>
+            <p class="text-[11px] text-zinc-500" id="toast-secondary">
+              TFR 3.61 • Embedded DuckDB Live Sync
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: HeroSection -->
+
+    <!-- BEGIN: ProblemContrastSection -->
+    <section class="bg-white py-24 text-zinc-900 md:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal max-w-2xl">
+          <h2
+            class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl sm:leading-[1.12]"
+          >
+            It's not you.<br />It's fragmented demographic data.
+          </h2>
+          <p class="mt-4 text-base text-zinc-600">
+            Policy teams and researchers waste weeks reconciling conflicting CSVs, mixed
+            historical/projected baselines, and unverified AI summaries.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-12 lg:items-start">
+          <!-- Left Column: 3 Bold Stat Rows -->
+          <div class="reveal space-y-8 lg:col-span-5">
+            <div class="border-t border-zinc-200 pt-6">
+              <div class="flex items-baseline gap-4">
+                <span class="text-4xl font-extrabold tracking-tight text-zinc-950">2023</span>
+                <span class="text-sm font-medium text-zinc-600"
+                  >hard observed/estimated cutoff—UN 2024–2100 projections are never leaked into ML
+                  training or evaluation.</span
+                >
+              </div>
+            </div>
+            <div class="border-t border-zinc-200 pt-6">
+              <div class="flex items-baseline gap-4">
+                <span class="text-4xl font-extrabold tracking-tight text-zinc-950">2100</span>
+                <span class="text-sm font-medium text-zinc-600"
+                  >full UN WPP 2024 Medium horizon unified with 1950–2023 single-age cohorts in
+                  embedded DuckDB.</span
+                >
+              </div>
+            </div>
+            <div class="border-t border-zinc-200 pt-6">
+              <div class="flex items-baseline gap-4">
+                <span class="text-4xl font-extrabold tracking-tight text-zinc-950">0%</span>
+                <span class="text-sm font-medium text-zinc-600"
+                  >tolerance for unverified numeric claims—every figure is audited against
+                  deterministic tool outputs.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Data Audit Feed Card -->
+          <div
+            class="reveal card-lift rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm lg:col-span-7"
+            data-purpose="data-audit-card"
+          >
+            <div class="mb-4 flex items-center justify-between border-b border-zinc-200 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500"
+                >Data Audit • Claim Auditor &amp; Pipeline Verification</span
+              >
+              <span
+                class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
+                >Schema 1.3 Active</span
+              >
+            </div>
+            <div class="space-y-3">
+              <div class="rounded-xl border border-rose-200/80 bg-white p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-rose-600">Unverified Free-Text Claim</span>
+                  <span class="text-[11px] text-zinc-400">Blocked by Stage B</span>
+                </div>
+                <p class="mt-1 text-sm text-zinc-600">
+                  "India TFR ~3.1 in 2023" —
+                  <span class="font-medium text-rose-600"
+                    >Rejected: fails ToolEvidenceLedger binding</span
+                  >
+                </p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-emerald-700"
+                    >PopIntel Verified • UN WPP 2024 (2023 est.)</span
+                  >
+                  <span class="text-[11px] text-zinc-400">14 ms p95</span>
+                </div>
+                <p class="mt-1 text-sm font-medium text-zinc-900">
+                  India (IND) • Population 1.43B • TFR 1.98 • Median Age 28.2 yr
+                </p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-emerald-700"
+                    >PopIntel Verified • World Bank WDI (Lineage Checked)</span
+                  >
+                  <span class="text-[11px] text-zinc-400">79 aggregates excluded</span>
+                </div>
+                <p class="mt-1 text-sm font-medium text-zinc-900">
+                  Sovereign-only covariates • Shared UN/WB upstream series disclosed automatically
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: ProblemContrastSection -->
+
+    <!-- BEGIN: DarkInterstitialSection -->
+    <section class="galaxy-section py-24 text-center text-white md:py-32">
+      <div aria-hidden="true" class="galaxy-layer"></div>
+      <div class="reveal relative z-10 mx-auto max-w-4xl px-6">
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          Skip the spreadsheets. <span class="text-sky-400">Model the future.</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-base text-zinc-400">
+          Instant country deep-dives, exact demographic momentum decompositions, and cohort-level
+          simulations across 200 sovereign nations.
+        </p>
+
+        <div
+          class="card-lift-dark mx-auto mt-10 max-w-2xl rounded-2xl border border-white/10 bg-charcoal p-6 text-left shadow-2xl"
+          data-purpose="momentum-alert-preview"
+        >
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                >Live Profile Snapshot</span
+              >
+            </div>
+            <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300"
+              >UN WPP 2024 • 2023 Est.</span
+            >
+          </div>
+          <div class="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h3 class="text-lg font-bold text-white" id="interstitial-country">Pakistan (PAK)</h3>
+              <p class="mt-1 text-sm text-zinc-400" id="interstitial-metrics">
+                <span class="font-semibold text-emerald-400">245.67M</span> • TFR 3.61 • Median Age
+                20.3 yr
+              </p>
+            </div>
+            <span
+              class="inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300"
+            >
+              Exact 3-Run Momentum Ready
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a
+            class="cta-glow inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+            href="/chat"
+          >
+            Launch Platform
+          </a>
+          <a
+            class="inline-block rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-sky-400/50 hover:bg-white/10"
+            href="/docs"
+          >
+            Explore REST API
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- END: DarkInterstitialSection -->
+
+    <!-- BEGIN: AlternatingFeaturesSection -->
+    <section class="bg-white py-24 text-zinc-900 md:py-32" id="features">
+      <div class="mx-auto max-w-6xl space-y-28 px-6">
+        <!-- Feature Row 1: Country Deep-Dive & Momentum -->
+        <div class="reveal grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-600"
+              >01 • Country Deep-Dive</span
+            >
+            <h3 class="mt-2 text-3xl font-bold tracking-tight text-zinc-950">
+              Country Deep-Dive &amp; Momentum
+            </h3>
+            <p class="mt-4 text-base leading-relaxed text-zinc-600">
+              Inspect verified demographic KPIs, fertility trajectories, and age-structure shifts
+              across 237 UN locations and 200 sovereign countries.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-700">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Embedded DuckDB + Parquet store with UN WPP 2024 &amp; World Bank WDI
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Historical observed/estimated series (1950–2023) + UN projections (2024–2100)
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Exact 3-run demographic momentum decomposition &amp; dividend window tracking
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="card-lift rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm lg:col-span-7"
+          >
+            <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
+              <div>
+                <h4 class="text-base font-bold text-zinc-950" id="feature-card-country">
+                  Pakistan (PAK)
+                </h4>
+                <p class="text-xs text-zinc-500" id="feature-card-sub">
+                  Southern Asia • Lower-Middle Income
+                </p>
+              </div>
+              <span
+                class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700"
+                >Verified 2023 Est.</span
+              >
+            </div>
+            <div class="mt-5 grid grid-cols-3 gap-4">
+              <div class="rounded-xl border border-zinc-200 bg-white p-3.5">
+                <p class="text-[11px] font-medium text-zinc-500">Population (2023)</p>
+                <p class="mt-1 text-xl font-bold text-zinc-950" id="feature-card-pop">245.67M</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-3.5">
+                <p class="text-[11px] font-medium text-zinc-500">Total Fertility (TFR)</p>
+                <p class="mt-1 text-xl font-bold text-zinc-950" id="feature-card-tfr">3.61</p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-white p-3.5">
+                <p class="text-[11px] font-medium text-zinc-500">Median Age</p>
+                <p class="mt-1 text-xl font-bold text-zinc-950" id="feature-card-med">20.3 yr</p>
+              </div>
+            </div>
+            <div class="mt-5 rounded-xl border border-zinc-200 bg-white p-4">
+              <div class="mb-2 flex items-center justify-between text-xs text-zinc-500">
+                <span>Observed (1950–2023 solid) &amp; Projected (2024–2100 dashed)</span>
+                <span class="font-medium text-sky-600">UN WPP 2024</span>
+              </div>
+              <svg class="h-28 w-full" fill="none" viewBox="0 0 400 100">
+                <path
+                  d="M0 86 Q 110 74, 240 46"
+                  stroke="#0F172A"
+                  stroke-linecap="round"
+                  stroke-width="2.6"
+                ></path>
+                <path
+                  d="M240 46 Q 320 28, 400 14"
+                  stroke="#0EA5E9"
+                  stroke-dasharray="6 5"
+                  stroke-linecap="round"
+                  stroke-width="2.6"
+                ></path>
+                <line
+                  stroke="#94A3B8"
+                  stroke-dasharray="3 3"
+                  stroke-width="1.2"
+                  x1="240"
+                  x2="240"
+                  y1="6"
+                  y2="96"
+                ></line>
+                <path
+                  d="M0 86 Q 110 74, 240 46 Q 320 28, 400 14 L 400 100 L 0 100 Z"
+                  fill="url(#trajGrad)"
+                  opacity="0.14"
+                ></path>
+                <defs>
+                  <linearGradient id="trajGrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#0EA5E9"></stop>
+                    <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Row 2: Historical Demographic Twins & Explainable ML -->
+        <div class="reveal grid items-center gap-12 lg:grid-cols-12">
+          <div
+            class="card-lift order-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm lg:order-1 lg:col-span-7"
+          >
+            <div class="mb-4 flex items-center justify-between border-b border-zinc-200 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500"
+                >20-Year Historical Demographic Twins (Observed Outcomes &lt;= 2023)</span
+              >
+              <span class="text-xs font-semibold text-sky-600">Target: Pakistan (2004–2023)</span>
+            </div>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4"
+              >
+                <div>
+                  <p class="text-sm font-bold text-zinc-950">Kyrgyzstan (KGZ) • 1973–1992</p>
+                  <p class="text-xs text-zinc-500">
+                    Rank #1 • Standardized 20y trajectory analog • 1992–2012 observed outcome
+                  </p>
+                </div>
+                <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700"
+                  >dist 0.86</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4"
+              >
+                <div>
+                  <p class="text-sm font-bold text-zinc-950">Philippines (PHL) • 1984–2003</p>
+                  <p class="text-xs text-zinc-500">
+                    Rank #2 • Standardized 20y trajectory analog • 2003–2023 observed outcome
+                  </p>
+                </div>
+                <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700"
+                  >dist 0.94</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4"
+              >
+                <div>
+                  <p class="text-sm font-bold text-zinc-950">Malaysia (MYS) • 1971–1990</p>
+                  <p class="text-xs text-zinc-500">
+                    Rank #3 • Standardized 20y trajectory analog • 1990–2010 observed outcome
+                  </p>
+                </div>
+                <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700"
+                  >dist 1.18</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2 lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-600"
+              >02 • Explainable ML &amp; Twins</span
+            >
+            <h3 class="mt-2 text-3xl font-bold tracking-tight text-zinc-950">
+              Historical Demographic Twins &amp; Embargoed ML
+            </h3>
+            <p class="mt-4 text-base leading-relaxed text-zinc-600">
+              Match any sovereign country's 20-year standardized trajectory against historical peers
+              ending &lt;= 2003—so every subsequent 20-year outcome is 100% observed. Paired with
+              HDBSCAN/GMM/K-Means regimes and non-causal Grouped SHAP.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-700">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                5-year embargoed rolling folds + MAPIE split-conformal intervals (empirical)
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Side-by-side Persistence &amp; Demographic Momentum baselines on every benchmark
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Feature Row 3: Zero-hallucination Evidence-Grounded Q&A -->
+        <div class="reveal grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-600"
+              >03 • Grounded Data + Reasoning Q&amp;A</span
+            >
+            <h3 class="mt-2 text-3xl font-bold tracking-tight text-zinc-950">
+              Evidence-Grounded AI Q&amp;A with Claim Auditing
+            </h3>
+            <p class="mt-4 text-base leading-relaxed text-zinc-600">
+              Ask explanatory "why" questions, comparisons, or scenario prompts in plain English.
+              PopIntel pairs structured demographic reasoning with a two-stage deterministic Claim
+              Auditor.
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-zinc-700">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Every cited number bound to a turn-local ToolEvidenceLedger JSON path
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                Fail-closed verification + Hybrid BM25/FastEmbed methodology citations
+              </li>
+            </ul>
+            <div class="mt-7">
+              <a
+                class="cta-glow inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+                href="/chat"
+              >
+                Open PopIntel Chat
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="card-lift rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-sm lg:col-span-7"
+          >
+            <div class="rounded-xl border border-zinc-200 bg-white p-4">
+              <p class="text-xs font-semibold text-zinc-400">QUERY</p>
+              <p class="mt-1 text-sm font-medium text-zinc-900">
+                "What is the reason India has the most population?"
+              </p>
+            </div>
+            <div class="mt-4 rounded-xl border border-sky-200 bg-white p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-sky-700">VERIFIED DATA + REASONING</span>
+                <span
+                  class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700"
+                  >Claim Auditor • Verified</span
+                >
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-700">
+                India's position reflects the combination of a massive historical population base,
+                rapid mid-twentieth-century mortality declines ahead of fertility declines, and
+                strong demographic momentum from large reproductive-age cohorts—even as TFR fell
+                below replacement by 2023.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: AlternatingFeaturesSection -->
+
+    <!-- BEGIN: ArchitecturePipelineSection -->
+    <section class="galaxy-section py-24 text-white md:py-32" id="data-sources">
+      <div aria-hidden="true" class="galaxy-layer"></div>
+      <div class="relative z-10 mx-auto max-w-6xl px-6">
+        <div class="reveal max-w-2xl">
+          <h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+            Your demographic intelligence, built from verified sources.
+          </h2>
+          <p class="mt-4 text-base text-zinc-400">
+            Every metric flows through PopIntel's deterministic Schema 1.3 embedded DuckDB + Parquet
+            pipeline—serving CLI, REST API, FastMCP, Streamlit, and Web UI from one shared service
+            layer.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-center gap-10 lg:grid-cols-12">
+          <!-- Left: Architecture Components -->
+          <div class="reveal space-y-3 lg:col-span-5">
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">UN WPP 2024</span>
+              <span class="text-xs text-zinc-400">1950–2023 est. • 2024–2100 proj.</span>
+            </div>
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">World Bank WDI</span>
+              <span class="text-xs text-zinc-400">12 indicators • Lineage-checked</span>
+            </div>
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">Embedded DuckDB + Parquet</span>
+              <span class="text-xs text-zinc-400">Zero-daemon • 7.23M cohort rows</span>
+            </div>
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">Leslie Cohort Engine</span>
+              <span class="text-xs text-zinc-400">0.48% oracle MAPE • 19 ms p95</span>
+            </div>
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">Grouped SHAP &amp; Conformal ML</span>
+              <span class="text-xs text-zinc-400">5y embargo • Non-causal</span>
+            </div>
+            <div
+              class="card-lift-dark flex items-center justify-between rounded-xl border border-white/10 bg-charcoal px-4 py-3.5"
+            >
+              <span class="text-sm font-semibold text-white">FastAPI REST + FastMCP</span>
+              <span class="text-xs text-zinc-400">/v1/* + /mcp (7 tools, 2 resources)</span>
+            </div>
+          </div>
+
+          <!-- Right: Connected Live Profile Card -->
+          <div
+            class="reveal card-lift-dark rounded-2xl border border-white/15 bg-charcoal p-6 shadow-2xl lg:col-span-7"
+            data-purpose="live-profile-card"
+          >
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400"
+                  >Live API Snapshot • Schema 1.3</span
+                >
+                <h3 class="mt-1 text-xl font-bold text-white" id="pipeline-country">
+                  Pakistan (PAK)
+                </h3>
+              </div>
+              <span
+                class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400"
+                id="pipeline-status-badge"
+              >
+                UN WPP 2024 • 2023 Est.
+              </span>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4">
+              <div class="rounded-xl border border-white/10 bg-obsidian p-4">
+                <p class="text-xs text-zinc-400">Population (2023)</p>
+                <p class="mt-1 text-2xl font-bold text-white" id="pipeline-pop">245.67M</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-obsidian p-4">
+                <p class="text-xs text-zinc-400">TFR (2023)</p>
+                <p class="mt-1 text-2xl font-bold text-white" id="pipeline-tfr">3.61</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-obsidian p-4">
+                <p class="text-xs text-zinc-400">Median Age</p>
+                <p class="mt-1 text-2xl font-bold text-white" id="pipeline-med">20.3 yr</p>
+              </div>
+            </div>
+            <div class="mt-6 rounded-xl border border-white/10 bg-obsidian p-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400">
+                <span>Working-Age Share (15–64, Observed 2023)</span>
+                <span class="font-semibold text-sky-400" id="pipeline-working-share">59.1%</span>
+              </div>
+              <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+                <div
+                  class="pyramid-bar h-full rounded-full bg-sky-400"
+                  id="pipeline-working-bar"
+                  style="width: 59.1%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: ArchitecturePipelineSection -->
+
+    <!-- BEGIN: LesliePyramidSimulatorSection -->
+    <section class="bg-white py-24 text-zinc-900 md:py-32" id="simulator">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Left Text -->
+          <div class="reveal lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-600"
+              >Live Leslie Matrix Engine</span
+            >
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+              No static reports? No problem.
+            </h2>
+            <p class="mt-4 text-lg font-medium text-zinc-700">
+              Simulate fertility shocks live via <code class="text-sky-700">POST /v1/simulate/cohort</code>.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+              Pick a country and slide the target Total Fertility Rate (TFR) to run PopIntel's
+              single-year (0–100+) Leslie cohort-component simulator over a 30-year horizon
+              (2023→2053) and watch real male and female age bands recalculate live.
+            </p>
+            <p class="mt-4 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs text-zinc-600">
+              <strong>Scenario Engine — Not a Probabilistic Forecast:</strong> Origin ASFR shape is
+              scaled linearly to target TFR over 15 years with trailing 5-year net migration.
+            </p>
+          </div>
+
+          <!-- Right Dark UI Card: Live Leslie Pyramid Simulator -->
+          <div
+            class="reveal card-lift-dark rounded-2xl border border-zinc-800 bg-obsidian p-6 text-white shadow-2xl lg:col-span-7"
+            data-purpose="leslie-pyramid-simulator"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <h3 class="text-base font-bold text-white">Leslie Pyramid Simulator</h3>
+                <p class="text-xs text-zinc-400" id="sim-subtitle">
+                  Pakistan (PAK) • 2053 Simulated (+30y from 2023)
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <select
+                  aria-label="Simulator Country"
+                  class="rounded-lg border border-white/15 bg-charcoal px-2.5 py-1 text-xs font-medium text-zinc-200 focus:border-sky-400 focus:ring-0"
+                  id="sim-country-select"
+                >
+                  <option value="PAK">Pakistan (PAK)</option>
+                  <option value="IND">India (IND)</option>
+                  <option value="JPN">Japan (JPN)</option>
+                  <option value="NGA">Nigeria (NGA)</option>
+                  <option value="BRA">Brazil (BRA)</option>
+                  <option value="USA">United States (USA)</option>
+                </select>
+                <div class="flex items-center gap-3 text-xs">
+                  <span class="flex items-center gap-1.5 text-sky-400"
+                    ><span class="h-2 w-2 rounded-full bg-sky-400"></span> Male</span
+                  >
+                  <span class="flex items-center gap-1.5 text-indigo-400"
+                    ><span class="h-2 w-2 rounded-full bg-indigo-400"></span> Female</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Age Cohorts (recalculated via POST /v1/simulate/cohort) -->
+            <div class="mt-6 space-y-4 text-xs">
+              <div class="grid grid-cols-12 items-center gap-2">
+                <div class="col-span-5 flex justify-end">
+                  <div
+                    class="pyramid-bar h-4 rounded-l bg-sky-500/80"
+                    id="pyramid-bar-male-65-plus"
+                    style="width: 18%"
+                  ></div>
+                </div>
+                <div class="col-span-2 text-center font-semibold text-zinc-400">65+</div>
+                <div class="col-span-5 flex justify-start">
+                  <div
+                    class="pyramid-bar h-4 rounded-r bg-indigo-500/80"
+                    id="pyramid-bar-female-65-plus"
+                    style="width: 20%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-2">
+                <div class="col-span-5 flex justify-end">
+                  <div
+                    class="pyramid-bar h-4 rounded-l bg-sky-500/80"
+                    id="pyramid-bar-male-40-64"
+                    style="width: 44%"
+                  ></div>
+                </div>
+                <div class="col-span-2 text-center font-semibold text-zinc-400">40–64</div>
+                <div class="col-span-5 flex justify-start">
+                  <div
+                    class="pyramid-bar h-4 rounded-r bg-indigo-500/80"
+                    id="pyramid-bar-female-40-64"
+                    style="width: 42%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-2">
+                <div class="col-span-5 flex justify-end">
+                  <div
+                    class="pyramid-bar h-4 rounded-l bg-sky-500/80"
+                    id="pyramid-bar-male-15-39"
+                    style="width: 72%"
+                  ></div>
+                </div>
+                <div class="col-span-2 text-center font-semibold text-zinc-400">15–39</div>
+                <div class="col-span-5 flex justify-start">
+                  <div
+                    class="pyramid-bar h-4 rounded-r bg-indigo-500/80"
+                    id="pyramid-bar-female-15-39"
+                    style="width: 68%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-2">
+                <div class="col-span-5 flex justify-end">
+                  <div
+                    class="pyramid-bar h-4 rounded-l bg-sky-400"
+                    id="pyramid-bar-male-0-14"
+                    style="width: 86%"
+                  ></div>
+                </div>
+                <div class="col-span-2 text-center font-semibold text-zinc-200">0–14</div>
+                <div class="col-span-5 flex justify-start">
+                  <div
+                    class="pyramid-bar h-4 rounded-r bg-indigo-400"
+                    id="pyramid-bar-female-0-14"
+                    style="width: 82%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Simulation Metrics Row -->
+            <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-lg border border-white/10 bg-charcoal px-3 py-2">
+                <p class="text-[10px] uppercase tracking-wider text-zinc-400">2053 Simulated Pop</p>
+                <p class="mt-0.5 text-sm font-bold text-white" id="sim-pop-target">—</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-charcoal px-3 py-2">
+                <p class="text-[10px] uppercase tracking-wider text-zinc-400">30y Change</p>
+                <p class="mt-0.5 text-sm font-bold text-sky-400" id="sim-pct-change">—</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-charcoal px-3 py-2">
+                <p class="text-[10px] uppercase tracking-wider text-zinc-400">Momentum Share</p>
+                <p class="mt-0.5 text-sm font-bold text-emerald-400" id="sim-momentum-share">—</p>
+              </div>
+            </div>
+
+            <!-- Target TFR Adjustment Slider -->
+            <div class="mt-5 rounded-xl border border-white/10 bg-charcoal p-4">
+              <div class="mb-2 flex items-center justify-between text-xs">
+                <label class="font-semibold text-zinc-300" for="tfr-slider"
+                  >Target TFR Adjustment (15y convergence)</label
+                >
+                <span class="font-bold text-sky-400" id="tfr-value">2.50</span>
+              </div>
+              <input
+                class="tfr-slider w-full"
+                id="tfr-slider"
+                max="5.0"
+                min="0.8"
+                step="0.05"
+                type="range"
+                value="2.50"
+              />
+              <div class="mt-1.5 flex justify-between text-[10px] text-zinc-500">
+                <span>0.80 (Ultra-Low)</span>
+                <span>2.10 (Replacement)</span>
+                <span>5.00 (High)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: LesliePyramidSimulatorSection -->
+
+    <!-- BEGIN: PricingSection (Open-Source Local-First Editions) -->
+    <section class="bg-[#F8F9FA] py-24 text-zinc-900 md:py-32" id="pricing">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
+            Open source. Local-first. Zero lock-in.
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base text-zinc-600">
+            Run every PopIntel workflow locally with embedded DuckDB and zero paid API keys, or plug
+            in Gemini/OpenAI/Anthropic/Ollama via <code class="text-zinc-800">.env</code>.
+          </p>
+        </div>
+
+        <div class="reveal mt-14 grid gap-8 lg:grid-cols-3">
+          <div
+            class="card-lift flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm"
+          >
+            <div>
+              <h3 class="text-lg font-bold text-zinc-950">Sample Bundle (Offline)</h3>
+              <p class="mt-1 text-sm text-zinc-500">Instant quickstart in under 60 seconds.</p>
+              <p class="mt-6 text-4xl font-extrabold text-zinc-950">MIT</p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-600">
+                <li>• 15 curated countries (3.91 MiB Parquet)</li>
+                <li>• Full Leslie Pyramid &amp; Momentum engine</li>
+                <li>• Zero external downloads or API keys</li>
+              </ul>
+            </div>
+            <a
+              class="mt-8 block rounded-xl border border-zinc-300 bg-white py-2.5 text-center text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50"
+              href="/chat"
+            >
+              Try PopIntel Chat
+            </a>
+          </div>
+
+          <div
+            class="card-lift relative flex flex-col justify-between rounded-2xl border-2 border-sky-500 bg-white p-8 shadow-lg"
+          >
+            <span
+              class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-sky-500 px-3 py-0.5 text-xs font-semibold text-white"
+            >
+              Full v0.1.0 Platform
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-zinc-950">Global Research Stack</h3>
+              <p class="mt-1 text-sm text-zinc-500">All 237 locations + ML + Claim-Audited AI.</p>
+              <p class="mt-6 text-4xl font-extrabold text-zinc-950">Free</p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-600">
+                <li>• Full UN WPP 2024 + World Bank WDI</li>
+                <li>• Embargoed ML + Conformal PIs + Grouped SHAP</li>
+                <li>• Historical Demographic Twins + Hybrid RAG</li>
+                <li>• Gemini / Ollama / OpenAI / Anthropic Q&amp;A</li>
+              </ul>
+            </div>
+            <a
+              class="cta-glow mt-8 block rounded-xl bg-zinc-950 py-2.5 text-center text-sm font-semibold text-white hover:bg-zinc-800"
+              href="/chat"
+            >
+              Launch Platform
+            </a>
+          </div>
+
+          <div
+            class="card-lift flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm"
+          >
+            <div>
+              <h3 class="text-lg font-bold text-zinc-950">REST API &amp; FastMCP</h3>
+              <p class="mt-1 text-sm text-zinc-500">For agent workflows &amp; data pipelines.</p>
+              <p class="mt-6 text-4xl font-extrabold text-zinc-950">Open</p>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-600">
+                <li>• 13 typed FastAPI REST endpoints (&lt; 200 ms p95)</li>
+                <li>• 7 FastMCP tools + 2 resources (stdio &amp; /mcp)</li>
+                <li>• CPU-only Docker Compose single-command boot</li>
+              </ul>
+            </div>
+            <a
+              class="mt-8 block rounded-xl border border-zinc-300 bg-white py-2.5 text-center text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50"
+              href="/docs"
+            >
+              Open API Docs
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: PricingSection -->
+
+    <!-- BEGIN: FAQSection -->
+    <section class="bg-white py-24 text-zinc-900 md:py-32" id="methodology">
+      <div class="reveal mx-auto max-w-3xl px-6">
+        <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+          Frequently asked questions
+        </h2>
+        <div
+          class="mt-10 divide-y divide-zinc-200 border-t border-b border-zinc-200"
+          data-purpose="faq-accordion"
+        >
+          <div class="py-5">
+            <button
+              aria-expanded="true"
+              class="faq-toggle flex w-full items-center justify-between text-left text-base font-semibold text-zinc-950"
+              type="button"
+            >
+              <span>How does PopIntel prevent hallucinated numbers?</span>
+              <span class="faq-chevron ml-4 text-lg leading-none text-zinc-400">+</span>
+            </button>
+            <div class="accordion-body is-open">
+              <div class="accordion-inner">
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                  Every quantitative claim in PopIntel is retrieved deterministically from our
+                  Schema 1.3 embedded DuckDB + Parquet store containing verified UN WPP 2024 and
+                  World Bank WDI records, then checked by our two-stage Numeric Claim Auditor
+                  against the turn's ToolEvidenceLedger (with fail-closed abstention on any
+                  unverified figure).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between text-left text-base font-semibold text-zinc-950"
+              type="button"
+            >
+              <span>What is the Leslie Cohort-Component Simulator?</span>
+              <span class="faq-chevron ml-4 text-lg leading-none text-zinc-400">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                  It is a vectorized single-year (0–100+) sex-stratified cohort-component model
+                  using stock-to-stock survival ratios (L(x+1)/L(x) with T100/T99 open-group
+                  closure) that lets you simulate fertility, life-expectancy, and migration shifts
+                  through 2100 alongside an exact 3-run additive demographic momentum decomposition.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between text-left text-base font-semibold text-zinc-950"
+              type="button"
+            >
+              <span>Why does ML training stop at 2023?</span>
+              <span class="faq-chevron ml-4 text-lg leading-none text-zinc-400">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                  UN WPP 2024 historical observed/estimated series end in 2023; values for
+                  2024–2100 are official UN Medium projections. PopIntel enforces a hard
+                  <code>year &lt;= 2023</code> cutoff and mandatory 5-year rolling embargo gaps so
+                  ML models never train or evaluate on modeled projections.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between text-left text-base font-semibold text-zinc-950"
+              type="button"
+            >
+              <span>How do Historical Demographic Twins work?</span>
+              <span class="faq-chevron ml-4 text-lg leading-none text-zinc-400">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                  PopIntel standardizes 20-year trajectories of TFR, median age, total dependency
+                  ratio, and urbanization % and matches a country against historical 20-year windows
+                  ending &lt;= 2003 (excluding own country) so every subsequent 20-year outcome is
+                  100% observed (&lt;= 2023). Twins are descriptive historical analogs, never causal
+                  forecasts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button
+              aria-expanded="false"
+              class="faq-toggle flex w-full items-center justify-between text-left text-base font-semibold text-zinc-950"
+              type="button"
+            >
+              <span>Can I integrate PopIntel via REST API or MCP?</span>
+              <span class="faq-chevron ml-4 text-lg leading-none text-zinc-400">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p class="mt-3 text-sm leading-relaxed text-zinc-600">
+                  Yes. Explore the interactive OpenAPI documentation at <code>/docs</code>, call any
+                  typed <code>/v1/*</code> JSON endpoint directly, or connect Claude Desktop /
+                  Cursor / Gemini CLI to PopIntel's 7-tool FastMCP server via
+                  <code>popintel mcp</code> (stdio) or Streamable HTTP at <code>/mcp</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: FAQSection -->
+
+    <!-- BEGIN: ClosingCTASection -->
+    <section class="galaxy-section py-24 text-center text-white md:py-32">
+      <div aria-hidden="true" class="galaxy-layer"></div>
+      <div class="reveal relative z-10 mx-auto max-w-3xl px-6">
+        <h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          Stop guessing. <span class="text-sky-400">Analyze with evidence.</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-base text-zinc-400">
+          Ask any global demographic question and inspect every verified figure, source citation,
+          and tool trace in real time.
+        </p>
+        <form
+          class="composer-shell mx-auto mt-10 flex max-w-lg flex-col gap-2 rounded-2xl border border-white/15 bg-charcoal p-2 sm:flex-row sm:items-center"
+          id="closing-cta-form"
+        >
+          <input
+            aria-label="Ask a demographic question or enter a country"
+            class="flex-1 border-0 bg-transparent px-4 py-2 text-sm text-white placeholder-zinc-500 focus:ring-0"
+            id="closing-cta-input"
+            placeholder="Ask a question (e.g., Why is Japan aging so fast?)..."
+            type="text"
+          />
+          <button
+            class="cta-glow rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+            type="submit"
+          >
+            Try PopIntel
+          </button>
+        </form>
+      </div>
+    </section>
+    <!-- END: ClosingCTASection -->
+  </main>
+
+  <!-- BEGIN: MainFooter -->
+  <footer class="galaxy-section border-t border-white/10 py-16 text-sm text-zinc-400">
+    <div aria-hidden="true" class="galaxy-layer" data-meteor-count="2" data-star-count="28"></div>
+    <div class="relative z-10 mx-auto max-w-6xl px-6">
+      <div class="grid gap-10 md:grid-cols-4">
+        <div>
+          <span class="text-base font-bold text-white">PopIntel</span>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-500">
+            Evidence-First Global Population Intelligence. Powered by UN WPP 2024, World Bank WDI,
+            and Embedded DuckDB.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white">Platform</h4>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a class="transition-colors hover:text-white" href="/chat">PopIntel AI Chat</a></li>
+            <li><a class="transition-colors hover:text-white" href="#features">Country Deep-Dive</a></li>
+            <li><a class="transition-colors hover:text-white" href="#simulator">Leslie Simulator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white">Data &amp; ML</h4>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a class="transition-colors hover:text-white" href="#data-sources">UN WPP 2024</a></li>
+            <li><a class="transition-colors hover:text-white" href="#data-sources">World Bank WDI</a></li>
+            <li><a class="transition-colors hover:text-white" href="#methodology">Grouped SHAP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white">Developers</h4>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a class="transition-colors hover:text-white" href="/docs">REST API Docs</a></li>
+            <li><a class="transition-colors hover:text-white" href="/health">Health Endpoint</a></li>
+            <li><a class="transition-colors hover:text-white" href="#methodology">MCP Server (/mcp)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 sm:flex-row"
+      >
+        <p>© 2026 PopIntel • MIT Licence • Local-First Evidence Engine</p>
+        <div class="flex gap-6">
+          <a class="transition-colors hover:text-zinc-300" href="/docs">OpenAPI Spec</a>
+          <a class="transition-colors hover:text-zinc-300" href="/chat">Launch Chat</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: MainFooter -->
+
+  <script src="/static/galaxy.js"></script>
+  <script src="/static/landing.js"></script>
+</body>
+</html>

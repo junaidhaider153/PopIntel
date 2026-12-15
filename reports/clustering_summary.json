@@ -1,0 +1,3716 @@
+{
+  "generated_at_utc": "2026-12-14T15:45:35.581902+00:00",
+  "reference_year": 2023,
+  "n_countries": 158,
+  "features_used": [
+    "tfr",
+    "median_age",
+    "life_expectancy_both",
+    "net_migration_rate_per_1000",
+    "past_5y_growth_pct",
+    "gdp_per_capita_ppp_const",
+    "urban_population_pct",
+    "dependency_ratio_total"
+  ],
+  "preprocessing": "yeo_johnson_and_robust_scaler",
+  "exploratory_label": "exploratory_profile_not_causal",
+  "disclaimer": "Exploratory demographic profiles derived from cross-sectional statistical clustering (Yeo-Johnson + RobustScaler); cluster memberships summarize observed co-variation and do not represent causal mechanisms or fixed developmental stages.",
+  "hdbscan_benchmark": {
+    "algorithm": "hdbscan",
+    "selected_k": null,
+    "n_clusters": 3,
+    "n_outliers": 68,
+    "silhouette_score": 0.451436,
+    "davies_bouldin_score": 0.840019,
+    "bic": null
+  },
+  "gmm_benchmark": {
+    "algorithm": "gmm",
+    "selected_k": 6,
+    "n_clusters": 6,
+    "n_outliers": 0,
+    "silhouette_score": 0.218051,
+    "davies_bouldin_score": 1.152617,
+    "bic": 1344.2938
+  },
+  "kmeans_benchmark": {
+    "algorithm": "kmeans_baseline",
+    "selected_k": 4,
+    "n_clusters": 4,
+    "n_outliers": 0,
+    "silhouette_score": 0.389304,
+    "davies_bouldin_score": 0.812341,
+    "bic": null
+  },
+  "gmm_k_curve": [
+    {
+      "algorithm": "gmm",
+      "selected_k": 3,
+      "n_clusters": 3,
+      "n_outliers": 0,
+      "silhouette_score": 0.334002,
+      "davies_bouldin_score": 1.057192,
+      "bic": 1456.4641
+    },
+    {
+      "algorithm": "gmm",
+      "selected_k": 4,
+      "n_clusters": 4,
+      "n_outliers": 0,
+      "silhouette_score": 0.377133,
+      "davies_bouldin_score": 0.83061,
+      "bic": 1373.3169
+    },
+    {
+      "algorithm": "gmm",
+      "selected_k": 5,
+      "n_clusters": 5,
+      "n_outliers": 0,
+      "silhouette_score": 0.314593,
+      "davies_bouldin_score": 0.919389,
+      "bic": 1374.159
+    },
+    {
+      "algorithm": "gmm",
+      "selected_k": 6,
+      "n_clusters": 6,
+      "n_outliers": 0,
+      "silhouette_score": 0.218051,
+      "davies_bouldin_score": 1.152617,
+      "bic": 1344.2938
+    },
+    {
+      "algorithm": "gmm",
+      "selected_k": 7,
+      "n_clusters": 7,
+      "n_outliers": 0,
+      "silhouette_score": 0.290887,
+      "davies_bouldin_score": 0.982986,
+      "bic": 1411.2552
+    },
+    {
+      "algorithm": "gmm",
+      "selected_k": 8,
+      "n_clusters": 8,
+      "n_outliers": 0,
+      "silhouette_score": 0.235251,
+      "davies_bouldin_score": 1.177959,
+      "bic": 1493.5667
+    }
+  ],
+  "kmeans_k_curve": [
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 3,
+      "n_clusters": 3,
+      "n_outliers": 0,
+      "silhouette_score": 0.341744,
+      "davies_bouldin_score": 0.981484,
+      "bic": null
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 4,
+      "n_clusters": 4,
+      "n_outliers": 0,
+      "silhouette_score": 0.389304,
+      "davies_bouldin_score": 0.812341,
+      "bic": null
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 5,
+      "n_clusters": 5,
+      "n_outliers": 0,
+      "silhouette_score": 0.348608,
+      "davies_bouldin_score": 0.867059,
+      "bic": null
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 6,
+      "n_clusters": 6,
+      "n_outliers": 0,
+      "silhouette_score": 0.345399,
+      "davies_bouldin_score": 0.802932,
+      "bic": null
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 7,
+      "n_clusters": 7,
+      "n_outliers": 0,
+      "silhouette_score": 0.290889,
+      "davies_bouldin_score": 0.995939,
+      "bic": null
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "selected_k": 8,
+      "n_clusters": 8,
+      "n_outliers": 0,
+      "silhouette_score": 0.298588,
+      "davies_bouldin_score": 0.877433,
+      "bic": null
+    }
+  ],
+  "hdbscan_outliers": [
+    "ALB",
+    "ARE",
+    "ARM",
+    "AZE",
+    "BGD",
+    "BHR",
+    "BIH",
+    "CAF",
+    "CAN",
+    "CHL",
+    "COL",
+    "CRI",
+    "CUB",
+    "CYP",
+    "EGY",
+    "ERI",
+    "GAB",
+    "GNQ",
+    "GRC",
+    "HTI",
+    "IRL",
+    "IRN",
+    "ISR",
+    "JAM",
+    "JOR",
+    "JPN",
+    "KGZ",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LKA",
+    "LSO",
+    "LTU",
+    "MDA",
+    "MKD",
+    "MMR",
+    "MUS",
+    "MYS",
+    "NAM",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PER",
+    "PNG",
+    "PSE",
+    "QAT",
+    "ROU",
+    "SAU",
+    "SDN",
+    "SGP",
+    "SLV",
+    "SOM",
+    "SSD",
+    "SWZ",
+    "SYR",
+    "TCD",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TUR",
+    "UKR",
+    "URY",
+    "VEN",
+    "XKX",
+    "YEM",
+    "ZAF",
+    "ZWE"
+  ],
+  "hdbscan_profiles": [
+    {
+      "algorithm": "hdbscan",
+      "cluster_id": -1,
+      "profile_label": "Outlier / distinct demographic profile (HDBSCAN noise)",
+      "country_count": 68,
+      "sample_countries": [
+        "ALB",
+        "ARE",
+        "ARM",
+        "AZE",
+        "BGD"
+      ],
+      "median_features": {
+        "tfr": 1.9821,
+        "median_age": 29.4924,
+        "life_expectancy_both": 75.3045,
+        "net_migration_rate_per_1000": -0.1045,
+        "past_5y_growth_pct": 1.1713,
+        "gdp_per_capita_ppp_const": 17365.338,
+        "urban_population_pct": 65.7779,
+        "dependency_ratio_total": 53.1661
+      }
+    },
+    {
+      "algorithm": "hdbscan",
+      "cluster_id": 0,
+      "profile_label": "High-fertility youthful regime (exploratory)",
+      "country_count": 31,
+      "sample_countries": [
+        "AFG",
+        "AGO",
+        "BDI",
+        "BEN",
+        "BFA"
+      ],
+      "median_features": {
+        "tfr": 4.1924,
+        "median_age": 17.7722,
+        "life_expectancy_both": 63.6996,
+        "net_migration_rate_per_1000": -0.275,
+        "past_5y_growth_pct": 2.5815,
+        "gdp_per_capita_ppp_const": 3168.0308,
+        "urban_population_pct": 44.3755,
+        "dependency_ratio_total": 80.7849
+      }
+    },
+    {
+      "algorithm": "hdbscan",
+      "cluster_id": 1,
+      "profile_label": "Transitioning mid-fertility regime (exploratory)",
+      "country_count": 28,
+      "sample_countries": [
+        "ARG",
+        "BOL",
+        "BRA",
+        "BWA",
+        "DJI"
+      ],
+      "median_features": {
+        "tfr": 2.2366,
+        "median_age": 27.8565,
+        "life_expectancy_both": 73.5657,
+        "net_migration_rate_per_1000": -0.6215,
+        "past_5y_growth_pct": 1.2096,
+        "gdp_per_capita_ppp_const": 13534.7998,
+        "urban_population_pct": 62.9023,
+        "dependency_ratio_total": 52.6346
+      }
+    },
+    {
+      "algorithm": "hdbscan",
+      "cluster_id": 2,
+      "profile_label": "Low-fertility aging regime (exploratory)",
+      "country_count": 31,
+      "sample_countries": [
+        "AUS",
+        "AUT",
+        "BEL",
+        "BGR",
+        "BLR"
+      ],
+      "median_features": {
+        "tfr": 1.448,
+        "median_age": 41.8171,
+        "life_expectancy_both": 81.3777,
+        "net_migration_rate_per_1000": 2.79,
+        "past_5y_growth_pct": 0.2993,
+        "gdp_per_capita_ppp_const": 47986.4196,
+        "urban_population_pct": 74.0063,
+        "dependency_ratio_total": 56.7422
+      }
+    }
+  ],
+  "gmm_profiles": [
+    {
+      "algorithm": "gmm",
+      "cluster_id": 0,
+      "profile_label": "Low-fertility aging regime (exploratory)",
+      "country_count": 12,
+      "sample_countries": [
+        "BHR",
+        "CHE",
+        "CYP",
+        "ESP",
+        "IRL"
+      ],
+      "median_features": {
+        "tfr": 1.419,
+        "median_age": 38.0858,
+        "life_expectancy_both": 82.8598,
+        "net_migration_rate_per_1000": 7.4545,
+        "past_5y_growth_pct": 0.7732,
+        "gdp_per_capita_ppp_const": 61150.8747,
+        "urban_population_pct": 84.7408,
+        "dependency_ratio_total": 42.1833
+      }
+    },
+    {
+      "algorithm": "gmm",
+      "cluster_id": 1,
+      "profile_label": "High-fertility youthful regime (exploratory)",
+      "country_count": 42,
+      "sample_countries": [
+        "AFG",
+        "AGO",
+        "BDI",
+        "BEN",
+        "BFA"
+      ],
+      "median_features": {
+        "tfr": 4.129,
+        "median_age": 18.1207,
+        "life_expectancy_both": 64.1038,
+        "net_migration_rate_per_1000": -0.572,
+        "past_5y_growth_pct": 2.4502,
+        "gdp_per_capita_ppp_const": 3191.9269,
+        "urban_population_pct": 42.9639,
+        "dependency_ratio_total": 78.7539
+      }
+    },
+    {
+      "algorithm": "gmm",
+      "cluster_id": 2,
+      "profile_label": "High-migration outlier regime (exploratory)",
+      "country_count": 6,
+      "sample_countries": [
+        "ARE",
+        "ARM",
+        "OMN",
+        "SSD",
+        "SYR"
+      ],
+      "median_features": {
+        "tfr": 2.6187,
+        "median_age": 25.7583,
+        "life_expectancy_both": 73.9014,
+        "net_migration_rate_per_1000": 29.571,
+        "past_5y_growth_pct": 2.3175,
+        "gdp_per_capita_ppp_const": 28598.1837,
+        "urban_population_pct": 68.9315,
+        "dependency_ratio_total": 52.3172
+      }
+    },
+    {
+      "algorithm": "gmm",
+      "cluster_id": 3,
+      "profile_label": "Transitioning mid-fertility regime (exploratory)",
+      "country_count": 42,
+      "sample_countries": [
+        "BGD",
+        "BOL",
+        "BRA",
+        "DJI",
+        "DOM"
+      ],
+      "median_features": {
+        "tfr": 2.3878,
+        "median_age": 26.8332,
+        "life_expectancy_both": 72.3563,
+        "net_migration_rate_per_1000": -0.4835,
+        "past_5y_growth_pct": 1.3815,
+        "gdp_per_capita_ppp_const": 12650.9615,
+        "urban_population_pct": 62.9023,
+        "dependency_ratio_total": 53.7746
+      }
+    },
+    {
+      "algorithm": "gmm",
+      "cluster_id": 4,
+      "profile_label": "High-migration outlier regime (exploratory)",
+      "country_count": 4,
+      "sample_countries": [
+        "GRC",
+        "NPL",
+        "SDN",
+        "XKX"
+      ],
+      "median_features": {
+        "tfr": 1.7648,
+        "median_age": 28.0544,
+        "life_expectancy_both": 74.1932,
+        "net_migration_rate_per_1000": -16.2395,
+        "past_5y_growth_pct": 0.2269,
+        "gdp_per_capita_ppp_const": 9550.7167,
+        "urban_population_pct": 57.8269,
+        "dependency_ratio_total": 56.469
+      }
+    },
+    {
+      "algorithm": "gmm",
+      "cluster_id": 5,
+      "profile_label": "Low-fertility aging regime (exploratory)",
+      "country_count": 52,
+      "sample_countries": [
+        "ALB",
+        "ARG",
+        "AUS",
+        "AUT",
+        "AZE"
+      ],
+      "median_features": {
+        "tfr": 1.4662,
+        "median_age": 40.3012,
+        "life_expectancy_both": 78.0192,
+        "net_migration_rate_per_1000": 0.8275,
+        "past_5y_growth_pct": 0.276,
+        "gdp_per_capita_ppp_const": 38389.8346,
+        "urban_population_pct": 73.2338,
+        "dependency_ratio_total": 53.4529
+      }
+    }
+  ],
+  "kmeans_profiles": [
+    {
+      "algorithm": "kmeans_baseline",
+      "cluster_id": 0,
+      "profile_label": "High-migration outlier regime (exploratory)",
+      "country_count": 7,
+      "sample_countries": [
+        "ALB",
+        "AZE",
+        "GRC",
+        "NPL",
+        "SDN"
+      ],
+      "median_features": {
+        "tfr": 1.5454,
+        "median_age": 32.5962,
+        "life_expectancy_both": 74.4286,
+        "net_migration_rate_per_1000": -13.8,
+        "past_5y_growth_pct": -0.5233,
+        "gdp_per_capita_ppp_const": 15916.958,
+        "urban_population_pct": 58.5075,
+        "dependency_ratio_total": 49.6078
+      }
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "cluster_id": 1,
+      "profile_label": "High-fertility youthful regime (exploratory)",
+      "country_count": 61,
+      "sample_countries": [
+        "AFG",
+        "AGO",
+        "BDI",
+        "BEN",
+        "BFA"
+      ],
+      "median_features": {
+        "tfr": 3.7239,
+        "median_age": 19.1293,
+        "life_expectancy_both": 66.0346,
+        "net_migration_rate_per_1000": -0.296,
+        "past_5y_growth_pct": 2.275,
+        "gdp_per_capita_ppp_const": 4875.2512,
+        "urban_population_pct": 43.6984,
+        "dependency_ratio_total": 73.7086
+      }
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "cluster_id": 2,
+      "profile_label": "Near/below-replacement mature regime (exploratory)",
+      "country_count": 83,
+      "sample_countries": [
+        "ARG",
+        "AUS",
+        "AUT",
+        "BEL",
+        "BGR"
+      ],
+      "median_features": {
+        "tfr": 1.56,
+        "median_age": 36.9328,
+        "life_expectancy_both": 77.817,
+        "net_migration_rate_per_1000": 0.732,
+        "past_5y_growth_pct": 0.6291,
+        "gdp_per_capita_ppp_const": 34886.2026,
+        "urban_population_pct": 74.6081,
+        "dependency_ratio_total": 52.543
+      }
+    },
+    {
+      "algorithm": "kmeans_baseline",
+      "cluster_id": 3,
+      "profile_label": "High-migration outlier regime (exploratory)",
+      "country_count": 7,
+      "sample_countries": [
+        "ARE",
+        "ARM",
+        "LTU",
+        "OMN",
+        "SSD"
+      ],
+      "median_features": {
+        "tfr": 2.5251,
+        "median_age": 29.2679,
+        "life_expectancy_both": 75.6827,
+        "net_migration_rate_per_1000": 28.19,
+        "past_5y_growth_pct": 2.2772,
+        "gdp_per_capita_ppp_const": 37793.6164,
+        "urban_population_pct": 68.5755,
+        "dependency_ratio_total": 53.2786
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "iso3": "AFG",
+      "country_name": "Afghanistan",
+      "region": "Asia",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.8403,
+        "median_age": 16.9404,
+        "life_expectancy_both": 66.0346,
+        "net_migration_rate_per_1000": -1.181,
+        "past_5y_growth_pct": 2.4517,
+        "gdp_per_capita_ppp_const": 1983.8126,
+        "urban_population_pct": 25.4731,
+        "dependency_ratio_total": 84.4025
+      }
+    },
+    {
+      "iso3": "AGO",
+      "country_name": "Angola",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 5.1239,
+        "median_age": 16.4524,
+        "life_expectancy_both": 64.617,
+        "net_migration_rate_per_1000": -0.027,
+        "past_5y_growth_pct": 3.3007,
+        "gdp_per_capita_ppp_const": 8597.5388,
+        "urban_population_pct": 69.8515,
+        "dependency_ratio_total": 90.3572
+      }
+    },
+    {
+      "iso3": "ALB",
+      "country_name": "Albania",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 1.3479,
+        "median_age": 36.2768,
+        "life_expectancy_both": 79.6019,
+        "net_migration_rate_per_1000": -9.019,
+        "past_5y_growth_pct": -0.5233,
+        "gdp_per_capita_ppp_const": 20501.6471,
+        "urban_population_pct": 58.2106,
+        "dependency_ratio_total": 49.6078
+      }
+    },
+    {
+      "iso3": "ARE",
+      "country_name": "United Arab Emirates",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 1.2,
+        "median_age": 31.2317,
+        "life_expectancy_both": 82.9091,
+        "net_migration_rate_per_1000": 28.19,
+        "past_5y_growth_pct": 2.3579,
+        "gdp_per_capita_ppp_const": 70239.8328,
+        "urban_population_pct": 85.6681,
+        "dependency_ratio_total": 22.1123
+      }
+    },
+    {
+      "iso3": "ARG",
+      "country_name": "Argentina",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5,
+        "median_age": 32.1217,
+        "life_expectancy_both": 77.3947,
+        "net_migration_rate_per_1000": 0.091,
+        "past_5y_growth_pct": 0.4368,
+        "gdp_per_capita_ppp_const": 27230.3968,
+        "urban_population_pct": 92.1945,
+        "dependency_ratio_total": 52.8756
+      }
+    },
+    {
+      "iso3": "ARM",
+      "country_name": "Armenia",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 1.714,
+        "median_age": 35.8324,
+        "life_expectancy_both": 75.6827,
+        "net_migration_rate_per_1000": 25.481,
+        "past_5y_growth_pct": -0.0696,
+        "gdp_per_capita_ppp_const": 19402.7511,
+        "urban_population_pct": 65.6957,
+        "dependency_ratio_total": 48.8687
+      }
+    },
+    {
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "region": "Oceania",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.638,
+        "median_age": 37.7512,
+        "life_expectancy_both": 83.9228,
+        "net_migration_rate_per_1000": 5.302,
+        "past_5y_growth_pct": 1.0918,
+        "gdp_per_capita_ppp_const": 60684.9596,
+        "urban_population_pct": 87.4867,
+        "dependency_ratio_total": 54.6879
+      }
+    },
+    {
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3175,
+        "median_age": 43.0857,
+        "life_expectancy_both": 81.9559,
+        "net_migration_rate_per_1000": 0.528,
+        "past_5y_growth_pct": 0.6987,
+        "gdp_per_capita_ppp_const": 64536.2076,
+        "urban_population_pct": 69.2265,
+        "dependency_ratio_total": 52.2065
+      }
+    },
+    {
+      "iso3": "AZE",
+      "country_name": "Azerbaijan",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 1.6705,
+        "median_age": 32.5962,
+        "life_expectancy_both": 74.4286,
+        "net_migration_rate_per_1000": -8.153,
+        "past_5y_growth_pct": 0.6298,
+        "gdp_per_capita_ppp_const": 21310.7387,
+        "urban_population_pct": 58.5075,
+        "dependency_ratio_total": 43.5715
+      }
+    },
+    {
+      "iso3": "BDI",
+      "country_name": "Burundi",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.8784,
+        "median_age": 15.9017,
+        "life_expectancy_both": 63.6511,
+        "net_migration_rate_per_1000": 0.146,
+        "past_5y_growth_pct": 2.9985,
+        "gdp_per_capita_ppp_const": 1033.0094,
+        "urban_population_pct": 23.5535,
+        "dependency_ratio_total": 93.034
+      }
+    },
+    {
+      "iso3": "BEL",
+      "country_name": "Belgium",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3795,
+        "median_age": 41.4401,
+        "life_expectancy_both": 82.115,
+        "net_migration_rate_per_1000": 3.558,
+        "past_5y_growth_pct": 0.5175,
+        "gdp_per_capita_ppp_const": 63042.01,
+        "urban_population_pct": 87.5515,
+        "dependency_ratio_total": 57.171
+      }
+    },
+    {
+      "iso3": "BEN",
+      "country_name": "Benin",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.5564,
+        "median_age": 17.7722,
+        "life_expectancy_both": 60.7738,
+        "net_migration_rate_per_1000": -0.014,
+        "past_5y_growth_pct": 2.6744,
+        "gdp_per_capita_ppp_const": 3721.2125,
+        "urban_population_pct": 51.7458,
+        "dependency_ratio_total": 81.9951
+      }
+    },
+    {
+      "iso3": "BFA",
+      "country_name": "Burkina Faso",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.1857,
+        "median_age": 17.2537,
+        "life_expectancy_both": 61.092,
+        "net_migration_rate_per_1000": -1.084,
+        "past_5y_growth_pct": 2.4486,
+        "gdp_per_capita_ppp_const": 2486.2067,
+        "urban_population_pct": 27.7872,
+        "dependency_ratio_total": 82.8116
+      }
+    },
+    {
+      "iso3": "BGD",
+      "country_name": "Bangladesh",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.163,
+        "median_age": 25.325,
+        "life_expectancy_both": 74.6723,
+        "net_migration_rate_per_1000": -3.207,
+        "past_5y_growth_pct": 0.9147,
+        "gdp_per_capita_ppp_const": 8242.398,
+        "urban_population_pct": 32.1578,
+        "dependency_ratio_total": 53.3349
+      }
+    },
+    {
+      "iso3": "BGR",
+      "country_name": "Bulgaria",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7494,
+        "median_age": 44.314,
+        "life_expectancy_both": 75.6363,
+        "net_migration_rate_per_1000": 0.761,
+        "past_5y_growth_pct": -0.6797,
+        "gdp_per_capita_ppp_const": 33073.6803,
+        "urban_population_pct": 73.7323,
+        "dependency_ratio_total": 56.9502
+      }
+    },
+    {
+      "iso3": "BHR",
+      "country_name": "Bahrain",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.8235,
+        "median_age": 32.8757,
+        "life_expectancy_both": 81.2835,
+        "net_migration_rate_per_1000": 12.743,
+        "past_5y_growth_pct": 0.6519,
+        "gdp_per_capita_ppp_const": 57819.9052,
+        "urban_population_pct": 100.0,
+        "dependency_ratio_total": 29.2123
+      }
+    },
+    {
+      "iso3": "BIH",
+      "country_name": "Bosnia and Herzegovina",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4855,
+        "median_age": 44.9153,
+        "life_expectancy_both": 77.8504,
+        "net_migration_rate_per_1000": -0.152,
+        "past_5y_growth_pct": -1.2797,
+        "gdp_per_capita_ppp_const": 19804.9181,
+        "urban_population_pct": 51.5657,
+        "dependency_ratio_total": 53.0535
+      }
+    },
+    {
+      "iso3": "BLR",
+      "country_name": "Belarus",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2076,
+        "median_age": 40.5346,
+        "life_expectancy_both": 74.4339,
+        "net_migration_rate_per_1000": -0.333,
+        "past_5y_growth_pct": -0.7356,
+        "gdp_per_capita_ppp_const": 27782.438,
+        "urban_population_pct": 78.8146,
+        "dependency_ratio_total": 50.6376
+      }
+    },
+    {
+      "iso3": "BOL",
+      "country_name": "Bolivia (Plurinational State of)",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.547,
+        "median_age": 24.6636,
+        "life_expectancy_both": 68.5814,
+        "net_migration_rate_per_1000": -0.246,
+        "past_5y_growth_pct": 1.251,
+        "gdp_per_capita_ppp_const": 11616.1576,
+        "urban_population_pct": 70.9151,
+        "dependency_ratio_total": 55.8377
+      }
+    },
+    {
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6191,
+        "median_age": 33.9418,
+        "life_expectancy_both": 75.8482,
+        "net_migration_rate_per_1000": -1.137,
+        "past_5y_growth_pct": 0.5085,
+        "gdp_per_capita_ppp_const": 19079.8122,
+        "urban_population_pct": 87.616,
+        "dependency_ratio_total": 43.8846
+      }
+    },
+    {
+      "iso3": "BWA",
+      "country_name": "Botswana",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.7316,
+        "median_age": 22.8823,
+        "life_expectancy_both": 69.1631,
+        "net_migration_rate_per_1000": -2.615,
+        "past_5y_growth_pct": 1.5053,
+        "gdp_per_capita_ppp_const": 18932.4803,
+        "urban_population_pct": 67.0213,
+        "dependency_ratio_total": 56.9281
+      }
+    },
+    {
+      "iso3": "CAF",
+      "country_name": "Central African Republic",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 6.0117,
+        "median_age": 14.3199,
+        "life_expectancy_both": 57.4077,
+        "net_migration_rate_per_1000": -2.849,
+        "past_5y_growth_pct": 0.9595,
+        "gdp_per_capita_ppp_const": 1132.6764,
+        "urban_population_pct": 43.6984,
+        "dependency_ratio_total": 105.3784
+      }
+    },
+    {
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "region": "Northern America",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3494,
+        "median_age": 40.3426,
+        "life_expectancy_both": 82.6302,
+        "net_migration_rate_per_1000": 11.039,
+        "past_5y_growth_pct": 1.0661,
+        "gdp_per_capita_ppp_const": 58088.3778,
+        "urban_population_pct": 82.5251,
+        "dependency_ratio_total": 52.8397
+      }
+    },
+    {
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4331,
+        "median_age": 42.3314,
+        "life_expectancy_both": 83.9536,
+        "net_migration_rate_per_1000": 5.084,
+        "past_5y_growth_pct": 0.8275,
+        "gdp_per_capita_ppp_const": 85383.3565,
+        "urban_population_pct": 85.1854,
+        "dependency_ratio_total": 52.543
+      }
+    },
+    {
+      "iso3": "CHL",
+      "country_name": "Chile",
+      "region": "Latin America and the Caribbean",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.1671,
+        "median_age": 35.969,
+        "life_expectancy_both": 81.1667,
+        "net_migration_rate_per_1000": 3.188,
+        "past_5y_growth_pct": 0.9238,
+        "gdp_per_capita_ppp_const": 29600.4189,
+        "urban_population_pct": 88.8159,
+        "dependency_ratio_total": 45.0771
+      }
+    },
+    {
+      "iso3": "CHN",
+      "country_name": "China",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 0.9995,
+        "median_age": 39.0659,
+        "life_expectancy_both": 77.9529,
+        "net_migration_rate_per_1000": -0.399,
+        "past_5y_growth_pct": 0.1106,
+        "gdp_per_capita_ppp_const": 22687.252,
+        "urban_population_pct": 65.5301,
+        "dependency_ratio_total": 44.8564
+      }
+    },
+    {
+      "iso3": "CIV",
+      "country_name": "Côte d'Ivoire",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.2828,
+        "median_age": 18.0974,
+        "life_expectancy_both": 61.9438,
+        "net_migration_rate_per_1000": 0.193,
+        "past_5y_growth_pct": 2.5815,
+        "gdp_per_capita_ppp_const": 6520.8989,
+        "urban_population_pct": 53.4075,
+        "dependency_ratio_total": 78.6583
+      }
+    },
+    {
+      "iso3": "CMR",
+      "country_name": "Cameroon",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.322,
+        "median_age": 17.7517,
+        "life_expectancy_both": 63.6996,
+        "net_migration_rate_per_1000": -0.169,
+        "past_5y_growth_pct": 2.7404,
+        "gdp_per_capita_ppp_const": 4875.2512,
+        "urban_population_pct": 55.1287,
+        "dependency_ratio_total": 80.7849
+      }
+    },
+    {
+      "iso3": "COD",
+      "country_name": "Democratic Republic of the Congo",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 6.0505,
+        "median_age": 15.7677,
+        "life_expectancy_both": 61.895,
+        "net_migration_rate_per_1000": -0.142,
+        "past_5y_growth_pct": 3.2666,
+        "gdp_per_capita_ppp_const": 1559.3381,
+        "urban_population_pct": 44.3755,
+        "dependency_ratio_total": 96.749
+      }
+    },
+    {
+      "iso3": "COG",
+      "country_name": "Congo",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.1567,
+        "median_age": 18.3077,
+        "life_expectancy_both": 65.772,
+        "net_migration_rate_per_1000": -0.161,
+        "past_5y_growth_pct": 2.4337,
+        "gdp_per_capita_ppp_const": 6172.2878,
+        "urban_population_pct": 63.6627,
+        "dependency_ratio_total": 78.4877
+      }
+    },
+    {
+      "iso3": "COL",
+      "country_name": "Colombia",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6452,
+        "median_age": 31.6061,
+        "life_expectancy_both": 77.7246,
+        "net_migration_rate_per_1000": 2.953,
+        "past_5y_growth_pct": 1.391,
+        "gdp_per_capita_ppp_const": 18406.6242,
+        "urban_population_pct": 78.2756,
+        "dependency_ratio_total": 42.7638
+      }
+    },
+    {
+      "iso3": "CRI",
+      "country_name": "Costa Rica",
+      "region": "Latin America and the Caribbean",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.33,
+        "median_age": 34.0697,
+        "life_expectancy_both": 80.7995,
+        "net_migration_rate_per_1000": 0.195,
+        "past_5y_growth_pct": 0.6291,
+        "gdp_per_capita_ppp_const": 26378.541,
+        "urban_population_pct": 78.8819,
+        "dependency_ratio_total": 45.0727
+      }
+    },
+    {
+      "iso3": "CUB",
+      "country_name": "Cuba",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4393,
+        "median_age": 41.7086,
+        "life_expectancy_both": 78.0855,
+        "net_migration_rate_per_1000": -2.069,
+        "past_5y_growth_pct": -0.3549,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 77.126,
+        "dependency_ratio_total": 46.2671
+      }
+    },
+    {
+      "iso3": "CYP",
+      "country_name": "Cyprus",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3891,
+        "median_age": 37.7558,
+        "life_expectancy_both": 81.648,
+        "net_migration_rate_per_1000": 6.466,
+        "past_5y_growth_pct": 1.168,
+        "gdp_per_capita_ppp_const": 51674.9023,
+        "urban_population_pct": 66.6739,
+        "dependency_ratio_total": 43.3428
+      }
+    },
+    {
+      "iso3": "CZE",
+      "country_name": "Czechia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.448,
+        "median_age": 42.716,
+        "life_expectancy_both": 79.8341,
+        "net_migration_rate_per_1000": -1.354,
+        "past_5y_growth_pct": 0.5298,
+        "gdp_per_capita_ppp_const": 47558.4107,
+        "urban_population_pct": 72.7352,
+        "dependency_ratio_total": 56.7422
+      }
+    },
+    {
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4414,
+        "median_age": 45.1468,
+        "life_expectancy_both": 81.3777,
+        "net_migration_rate_per_1000": 7.21,
+        "past_5y_growth_pct": 0.2741,
+        "gdp_per_capita_ppp_const": 63140.1949,
+        "urban_population_pct": 81.9034,
+        "dependency_ratio_total": 57.5488
+      }
+    },
+    {
+      "iso3": "DJI",
+      "country_name": "Djibouti",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.6092,
+        "median_age": 24.3892,
+        "life_expectancy_both": 65.9865,
+        "net_migration_rate_per_1000": 0.434,
+        "past_5y_growth_pct": 1.4898,
+        "gdp_per_capita_ppp_const": 6510.6786,
+        "urban_population_pct": 72.8408,
+        "dependency_ratio_total": 52.6013
+      }
+    },
+    {
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5109,
+        "median_age": 41.249,
+        "life_expectancy_both": 81.9328,
+        "net_migration_rate_per_1000": 5.213,
+        "past_5y_growth_pct": 0.517,
+        "gdp_per_capita_ppp_const": 68993.9031,
+        "urban_population_pct": 88.5526,
+        "dependency_ratio_total": 57.2817
+      }
+    },
+    {
+      "iso3": "DOM",
+      "country_name": "Dominican Republic",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.2429,
+        "median_age": 27.6532,
+        "life_expectancy_both": 73.7201,
+        "net_migration_rate_per_1000": -3.081,
+        "past_5y_growth_pct": 1.0195,
+        "gdp_per_capita_ppp_const": 23282.4895,
+        "urban_population_pct": 72.3578,
+        "dependency_ratio_total": 52.6678
+      }
+    },
+    {
+      "iso3": "DZA",
+      "country_name": "Algeria",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.7662,
+        "median_age": 28.1889,
+        "life_expectancy_both": 76.261,
+        "net_migration_rate_per_1000": -0.562,
+        "past_5y_growth_pct": 1.7098,
+        "gdp_per_capita_ppp_const": 15159.3242,
+        "urban_population_pct": 74.7328,
+        "dependency_ratio_total": 58.8561
+      }
+    },
+    {
+      "iso3": "ECU",
+      "country_name": "Ecuador",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.8228,
+        "median_age": 28.4065,
+        "life_expectancy_both": 77.3924,
+        "net_migration_rate_per_1000": -1.221,
+        "past_5y_growth_pct": 1.1682,
+        "gdp_per_capita_ppp_const": 14321.1648,
+        "urban_population_pct": 63.1308,
+        "dependency_ratio_total": 49.7838
+      }
+    },
+    {
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.75,
+        "median_age": 24.0277,
+        "life_expectancy_both": 71.6335,
+        "net_migration_rate_per_1000": 2.663,
+        "past_5y_growth_pct": 1.6226,
+        "gdp_per_capita_ppp_const": 16691.3874,
+        "urban_population_pct": 42.7098,
+        "dependency_ratio_total": 60.1607
+      }
+    },
+    {
+      "iso3": "ERI",
+      "country_name": "Eritrea",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.7135,
+        "median_age": 18.6512,
+        "life_expectancy_both": 68.6239,
+        "net_migration_rate_per_1000": -4.404,
+        "past_5y_growth_pct": 1.6603,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 34.6964,
+        "dependency_ratio_total": 75.6403
+      }
+    },
+    {
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2131,
+        "median_age": 44.9034,
+        "life_expectancy_both": 83.6703,
+        "net_migration_rate_per_1000": 2.486,
+        "past_5y_growth_pct": 0.4035,
+        "gdp_per_capita_ppp_const": 47322.5937,
+        "urban_population_pct": 80.1285,
+        "dependency_ratio_total": 51.1571
+      }
+    },
+    {
+      "iso3": "EST",
+      "country_name": "Estonia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.35,
+        "median_age": 41.8899,
+        "life_expectancy_both": 79.1535,
+        "net_migration_rate_per_1000": 4.182,
+        "past_5y_growth_pct": 0.7177,
+        "gdp_per_capita_ppp_const": 41284.7747,
+        "urban_population_pct": 70.677,
+        "dependency_ratio_total": 58.4391
+      }
+    },
+    {
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.9885,
+        "median_age": 18.7334,
+        "life_expectancy_both": 67.315,
+        "net_migration_rate_per_1000": -0.093,
+        "past_5y_growth_pct": 2.7062,
+        "gdp_per_capita_ppp_const": 2757.9592,
+        "urban_population_pct": 23.0586,
+        "dependency_ratio_total": 74.4433
+      }
+    },
+    {
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2803,
+        "median_age": 42.7885,
+        "life_expectancy_both": 81.9102,
+        "net_migration_rate_per_1000": 6.812,
+        "past_5y_growth_pct": 0.2779,
+        "gdp_per_capita_ppp_const": 56051.7701,
+        "urban_population_pct": 74.0063,
+        "dependency_ratio_total": 62.5846
+      }
+    },
+    {
+      "iso3": "FRA",
+      "country_name": "France",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6389,
+        "median_age": 41.8171,
+        "life_expectancy_both": 83.3253,
+        "net_migration_rate_per_1000": 1.383,
+        "past_5y_growth_pct": 0.2993,
+        "gdp_per_capita_ppp_const": 54296.7231,
+        "urban_population_pct": 78.7804,
+        "dependency_ratio_total": 62.539
+      }
+    },
+    {
+      "iso3": "GAB",
+      "country_name": "Gabon",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.6473,
+        "median_age": 21.5032,
+        "life_expectancy_both": 68.3367,
+        "net_migration_rate_per_1000": 0.397,
+        "past_5y_growth_pct": 2.3836,
+        "gdp_per_capita_ppp_const": 18701.4228,
+        "urban_population_pct": 91.6376,
+        "dependency_ratio_total": 68.7999
+      }
+    },
+    {
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.56,
+        "median_age": 39.7818,
+        "life_expectancy_both": 81.3015,
+        "net_migration_rate_per_1000": 6.487,
+        "past_5y_growth_pct": 0.558,
+        "gdp_per_capita_ppp_const": 53423.4226,
+        "urban_population_pct": 83.1602,
+        "dependency_ratio_total": 57.7337
+      }
+    },
+    {
+      "iso3": "GEO",
+      "country_name": "Georgia",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.81,
+        "median_age": 36.7958,
+        "life_expectancy_both": 74.4965,
+        "net_migration_rate_per_1000": 0.526,
+        "past_5y_growth_pct": 0.0735,
+        "gdp_per_capita_ppp_const": 22590.5294,
+        "urban_population_pct": 60.7523,
+        "dependency_ratio_total": 56.9847
+      }
+    },
+    {
+      "iso3": "GHA",
+      "country_name": "Ghana",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.3967,
+        "median_age": 20.9311,
+        "life_expectancy_both": 65.4979,
+        "net_migration_rate_per_1000": -0.296,
+        "past_5y_growth_pct": 1.9905,
+        "gdp_per_capita_ppp_const": 6808.5378,
+        "urban_population_pct": 57.8075,
+        "dependency_ratio_total": 66.5256
+      }
+    },
+    {
+      "iso3": "GIN",
+      "country_name": "Guinea",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.2175,
+        "median_age": 17.9844,
+        "life_expectancy_both": 60.7405,
+        "net_migration_rate_per_1000": -0.277,
+        "past_5y_growth_pct": 2.5549,
+        "gdp_per_capita_ppp_const": 3904.824,
+        "urban_population_pct": 37.6454,
+        "dependency_ratio_total": 81.3163
+      }
+    },
+    {
+      "iso3": "GMB",
+      "country_name": "Gambia",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.0058,
+        "median_age": 18.1705,
+        "life_expectancy_both": 65.8603,
+        "net_migration_rate_per_1000": -1.112,
+        "past_5y_growth_pct": 2.3776,
+        "gdp_per_capita_ppp_const": 2963.5987,
+        "urban_population_pct": 63.802,
+        "dependency_ratio_total": 78.2307
+      }
+    },
+    {
+      "iso3": "GNB",
+      "country_name": "Guinea-Bissau",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.8361,
+        "median_age": 18.9426,
+        "life_expectancy_both": 64.0849,
+        "net_migration_rate_per_1000": -0.65,
+        "past_5y_growth_pct": 2.3098,
+        "gdp_per_capita_ppp_const": 2660.8144,
+        "urban_population_pct": 45.5924,
+        "dependency_ratio_total": 74.1919
+      }
+    },
+    {
+      "iso3": "GNQ",
+      "country_name": "Equatorial Guinea",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.0813,
+        "median_age": 20.979,
+        "life_expectancy_both": 63.7071,
+        "net_migration_rate_per_1000": 2.163,
+        "past_5y_growth_pct": 2.8076,
+        "gdp_per_capita_ppp_const": 15302.1518,
+        "urban_population_pct": 71.1291,
+        "dependency_ratio_total": 70.0324
+      }
+    },
+    {
+      "iso3": "GRC",
+      "country_name": "Greece",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 4,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 1.3336,
+        "median_age": 45.7474,
+        "life_expectancy_both": 81.8568,
+        "net_migration_rate_per_1000": -15.565,
+        "past_5y_growth_pct": -0.7381,
+        "gdp_per_capita_ppp_const": 36700.5135,
+        "urban_population_pct": 78.7746,
+        "dependency_ratio_total": 58.8775
+      }
+    },
+    {
+      "iso3": "GTM",
+      "country_name": "Guatemala",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.3108,
+        "median_age": 22.6305,
+        "life_expectancy_both": 72.6023,
+        "net_migration_rate_per_1000": -0.493,
+        "past_5y_growth_pct": 1.478,
+        "gdp_per_capita_ppp_const": 12380.3715,
+        "urban_population_pct": 55.6082,
+        "dependency_ratio_total": 58.9841
+      }
+    },
+    {
+      "iso3": "HND",
+      "country_name": "Honduras",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.5002,
+        "median_age": 23.5459,
+        "life_expectancy_both": 72.8842,
+        "net_migration_rate_per_1000": -0.474,
+        "past_5y_growth_pct": 1.7527,
+        "gdp_per_capita_ppp_const": 6467.88,
+        "urban_population_pct": 58.3132,
+        "dependency_ratio_total": 54.8406
+      }
+    },
+    {
+      "iso3": "HRV",
+      "country_name": "Croatia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4677,
+        "median_age": 44.7608,
+        "life_expectancy_both": 78.5803,
+        "net_migration_rate_per_1000": 2.619,
+        "past_5y_growth_pct": -0.724,
+        "gdp_per_capita_ppp_const": 41320.258,
+        "urban_population_pct": 57.2432,
+        "dependency_ratio_total": 58.4669
+      }
+    },
+    {
+      "iso3": "HTI",
+      "country_name": "Haiti",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.6557,
+        "median_age": 23.5111,
+        "life_expectancy_both": 64.9356,
+        "net_migration_rate_per_1000": -2.731,
+        "past_5y_growth_pct": 1.2171,
+        "gdp_per_capita_ppp_const": 2939.1238,
+        "urban_population_pct": 54.4497,
+        "dependency_ratio_total": 57.0641
+      }
+    },
+    {
+      "iso3": "HUN",
+      "country_name": "Hungary",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.486,
+        "median_age": 43.3172,
+        "life_expectancy_both": 77.024,
+        "net_migration_rate_per_1000": 5.081,
+        "past_5y_growth_pct": -0.192,
+        "gdp_per_capita_ppp_const": 40333.2547,
+        "urban_population_pct": 70.2923,
+        "dependency_ratio_total": 54.44
+      }
+    },
+    {
+      "iso3": "IDN",
+      "country_name": "Indonesia",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.1267,
+        "median_age": 29.8305,
+        "life_expectancy_both": 71.1457,
+        "net_migration_rate_per_1000": -0.133,
+        "past_5y_growth_pct": 0.8312,
+        "gdp_per_capita_ppp_const": 13889.9495,
+        "urban_population_pct": 58.1179,
+        "dependency_ratio_total": 47.1313
+      }
+    },
+    {
+      "iso3": "IND",
+      "country_name": "India",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.9754,
+        "median_age": 28.0598,
+        "life_expectancy_both": 72.0026,
+        "net_migration_rate_per_1000": -0.681,
+        "past_5y_growth_pct": 0.9258,
+        "gdp_per_capita_ppp_const": 8870.5503,
+        "urban_population_pct": 35.0677,
+        "dependency_ratio_total": 47.2375
+      }
+    },
+    {
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5977,
+        "median_age": 38.4157,
+        "life_expectancy_both": 82.4118,
+        "net_migration_rate_per_1000": 8.443,
+        "past_5y_growth_pct": 1.3087,
+        "gdp_per_capita_ppp_const": 117659.7286,
+        "urban_population_pct": 64.1152,
+        "dependency_ratio_total": 52.8863
+      }
+    },
+    {
+      "iso3": "IRN",
+      "country_name": "Iran (Islamic Republic of)",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6952,
+        "median_age": 32.8663,
+        "life_expectancy_both": 77.6545,
+        "net_migration_rate_per_1000": 2.892,
+        "past_5y_growth_pct": 1.0271,
+        "gdp_per_capita_ppp_const": 17044.8173,
+        "urban_population_pct": 76.676,
+        "dependency_ratio_total": 44.5013
+      }
+    },
+    {
+      "iso3": "IRQ",
+      "country_name": "Iraq",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.2485,
+        "median_age": 20.3454,
+        "life_expectancy_both": 72.3242,
+        "net_migration_rate_per_1000": -0.127,
+        "past_5y_growth_pct": 2.3048,
+        "gdp_per_capita_ppp_const": 13202.3228,
+        "urban_population_pct": 69.8683,
+        "dependency_ratio_total": 68.7516
+      }
+    },
+    {
+      "iso3": "ISR",
+      "country_name": "Israel",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.8301,
+        "median_age": 29.1497,
+        "life_expectancy_both": 82.408,
+        "net_migration_rate_per_1000": 1.08,
+        "past_5y_growth_pct": 1.7297,
+        "gdp_per_capita_ppp_const": 47671.2477,
+        "urban_population_pct": 91.509,
+        "dependency_ratio_total": 66.8117
+      }
+    },
+    {
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.1977,
+        "median_age": 47.461,
+        "life_expectancy_both": 83.7157,
+        "net_migration_rate_per_1000": 2.524,
+        "past_5y_growth_pct": -0.2573,
+        "gdp_per_capita_ppp_const": 52842.6289,
+        "urban_population_pct": 69.5382,
+        "dependency_ratio_total": 57.0124
+      }
+    },
+    {
+      "iso3": "JAM",
+      "country_name": "Jamaica",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3577,
+        "median_age": 31.6731,
+        "life_expectancy_both": 71.4789,
+        "net_migration_rate_per_1000": -3.522,
+        "past_5y_growth_pct": 0.1517,
+        "gdp_per_capita_ppp_const": 11398.812,
+        "urban_population_pct": 58.451,
+        "dependency_ratio_total": 37.0585
+      }
+    },
+    {
+      "iso3": "JOR",
+      "country_name": "Jordan",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.6392,
+        "median_age": 24.2788,
+        "life_expectancy_both": 77.8145,
+        "net_migration_rate_per_1000": -1.525,
+        "past_5y_growth_pct": 1.8698,
+        "gdp_per_capita_ppp_const": 10308.7822,
+        "urban_population_pct": 92.6822,
+        "dependency_ratio_total": 55.6889
+      }
+    },
+    {
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2079,
+        "median_age": 48.9585,
+        "life_expectancy_both": 84.7123,
+        "net_migration_rate_per_1000": 1.407,
+        "past_5y_growth_pct": -0.37,
+        "gdp_per_capita_ppp_const": 47387.2173,
+        "urban_population_pct": 92.0827,
+        "dependency_ratio_total": 70.1095
+      }
+    },
+    {
+      "iso3": "KAZ",
+      "country_name": "Kazakhstan",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 3.0124,
+        "median_age": 29.4645,
+        "life_expectancy_both": 74.4021,
+        "net_migration_rate_per_1000": -0.237,
+        "past_5y_growth_pct": 1.4465,
+        "gdp_per_capita_ppp_const": 34703.2349,
+        "urban_population_pct": 61.7561,
+        "dependency_ratio_total": 60.6207
+      }
+    },
+    {
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.2076,
+        "median_age": 19.5258,
+        "life_expectancy_both": 63.6459,
+        "net_migration_rate_per_1000": -0.181,
+        "past_5y_growth_pct": 1.9638,
+        "gdp_per_capita_ppp_const": 5691.8251,
+        "urban_population_pct": 31.633,
+        "dependency_ratio_total": 68.49
+      }
+    },
+    {
+      "iso3": "KGZ",
+      "country_name": "Kyrgyzstan",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.8,
+        "median_age": 25.1268,
+        "life_expectancy_both": 71.677,
+        "net_migration_rate_per_1000": 0.792,
+        "past_5y_growth_pct": 2.2495,
+        "gdp_per_capita_ppp_const": 6575.7754,
+        "urban_population_pct": 34.7064,
+        "dependency_ratio_total": 61.5982
+      }
+    },
+    {
+      "iso3": "KHM",
+      "country_name": "Cambodia",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.5794,
+        "median_age": 25.8438,
+        "life_expectancy_both": 70.6675,
+        "net_migration_rate_per_1000": -1.827,
+        "past_5y_growth_pct": 1.3679,
+        "gdp_per_capita_ppp_const": 6695.2919,
+        "urban_population_pct": 40.6291,
+        "dependency_ratio_total": 56.5931
+      }
+    },
+    {
+      "iso3": "KOR",
+      "country_name": "Republic of Korea",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 0.72,
+        "median_age": 44.4859,
+        "life_expectancy_both": 84.3288,
+        "net_migration_rate_per_1000": 1.697,
+        "past_5y_growth_pct": 0.0726,
+        "gdp_per_capita_ppp_const": 54029.3435,
+        "urban_population_pct": 81.1646,
+        "dependency_ratio_total": 41.0238
+      }
+    },
+    {
+      "iso3": "KWT",
+      "country_name": "Kuwait",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5246,
+        "median_age": 34.4986,
+        "life_expectancy_both": 80.4047,
+        "net_migration_rate_per_1000": 10.335,
+        "past_5y_growth_pct": 2.5479,
+        "gdp_per_capita_ppp_const": 47790.1933,
+        "urban_population_pct": 100.0,
+        "dependency_ratio_total": 27.6953
+      }
+    },
+    {
+      "iso3": "LAO",
+      "country_name": "Lao People's Democratic Republic",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.4209,
+        "median_age": 24.2837,
+        "life_expectancy_both": 68.9637,
+        "net_migration_rate_per_1000": -1.305,
+        "past_5y_growth_pct": 1.4799,
+        "gdp_per_capita_ppp_const": 8372.1559,
+        "urban_population_pct": 38.807,
+        "dependency_ratio_total": 54.3468
+      }
+    },
+    {
+      "iso3": "LBN",
+      "country_name": "Lebanon",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.2395,
+        "median_age": 28.3232,
+        "life_expectancy_both": 77.817,
+        "net_migration_rate_per_1000": -5.922,
+        "past_5y_growth_pct": -1.0564,
+        "gdp_per_capita_ppp_const": 11330.2687,
+        "urban_population_pct": 90.4524,
+        "dependency_ratio_total": 57.7724
+      }
+    },
+    {
+      "iso3": "LBR",
+      "country_name": "Liberia",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.9498,
+        "median_age": 18.3577,
+        "life_expectancy_both": 62.1625,
+        "net_migration_rate_per_1000": -0.911,
+        "past_5y_growth_pct": 2.1012,
+        "gdp_per_capita_ppp_const": 1616.9237,
+        "urban_population_pct": 54.9979,
+        "dependency_ratio_total": 76.9917
+      }
+    },
+    {
+      "iso3": "LBY",
+      "country_name": "Libya",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.3546,
+        "median_age": 27.1957,
+        "life_expectancy_both": 69.3389,
+        "net_migration_rate_per_1000": -0.274,
+        "past_5y_growth_pct": 1.3562,
+        "gdp_per_capita_ppp_const": 12476.5975,
+        "urban_population_pct": 87.8647,
+        "dependency_ratio_total": 49.3739
+      }
+    },
+    {
+      "iso3": "LKA",
+      "country_name": "Sri Lanka",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.9737,
+        "median_age": 32.8124,
+        "life_expectancy_both": 77.4828,
+        "net_migration_rate_per_1000": -1.219,
+        "past_5y_growth_pct": 0.6514,
+        "gdp_per_capita_ppp_const": 13065.0698,
+        "urban_population_pct": 20.1455,
+        "dependency_ratio_total": 51.7077
+      }
+    },
+    {
+      "iso3": "LSO",
+      "country_name": "Lesotho",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.694,
+        "median_age": 21.427,
+        "life_expectancy_both": 57.3749,
+        "net_migration_rate_per_1000": -2.236,
+        "past_5y_growth_pct": 1.1526,
+        "gdp_per_capita_ppp_const": 2592.457,
+        "urban_population_pct": 42.6782,
+        "dependency_ratio_total": 63.7503
+      }
+    },
+    {
+      "iso3": "LTU",
+      "country_name": "Lithuania",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 1.201,
+        "median_age": 42.1193,
+        "life_expectancy_both": 76.025,
+        "net_migration_rate_per_1000": 15.744,
+        "past_5y_growth_pct": 0.2235,
+        "gdp_per_capita_ppp_const": 46333.9007,
+        "urban_population_pct": 68.5755,
+        "dependency_ratio_total": 53.2786
+      }
+    },
+    {
+      "iso3": "LVA",
+      "country_name": "Latvia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.3375,
+        "median_age": 43.0784,
+        "life_expectancy_both": 76.1898,
+        "net_migration_rate_per_1000": 4.232,
+        "past_5y_growth_pct": -0.5186,
+        "gdp_per_capita_ppp_const": 37277.7217,
+        "urban_population_pct": 68.3586,
+        "dependency_ratio_total": 58.6921
+      }
+    },
+    {
+      "iso3": "MAR",
+      "country_name": "Morocco",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.2303,
+        "median_age": 29.1935,
+        "life_expectancy_both": 75.3128,
+        "net_migration_rate_per_1000": -1.051,
+        "past_5y_growth_pct": 1.0288,
+        "gdp_per_capita_ppp_const": 8915.3516,
+        "urban_population_pct": 62.6738,
+        "dependency_ratio_total": 51.2727
+      }
+    },
+    {
+      "iso3": "MDA",
+      "country_name": "Republic of Moldova",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7306,
+        "median_age": 37.754,
+        "life_expectancy_both": 71.1985,
+        "net_migration_rate_per_1000": -6.055,
+        "past_5y_growth_pct": -0.5846,
+        "gdp_per_capita_ppp_const": 15980.5669,
+        "urban_population_pct": 43.0012,
+        "dependency_ratio_total": 54.862
+      }
+    },
+    {
+      "iso3": "MDG",
+      "country_name": "Madagascar",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.9724,
+        "median_age": 18.8766,
+        "life_expectancy_both": 63.6317,
+        "net_migration_rate_per_1000": -0.048,
+        "past_5y_growth_pct": 2.5738,
+        "gdp_per_capita_ppp_const": 1629.6055,
+        "urban_population_pct": 31.9799,
+        "dependency_ratio_total": 75.5197
+      }
+    },
+    {
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.91,
+        "median_age": 28.8856,
+        "life_expectancy_both": 75.069,
+        "net_migration_rate_per_1000": -0.779,
+        "past_5y_growth_pct": 0.824,
+        "gdp_per_capita_ppp_const": 21864.9236,
+        "urban_population_pct": 79.4735,
+        "dependency_ratio_total": 49.2037
+      }
+    },
+    {
+      "iso3": "MKD",
+      "country_name": "North Macedonia",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4647,
+        "median_age": 40.2599,
+        "life_expectancy_both": 77.3947,
+        "net_migration_rate_per_1000": -3.055,
+        "past_5y_growth_pct": -0.9964,
+        "gdp_per_capita_ppp_const": 23455.2221,
+        "urban_population_pct": 62.2518,
+        "dependency_ratio_total": 52.4562
+      }
+    },
+    {
+      "iso3": "MLI",
+      "country_name": "Mali",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 5.6141,
+        "median_age": 15.4665,
+        "life_expectancy_both": 60.4394,
+        "net_migration_rate_per_1000": -1.681,
+        "past_5y_growth_pct": 3.0733,
+        "gdp_per_capita_ppp_const": 2861.4806,
+        "urban_population_pct": 31.0032,
+        "dependency_ratio_total": 96.1803
+      }
+    },
+    {
+      "iso3": "MMR",
+      "country_name": "Myanmar",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.1152,
+        "median_age": 29.5337,
+        "life_expectancy_both": 66.889,
+        "net_migration_rate_per_1000": -0.646,
+        "past_5y_growth_pct": 0.7037,
+        "gdp_per_capita_ppp_const": 5364.138,
+        "urban_population_pct": 30.3821,
+        "dependency_ratio_total": 46.2017
+      }
+    },
+    {
+      "iso3": "MNG",
+      "country_name": "Mongolia",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.685,
+        "median_age": 26.7521,
+        "life_expectancy_both": 71.7341,
+        "net_migration_rate_per_1000": 0.0,
+        "past_5y_growth_pct": 1.688,
+        "gdp_per_capita_ppp_const": 16222.8639,
+        "urban_population_pct": 70.4464,
+        "dependency_ratio_total": 60.104
+      }
+    },
+    {
+      "iso3": "MOZ",
+      "country_name": "Mozambique",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.7628,
+        "median_age": 16.323,
+        "life_expectancy_both": 63.6111,
+        "net_migration_rate_per_1000": -1.079,
+        "past_5y_growth_pct": 2.9966,
+        "gdp_per_capita_ppp_const": 1512.6673,
+        "urban_population_pct": 35.715,
+        "dependency_ratio_total": 91.0139
+      }
+    },
+    {
+      "iso3": "MRT",
+      "country_name": "Mauritania",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.6973,
+        "median_age": 17.1193,
+        "life_expectancy_both": 68.4836,
+        "net_migration_rate_per_1000": 0.597,
+        "past_5y_growth_pct": 2.9765,
+        "gdp_per_capita_ppp_const": 6276.4752,
+        "urban_population_pct": 59.7142,
+        "dependency_ratio_total": 86.6116
+      }
+    },
+    {
+      "iso3": "MUS",
+      "country_name": "Mauritius",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2407,
+        "median_age": 36.9328,
+        "life_expectancy_both": 74.9263,
+        "net_migration_rate_per_1000": -2.217,
+        "past_5y_growth_pct": -0.2378,
+        "gdp_per_capita_ppp_const": 26471.0351,
+        "urban_population_pct": 39.004,
+        "dependency_ratio_total": 38.7671
+      }
+    },
+    {
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.6483,
+        "median_age": 17.5804,
+        "life_expectancy_both": 67.3535,
+        "net_migration_rate_per_1000": -0.275,
+        "past_5y_growth_pct": 2.6461,
+        "gdp_per_capita_ppp_const": 1649.2987,
+        "urban_population_pct": 16.9749,
+        "dependency_ratio_total": 79.304
+      }
+    },
+    {
+      "iso3": "MYS",
+      "country_name": "Malaysia",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.55,
+        "median_age": 30.0576,
+        "life_expectancy_both": 76.6571,
+        "net_migration_rate_per_1000": 5.155,
+        "past_5y_growth_pct": 1.3543,
+        "gdp_per_capita_ppp_const": 32857.6677,
+        "urban_population_pct": 76.4435,
+        "dependency_ratio_total": 42.5787
+      }
+    },
+    {
+      "iso3": "NAM",
+      "country_name": "Namibia",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.2118,
+        "median_age": 20.9567,
+        "life_expectancy_both": 67.3848,
+        "net_migration_rate_per_1000": 3.94,
+        "past_5y_growth_pct": 2.873,
+        "gdp_per_capita_ppp_const": 10126.236,
+        "urban_population_pct": 49.9546,
+        "dependency_ratio_total": 69.5039
+      }
+    },
+    {
+      "iso3": "NER",
+      "country_name": "Niger",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 6.0615,
+        "median_age": 15.2495,
+        "life_expectancy_both": 61.1833,
+        "net_migration_rate_per_1000": 0.038,
+        "past_5y_growth_pct": 3.3605,
+        "gdp_per_capita_ppp_const": 1712.9703,
+        "urban_population_pct": 17.7507,
+        "dependency_ratio_total": 98.8406
+      }
+    },
+    {
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.4817,
+        "median_age": 17.7545,
+        "life_expectancy_both": 54.4623,
+        "net_migration_rate_per_1000": -0.254,
+        "past_5y_growth_pct": 2.1596,
+        "gdp_per_capita_ppp_const": 7843.004,
+        "urban_population_pct": 62.1747,
+        "dependency_ratio_total": 80.9821
+      }
+    },
+    {
+      "iso3": "NIC",
+      "country_name": "Nicaragua",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.218,
+        "median_age": 25.2669,
+        "life_expectancy_both": 74.9468,
+        "net_migration_rate_per_1000": -1.172,
+        "past_5y_growth_pct": 1.2849,
+        "gdp_per_capita_ppp_const": 7496.5306,
+        "urban_population_pct": 59.1251,
+        "dependency_ratio_total": 53.2136
+      }
+    },
+    {
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.43,
+        "median_age": 41.3962,
+        "life_expectancy_both": 82.1576,
+        "net_migration_rate_per_1000": 7.99,
+        "past_5y_growth_pct": 0.7378,
+        "gdp_per_capita_ppp_const": 70198.9546,
+        "urban_population_pct": 95.3222,
+        "dependency_ratio_total": 54.4834
+      }
+    },
+    {
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4048,
+        "median_age": 39.5397,
+        "life_expectancy_both": 83.3078,
+        "net_migration_rate_per_1000": 9.749,
+        "past_5y_growth_pct": 0.7189,
+        "gdp_per_capita_ppp_const": 94364.9642,
+        "urban_population_pct": 83.0719,
+        "dependency_ratio_total": 54.1126
+      }
+    },
+    {
+      "iso3": "NPL",
+      "country_name": "Nepal",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 4,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 1.9841,
+        "median_age": 24.679,
+        "life_expectancy_both": 70.3537,
+        "net_migration_rate_per_1000": -13.8,
+        "past_5y_growth_pct": 1.1746,
+        "gdp_per_capita_ppp_const": 4861.2303,
+        "urban_population_pct": 66.5433,
+        "dependency_ratio_total": 54.0604
+      }
+    },
+    {
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "region": "Oceania",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6671,
+        "median_age": 37.2801,
+        "life_expectancy_both": 82.088,
+        "net_migration_rate_per_1000": 4.138,
+        "past_5y_growth_pct": 1.1737,
+        "gdp_per_capita_ppp_const": 49592.5876,
+        "urban_population_pct": 83.8899,
+        "dependency_ratio_total": 54.1215
+      }
+    },
+    {
+      "iso3": "OMN",
+      "country_name": "Oman",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 2.5251,
+        "median_age": 29.2679,
+        "life_expectancy_both": 80.0305,
+        "net_migration_rate_per_1000": 30.952,
+        "past_5y_growth_pct": 1.4778,
+        "gdp_per_capita_ppp_const": 37793.6164,
+        "urban_population_pct": 79.5703,
+        "dependency_ratio_total": 39.253
+      }
+    },
+    {
+      "iso3": "PAK",
+      "country_name": "Pakistan",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.6052,
+        "median_age": 20.2872,
+        "life_expectancy_both": 67.649,
+        "net_migration_rate_per_1000": -6.544,
+        "past_5y_growth_pct": 1.7707,
+        "gdp_per_capita_ppp_const": 5418.7693,
+        "urban_population_pct": 38.8192,
+        "dependency_ratio_total": 70.4501
+      }
+    },
+    {
+      "iso3": "PAN",
+      "country_name": "Panama",
+      "region": "Latin America and the Caribbean",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.1192,
+        "median_age": 29.6027,
+        "life_expectancy_both": 79.5937,
+        "net_migration_rate_per_1000": 1.629,
+        "past_5y_growth_pct": 1.395,
+        "gdp_per_capita_ppp_const": 35872.9719,
+        "urban_population_pct": 65.8601,
+        "dependency_ratio_total": 52.3986
+      }
+    },
+    {
+      "iso3": "PER",
+      "country_name": "Peru",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.9802,
+        "median_age": 29.4512,
+        "life_expectancy_both": 77.7401,
+        "net_migration_rate_per_1000": 0.732,
+        "past_5y_growth_pct": 1.2968,
+        "gdp_per_capita_ppp_const": 15342.2741,
+        "urban_population_pct": 84.781,
+        "dependency_ratio_total": 50.2321
+      }
+    },
+    {
+      "iso3": "PHL",
+      "country_name": "Philippines",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.9157,
+        "median_age": 25.2867,
+        "life_expectancy_both": 69.8327,
+        "net_migration_rate_per_1000": -1.43,
+        "past_5y_growth_pct": 1.011,
+        "gdp_per_capita_ppp_const": 9898.5329,
+        "urban_population_pct": 55.1243,
+        "dependency_ratio_total": 51.8107
+      }
+    },
+    {
+      "iso3": "PNG",
+      "country_name": "Papua New Guinea",
+      "region": "Oceania",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.0995,
+        "median_age": 22.3437,
+        "life_expectancy_both": 66.134,
+        "net_migration_rate_per_1000": -0.076,
+        "past_5y_growth_pct": 2.085,
+        "gdp_per_capita_ppp_const": 4206.3783,
+        "urban_population_pct": 15.0581,
+        "dependency_ratio_total": 59.3878
+      }
+    },
+    {
+      "iso3": "POL",
+      "country_name": "Poland",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2994,
+        "median_age": 41.3098,
+        "life_expectancy_both": 78.6329,
+        "net_migration_rate_per_1000": -0.202,
+        "past_5y_growth_pct": 0.2935,
+        "gdp_per_capita_ppp_const": 43672.7668,
+        "urban_population_pct": 59.886,
+        "dependency_ratio_total": 52.6885
+      }
+    },
+    {
+      "iso3": "PRK",
+      "country_name": "Dem. People's Republic of Korea",
+      "region": "Asia",
+      "income_group": "Low income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7803,
+        "median_age": 36.048,
+        "life_expectancy_both": 73.6418,
+        "net_migration_rate_per_1000": -0.076,
+        "past_5y_growth_pct": 0.3834,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 63.5382,
+        "dependency_ratio_total": 44.5313
+      }
+    },
+    {
+      "iso3": "PRT",
+      "country_name": "Portugal",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5078,
+        "median_age": 46.2001,
+        "life_expectancy_both": 82.3599,
+        "net_migration_rate_per_1000": 2.79,
+        "past_5y_growth_pct": 0.2008,
+        "gdp_per_capita_ppp_const": 41768.2583,
+        "urban_population_pct": 61.2049,
+        "dependency_ratio_total": 58.3222
+      }
+    },
+    {
+      "iso3": "PRY",
+      "country_name": "Paraguay",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.4224,
+        "median_age": 26.3413,
+        "life_expectancy_both": 73.8443,
+        "net_migration_rate_per_1000": -1.826,
+        "past_5y_growth_pct": 1.2778,
+        "gdp_per_capita_ppp_const": 15831.585,
+        "urban_population_pct": 69.3466,
+        "dependency_ratio_total": 54.2142
+      }
+    },
+    {
+      "iso3": "PSE",
+      "country_name": "State of Palestine",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.3114,
+        "median_age": 19.7631,
+        "life_expectancy_both": 65.1703,
+        "net_migration_rate_per_1000": -4.621,
+        "past_5y_growth_pct": 2.275,
+        "gdp_per_capita_ppp_const": 5562.4244,
+        "urban_population_pct": 86.8577,
+        "dependency_ratio_total": 73.1619
+      }
+    },
+    {
+      "iso3": "QAT",
+      "country_name": "Qatar",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7292,
+        "median_age": 33.1888,
+        "life_expectancy_both": 82.368,
+        "net_migration_rate_per_1000": 13.425,
+        "past_5y_growth_pct": 1.4404,
+        "gdp_per_capita_ppp_const": 116159.1426,
+        "urban_population_pct": 99.2835,
+        "dependency_ratio_total": 20.0088
+      }
+    },
+    {
+      "iso3": "ROU",
+      "country_name": "Romania",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7133,
+        "median_age": 42.6213,
+        "life_expectancy_both": 75.9381,
+        "net_migration_rate_per_1000": -1.453,
+        "past_5y_growth_pct": -0.49,
+        "gdp_per_capita_ppp_const": 40116.6891,
+        "urban_population_pct": 52.1646,
+        "dependency_ratio_total": 55.2018
+      }
+    },
+    {
+      "iso3": "RUS",
+      "country_name": "Russian Federation",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.449,
+        "median_age": 39.4535,
+        "life_expectancy_both": 73.1541,
+        "net_migration_rate_per_1000": 0.191,
+        "past_5y_growth_pct": -0.0922,
+        "gdp_per_capita_ppp_const": 39881.4492,
+        "urban_population_pct": 74.9805,
+        "dependency_ratio_total": 51.3865
+      }
+    },
+    {
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.6982,
+        "median_age": 19.4401,
+        "life_expectancy_both": 67.7852,
+        "net_migration_rate_per_1000": -0.645,
+        "past_5y_growth_pct": 2.2582,
+        "gdp_per_capita_ppp_const": 3168.0308,
+        "urban_population_pct": 28.8555,
+        "dependency_ratio_total": 71.5297
+      }
+    },
+    {
+      "iso3": "SAU",
+      "country_name": "Saudi Arabia",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.2803,
+        "median_age": 29.2468,
+        "life_expectancy_both": 78.7321,
+        "net_migration_rate_per_1000": 9.791,
+        "past_5y_growth_pct": 1.4441,
+        "gdp_per_capita_ppp_const": 64481.8442,
+        "urban_population_pct": 84.2962,
+        "dependency_ratio_total": 37.0151
+      }
+    },
+    {
+      "iso3": "SDN",
+      "country_name": "Sudan",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 4,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 4.3227,
+        "median_age": 18.2764,
+        "life_expectancy_both": 66.331,
+        "net_migration_rate_per_1000": -26.977,
+        "past_5y_growth_pct": 2.8211,
+        "gdp_per_capita_ppp_const": 2181.0791,
+        "urban_population_pct": 34.796,
+        "dependency_ratio_total": 78.4143
+      }
+    },
+    {
+      "iso3": "SEN",
+      "country_name": "Senegal",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.8185,
+        "median_age": 19.1293,
+        "life_expectancy_both": 68.6829,
+        "net_migration_rate_per_1000": -0.553,
+        "past_5y_growth_pct": 2.6262,
+        "gdp_per_capita_ppp_const": 4304.7615,
+        "urban_population_pct": 54.6992,
+        "dependency_ratio_total": 73.7086
+      }
+    },
+    {
+      "iso3": "SGP",
+      "country_name": "Singapore",
+      "region": "Asia",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 0,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 0.9429,
+        "median_age": 35.1016,
+        "life_expectancy_both": 83.7362,
+        "net_migration_rate_per_1000": 4.663,
+        "past_5y_growth_pct": 0.5441,
+        "gdp_per_capita_ppp_const": 130296.8438,
+        "urban_population_pct": 100.0,
+        "dependency_ratio_total": 32.7706
+      }
+    },
+    {
+      "iso3": "SLE",
+      "country_name": "Sierra Leone",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.7914,
+        "median_age": 19.2703,
+        "life_expectancy_both": 61.7858,
+        "net_migration_rate_per_1000": -0.473,
+        "past_5y_growth_pct": 2.3061,
+        "gdp_per_capita_ppp_const": 3034.9461,
+        "urban_population_pct": 44.8093,
+        "dependency_ratio_total": 72.2636
+      }
+    },
+    {
+      "iso3": "SLV",
+      "country_name": "El Salvador",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.7751,
+        "median_age": 26.9557,
+        "life_expectancy_both": 72.0993,
+        "net_migration_rate_per_1000": -3.685,
+        "past_5y_growth_pct": 0.2468,
+        "gdp_per_capita_ppp_const": 11404.3342,
+        "urban_population_pct": 74.6081,
+        "dependency_ratio_total": 50.0021
+      }
+    },
+    {
+      "iso3": "SOM",
+      "country_name": "Somalia",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 6.1319,
+        "median_age": 15.4468,
+        "life_expectancy_both": 58.8158,
+        "net_migration_rate_per_1000": 2.517,
+        "past_5y_growth_pct": 3.5096,
+        "gdp_per_capita_ppp_const": 1401.6474,
+        "urban_population_pct": 54.0714,
+        "dependency_ratio_total": 97.1526
+      }
+    },
+    {
+      "iso3": "SRB",
+      "country_name": "Serbia",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5,
+        "median_age": 43.8716,
+        "life_expectancy_both": 76.7693,
+        "net_migration_rate_per_1000": 0.642,
+        "past_5y_growth_pct": -0.7455,
+        "gdp_per_capita_ppp_const": 25735.1335,
+        "urban_population_pct": 62.1435,
+        "dependency_ratio_total": 57.5819
+      }
+    },
+    {
+      "iso3": "SSD",
+      "country_name": "South Sudan",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 3.8638,
+        "median_age": 17.9697,
+        "life_expectancy_both": 57.6174,
+        "net_migration_rate_per_1000": 39.622,
+        "past_5y_growth_pct": 2.2772,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 21.0738,
+        "dependency_ratio_total": 76.0524
+      }
+    },
+    {
+      "iso3": "SVK",
+      "country_name": "Slovakia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.56,
+        "median_age": 41.3021,
+        "life_expectancy_both": 78.3414,
+        "net_migration_rate_per_1000": 0.894,
+        "past_5y_growth_pct": 0.2813,
+        "gdp_per_capita_ppp_const": 39501.9474,
+        "urban_population_pct": 53.1908,
+        "dependency_ratio_total": 50.9709
+      }
+    },
+    {
+      "iso3": "SVN",
+      "country_name": "Slovenia",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5761,
+        "median_age": 43.8938,
+        "life_expectancy_both": 81.6034,
+        "net_migration_rate_per_1000": 2.52,
+        "past_5y_growth_pct": 0.5253,
+        "gdp_per_capita_ppp_const": 47986.4196,
+        "urban_population_pct": 55.5379,
+        "dependency_ratio_total": 56.6055
+      }
+    },
+    {
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "region": "Europe",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4301,
+        "median_age": 39.913,
+        "life_expectancy_both": 83.2624,
+        "net_migration_rate_per_1000": 5.232,
+        "past_5y_growth_pct": 0.7811,
+        "gdp_per_capita_ppp_const": 62122.5117,
+        "urban_population_pct": 88.6312,
+        "dependency_ratio_total": 60.7541
+      }
+    },
+    {
+      "iso3": "SWZ",
+      "country_name": "Eswatini",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.7525,
+        "median_age": 21.9955,
+        "life_expectancy_both": 64.1227,
+        "net_migration_rate_per_1000": -6.948,
+        "past_5y_growth_pct": 1.0305,
+        "gdp_per_capita_ppp_const": 10181.5041,
+        "urban_population_pct": 25.8082,
+        "dependency_ratio_total": 61.0131
+      }
+    },
+    {
+      "iso3": "SYR",
+      "country_name": "Syrian Arab Republic",
+      "region": "Asia",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 2.7122,
+        "median_age": 22.2487,
+        "life_expectancy_both": 72.1201,
+        "net_migration_rate_per_1000": 32.097,
+        "past_5y_growth_pct": 3.6914,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 72.1674,
+        "dependency_ratio_total": 55.7658
+      }
+    },
+    {
+      "iso3": "TCD",
+      "country_name": "Chad",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 2,
+      "kmeans_cluster": 3,
+      "raw_features": {
+        "tfr": 6.1203,
+        "median_age": 15.4007,
+        "life_expectancy_both": 55.0692,
+        "net_migration_rate_per_1000": 25.717,
+        "past_5y_growth_pct": 3.4001,
+        "gdp_per_capita_ppp_const": 2433.5333,
+        "urban_population_pct": 26.3305,
+        "dependency_ratio_total": 97.4253
+      }
+    },
+    {
+      "iso3": "TGO",
+      "country_name": "Togo",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.1924,
+        "median_age": 18.144,
+        "life_expectancy_both": 62.74,
+        "net_migration_rate_per_1000": -1.873,
+        "past_5y_growth_pct": 1.9507,
+        "gdp_per_capita_ppp_const": 3215.823,
+        "urban_population_pct": 43.2497,
+        "dependency_ratio_total": 81.5152
+      }
+    },
+    {
+      "iso3": "THA",
+      "country_name": "Thailand",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.2125,
+        "median_age": 39.6581,
+        "life_expectancy_both": 76.4115,
+        "net_migration_rate_per_1000": 0.274,
+        "past_5y_growth_pct": 0.1189,
+        "gdp_per_capita_ppp_const": 21245.2707,
+        "urban_population_pct": 60.9342,
+        "dependency_ratio_total": 42.164
+      }
+    },
+    {
+      "iso3": "TJK",
+      "country_name": "Tajikistan",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.0723,
+        "median_age": 21.925,
+        "life_expectancy_both": 71.7901,
+        "net_migration_rate_per_1000": -1.925,
+        "past_5y_growth_pct": 2.2691,
+        "gdp_per_capita_ppp_const": 4472.3241,
+        "urban_population_pct": 26.189,
+        "dependency_ratio_total": 67.0751
+      }
+    },
+    {
+      "iso3": "TKM",
+      "country_name": "Turkmenistan",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.6901,
+        "median_age": 26.2318,
+        "life_expectancy_both": 70.0727,
+        "net_migration_rate_per_1000": 2.037,
+        "past_5y_growth_pct": 2.09,
+        "gdp_per_capita_ppp_const": 17685.8586,
+        "urban_population_pct": 47.0679,
+        "dependency_ratio_total": 55.938
+      }
+    },
+    {
+      "iso3": "TLS",
+      "country_name": "Timor-Leste",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 2.7074,
+        "median_age": 20.9693,
+        "life_expectancy_both": 67.6894,
+        "net_migration_rate_per_1000": -4.06,
+        "past_5y_growth_pct": 1.7314,
+        "gdp_per_capita_ppp_const": 4331.0779,
+        "urban_population_pct": 28.5955,
+        "dependency_ratio_total": 66.3381
+      }
+    },
+    {
+      "iso3": "TTO",
+      "country_name": "Trinidad and Tobago",
+      "region": "Latin America and the Caribbean",
+      "income_group": "High income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.5315,
+        "median_age": 36.7177,
+        "life_expectancy_both": 73.4896,
+        "net_migration_rate_per_1000": 1.415,
+        "past_5y_growth_pct": 0.6875,
+        "gdp_per_capita_ppp_const": 31196.6036,
+        "urban_population_pct": 53.9537,
+        "dependency_ratio_total": 42.3674
+      }
+    },
+    {
+      "iso3": "TUN",
+      "country_name": "Tunisia",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.8323,
+        "median_age": 32.127,
+        "life_expectancy_both": 76.5077,
+        "net_migration_rate_per_1000": -1.148,
+        "past_5y_growth_pct": 0.7584,
+        "gdp_per_capita_ppp_const": 12650.9615,
+        "urban_population_pct": 70.0267,
+        "dependency_ratio_total": 50.6253
+      }
+    },
+    {
+      "iso3": "TUR",
+      "country_name": "Türkiye",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.625,
+        "median_age": 32.5197,
+        "life_expectancy_both": 77.1557,
+        "net_migration_rate_per_1000": -3.645,
+        "past_5y_growth_pct": 0.7735,
+        "gdp_per_capita_ppp_const": 35069.1702,
+        "urban_population_pct": 89.0218,
+        "dependency_ratio_total": 46.7894
+      }
+    },
+    {
+      "iso3": "TZA",
+      "country_name": "United Republic of Tanzania",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.6063,
+        "median_age": 17.2399,
+        "life_expectancy_both": 66.9953,
+        "net_migration_rate_per_1000": -0.591,
+        "past_5y_growth_pct": 3.022,
+        "gdp_per_capita_ppp_const": 3620.7935,
+        "urban_population_pct": 35.4748,
+        "dependency_ratio_total": 84.6999
+      }
+    },
+    {
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "region": "Africa",
+      "income_group": "Low income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.2829,
+        "median_age": 16.514,
+        "life_expectancy_both": 68.2523,
+        "net_migration_rate_per_1000": -2.593,
+        "past_5y_growth_pct": 3.2607,
+        "gdp_per_capita_ppp_const": 2791.0558,
+        "urban_population_pct": 30.6059,
+        "dependency_ratio_total": 86.0651
+      }
+    },
+    {
+      "iso3": "UKR",
+      "country_name": "Ukraine",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 0.977,
+        "median_age": 41.9843,
+        "life_expectancy_both": 73.4225,
+        "net_migration_rate_per_1000": -7.95,
+        "past_5y_growth_pct": -3.4575,
+        "gdp_per_capita_ppp_const": 15916.958,
+        "urban_population_pct": 69.4754,
+        "dependency_ratio_total": 48.8451
+      }
+    },
+    {
+      "iso3": "URY",
+      "country_name": "Uruguay",
+      "region": "Latin America and the Caribbean",
+      "income_group": "High income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.4089,
+        "median_age": 35.7787,
+        "life_expectancy_both": 78.1385,
+        "net_migration_rate_per_1000": -0.443,
+        "past_5y_growth_pct": -0.0216,
+        "gdp_per_capita_ppp_const": 31100.9697,
+        "urban_population_pct": 95.544,
+        "dependency_ratio_total": 52.8491
+      }
+    },
+    {
+      "iso3": "USA",
+      "country_name": "United States of America",
+      "region": "Northern America",
+      "income_group": "High income",
+      "hdbscan_cluster": 2,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.6236,
+        "median_age": 38.023,
+        "life_expectancy_both": 79.3043,
+        "net_migration_rate_per_1000": 3.851,
+        "past_5y_growth_pct": 0.522,
+        "gdp_per_capita_ppp_const": 74351.6718,
+        "urban_population_pct": 80.0716,
+        "dependency_ratio_total": 53.6272
+      }
+    },
+    {
+      "iso3": "UZB",
+      "country_name": "Uzbekistan",
+      "region": "Asia",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.5,
+        "median_age": 26.9143,
+        "life_expectancy_both": 72.3884,
+        "net_migration_rate_per_1000": -0.168,
+        "past_5y_growth_pct": 1.9238,
+        "gdp_per_capita_ppp_const": 10514.0956,
+        "urban_population_pct": 50.9965,
+        "dependency_ratio_total": 57.1239
+      }
+    },
+    {
+      "iso3": "VEN",
+      "country_name": "Venezuela (Bolivarian Republic of)",
+      "region": "Latin America and the Caribbean",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 5,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.0793,
+        "median_age": 29.025,
+        "life_expectancy_both": 72.5142,
+        "net_migration_rate_per_1000": -3.989,
+        "past_5y_growth_pct": -1.4082,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 89.2496,
+        "dependency_ratio_total": 55.3442
+      }
+    },
+    {
+      "iso3": "VNM",
+      "country_name": "Viet Nam",
+      "region": "Asia",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": 1,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 1.9125,
+        "median_age": 32.4294,
+        "life_expectancy_both": 74.5883,
+        "net_migration_rate_per_1000": -0.815,
+        "past_5y_growth_pct": 0.8788,
+        "gdp_per_capita_ppp_const": 13534.7998,
+        "urban_population_pct": 38.1299,
+        "dependency_ratio_total": 47.4895
+      }
+    },
+    {
+      "iso3": "XKX",
+      "country_name": "Kosovo (under UNSC res. 1244)",
+      "region": "Europe",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 4,
+      "kmeans_cluster": 0,
+      "raw_features": {
+        "tfr": 1.5454,
+        "median_age": 31.4299,
+        "life_expectancy_both": 78.0326,
+        "net_migration_rate_per_1000": -16.914,
+        "past_5y_growth_pct": -0.7208,
+        "gdp_per_capita_ppp_const": 14240.203,
+        "urban_population_pct": 49.1106,
+        "dependency_ratio_total": 44.8408
+      }
+    },
+    {
+      "iso3": "YEM",
+      "country_name": "Yemen",
+      "region": "Asia",
+      "income_group": "Low income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.59,
+        "median_age": 18.1845,
+        "life_expectancy_both": 69.2952,
+        "net_migration_rate_per_1000": -0.133,
+        "past_5y_growth_pct": 2.9239,
+        "gdp_per_capita_ppp_const": null,
+        "urban_population_pct": 36.5708,
+        "dependency_ratio_total": 77.8387
+      }
+    },
+    {
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "region": "Africa",
+      "income_group": "Upper middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 3,
+      "kmeans_cluster": 2,
+      "raw_features": {
+        "tfr": 2.2157,
+        "median_age": 28.2127,
+        "life_expectancy_both": 66.1387,
+        "net_migration_rate_per_1000": 3.61,
+        "past_5y_growth_pct": 1.5566,
+        "gdp_per_capita_ppp_const": 13695.3756,
+        "urban_population_pct": 63.5824,
+        "dependency_ratio_total": 48.4599
+      }
+    },
+    {
+      "iso3": "ZMB",
+      "country_name": "Zambia",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": 0,
+      "hdbscan_is_outlier": false,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 4.1014,
+        "median_age": 17.4896,
+        "life_expectancy_both": 66.3487,
+        "net_migration_rate_per_1000": 0.459,
+        "past_5y_growth_pct": 2.9031,
+        "gdp_per_capita_ppp_const": 3673.4842,
+        "urban_population_pct": 45.0286,
+        "dependency_ratio_total": 78.8496
+      }
+    },
+    {
+      "iso3": "ZWE",
+      "country_name": "Zimbabwe",
+      "region": "Africa",
+      "income_group": "Lower middle income",
+      "hdbscan_cluster": -1,
+      "hdbscan_is_outlier": true,
+      "gmm_cluster": 1,
+      "kmeans_cluster": 1,
+      "raw_features": {
+        "tfr": 3.7239,
+        "median_age": 17.8084,
+        "life_expectancy_both": 62.7748,
+        "net_migration_rate_per_1000": -5.959,
+        "past_5y_growth_pct": 1.6634,
+        "gdp_per_capita_ppp_const": 5218.0453,
+        "urban_population_pct": 39.2919,
+        "dependency_ratio_total": 82.1848
+      }
+    }
+  ]
+}

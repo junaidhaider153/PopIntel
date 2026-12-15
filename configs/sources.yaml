@@ -1,0 +1,234 @@
+# Executable single source of truth for external demographic & socioeconomic datasets.
+# Rule: UN WPP 2024 historical estimates end in 2023; years >= 2024 are strictly 'projected'.
+
+dataset_version: "2026.12"
+schema_version: "1.3"
+
+un_wpp_2024:
+  source_id: "un_wpp_2024"
+  publisher: "United Nations, Department of Economic and Social Affairs, Population Division"
+  release_name: "World Population Prospects 2024 (including Jan 2026 rev.1 Togo interim update)"
+  license: "CC BY 3.0 IGO"
+  portal_url: "https://population.un.org/wpp/"
+  methodology_pdf_url: "https://population.un.org/wpp/assets/Files/WPP2024_Methodology-Report_Final.pdf"
+  historical_cutoff_year: 2023
+  projection_start_year: 2024
+  projection_end_year: 2100
+  location_type_filter: "Country/Area"  # Excludes World, SDG regions, income groups
+  # Download locations (used by scripts/download_un_wpp.py). The URL pattern was reported by three independent
+  # sources but was NOT fetched from the v1.3.1 review sandbox: run `python scripts/download_un_wpp.py --check`
+  # (HTTP HEAD on every file) before the real download, and if a URL 404s fix it here, not in code.
+  download:
+    base_url: "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/"
+    update_zip_url: "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip"
+    dest_dir: "data/raw/un_wpp_2024"
+    url_status: "unverified_pattern"   # set to "verified_YYYY-MM-DD" after a successful --check
+  # NOTE: UN publishes every standard file gzipped (*.csv.gz). Adapters MUST read .csv.gz directly.
+  # Full ingest downloads ~0.6 GB (largest: Fertility_by_Age1 ~300 MB, Life_Table_Complete ~200 MB per sex).
+  # Interim Update (19 Jan 2026, Togo only) ships eleven *_Medium_Update.csv replacement files in
+  # WPP2024_CSV_files_update.zip (verified against the UN release note 2026-12-11). That zip DOES contain
+  # WPP2024_Fertility_by_Age1_Medium_Update.csv (revised Togo birth COUNTS); the ASFR *rates* are unchanged,
+  # and PopIntel reads rates only, so no overlay is applied to rate tables (see check_consistency.py).
+  # Files are gzipped CSVs with a UTF-8 BOM. DuckDB's reader and pandas both strip it; still assert headers.
+  # ISO2_code "NA" is Namibia, not missing: key on ISO3_code and never let a reader NA-coerce ISO2.
+  files:
+    demographic_indicators:
+      filename: "WPP2024_Demographic_Indicators_Medium.csv.gz"
+      update_filename: "WPP2024_Demographic_Indicators_Medium_Update.csv"
+      observation_type_rule: "year <= 2023 -> 'estimated', year >= 2024 -> 'projected'"
+    population_single_age_sex_hist:
+      filename: "WPP2024_Population1JanuaryBySingleAgeSex_Medium_1950-2023.csv.gz"
+      observation_type: "estimated"
+    population_single_age_sex_proj:
+      filename: "WPP2024_Population1JanuaryBySingleAgeSex_Medium_2024-2100.csv.gz"
+      update_filename: "WPP2024_Population1JanuaryBySingleAgeSex_Medium_Update.csv"  # Togo overlay (applies to 1950-2100)
+      observation_type: "projected"
+    fertility_asfr:
+      filename: "WPP2024_Fertility_by_Age1.csv.gz"   # single-year-of-age ASFR (births per 1,000 women); rates unchanged in Jan 2026 rev.1 Togo update
+      update_filename_not_applied: "WPP2024_Fertility_by_Age1_Medium_Update.csv"  # exists; carries revised Togo birth counts only; intentionally NOT overlaid
+      observation_type_rule: "year <= 2023 -> 'estimated', year >= 2024 -> 'projected'"
+    # Single-year survival S(x->x+1) for the 0..100+ Leslie engine requires the COMPLETE life tables
+    # (the Abridged tables use 5-year age groups and are NOT usable for single-year cohort survival).
+    # Life-table columns (29): identifiers + mx qx px lx dx Lx Sx Tx ex ax. DuckDB identifiers are case-insensitive,
+    # so `lx` and `Lx` COLLIDE (auto-detect silently renames Lx -> Lx_1, verified 2026-12-11). Always read with explicit
+    # names=[...] (e.g. Lx -> Lx_person_years). Jan-1 STOCKS are person-years Lx, so ageing uses stock ratios (ADR-023):
+    # S(x)=Lx(x+1)/Lx(x) for x<=98; ages 99 and 100+: Tx(100)/Tx(99); birth survival = Lx(0)/lx(0).
+    # Hard ingest checks (semantics-proving): Tx(x)-Tx(x+1)==Lx(x) and ex(0)==Tx(0)/lx(0) within 1e-6 relative.
+    # Soft check (report only; UN `Sx` semantics not verified): max |derived S(x) - UN Sx| in data_quality.json.
+    mortality_life_table_female:
+      filename: "WPP2024_Life_Table_Complete_Medium_Female_1950-2023.csv.gz"
+      observation_type: "estimated"
+    mortality_life_table_male:
+      filename: "WPP2024_Life_Table_Complete_Medium_Male_1950-2023.csv.gz"
+      observation_type: "estimated"
+
+# World Bank adapter is built in Phase 3 (ticket T4.0): the three Demo 1 screens are UN-only (ADR-015, v1.3.1).
+world_bank_wdi:
+  source_id: "world_bank_wdi"
+  publisher: "World Bank Group"
+  release_name: "World Development Indicators (API v2)"
+  license: "CC BY 4.0"
+  api_base_url: "https://api.worldbank.org/v2"
+  exclude_aggregate_region_id: "NA"           # Mandatory filter: region.id != 'NA' removes WLD, SSF, HIC, etc.
+  exclude_aggregate_region_value: "Aggregates"  # Dual guard verified against /v2/country JSON (never filter by country-name substrings)
+  per_page: 20000
+  indicators:
+    # Core socioeconomic & health covariates (avoid duplicating UN WPP core population unless lineage-tracked)
+    - code: "NY.GDP.PCAP.PP.KD"
+      canonical_id: "gdp_per_capita_ppp_const"
+      domain: "economy"
+      unit: "constant_2021_intl_usd"
+    - code: "NY.GDP.MKTP.KD.ZG"
+      canonical_id: "gdp_growth_annual_pct"
+      domain: "economy"
+      unit: "percent"
+    - code: "SP.URB.TOTL.IN.ZS"
+      canonical_id: "urban_population_pct"
+      domain: "urbanization"
+      unit: "percent"
+    - code: "SE.SEC.ENRR"
+      canonical_id: "secondary_enrollment_gross_pct"
+      domain: "education"
+      unit: "percent"
+    - code: "SE.ADT.1524.LT.ZS"
+      canonical_id: "youth_literacy_rate_pct"
+      domain: "education"
+      unit: "percent"
+    - code: "SH.DYN.MORT"
+      canonical_id: "under5_mortality_per_1000"
+      domain: "health"
+      unit: "per_1000_live_births"
+    - code: "SH.STA.MMRT"
+      canonical_id: "maternal_mortality_per_100k"
+      domain: "health"
+      unit: "per_100k_live_births"
+    - code: "SH.XPD.CHEX.PC.CD"
+      canonical_id: "health_exp_per_capita_usd"
+      domain: "health"
+      unit: "current_usd"
+    - code: "SL.TLF.CACT.ZS"
+      canonical_id: "labor_force_participation_pct"
+      domain: "economy"
+      unit: "percent"
+    - code: "SL.UEM.TOTL.ZS"
+      canonical_id: "unemployment_rate_pct"
+      domain: "economy"
+      unit: "percent"
+    # Lineage-tracked cross-check indicators (derived upstream from UN WPP by World Bank)
+    - code: "SP.POP.TOTL"
+      canonical_id: "wb_population_total"
+      domain: "population_crosscheck"
+      unit: "persons"
+      upstream_source_id: "un_wpp_2024"
+    - code: "SP.DYN.TFRT.IN"
+      canonical_id: "wb_tfr"
+      domain: "fertility_crosscheck"
+      unit: "births_per_woman"
+      upstream_source_id: "un_wpp_2024"
+
+wcde_v3:
+  source_id: "wcde_v3"
+  publisher: "Wittgenstein Centre for Demography and Global Human Capital (IIASA / OeAW / Univ. of Vienna)"
+  release_name: "WIC 2023 Population & Human Capital Projections v3.3 (Zenodo WIC3.005 / V15, 2025-2026)"
+  license: "Open Access (IIASA / Zenodo doi:10.5281/zenodo.20447835; cite KC et al. 2024)"
+  portal_url: "https://dataexplorer.wittgensteincentre.org/"
+  zenodo_doi: "10.5281/zenodo.20447835"
+  scenarios: ["SSP1", "SSP2", "SSP3", "SSP4", "SSP5", "SSP2-ZeroMigration", "SSP2-DoubleMigration"]
+  tier: "v0_2_extension"  # Deferred from v0.1.0 to v0.2.0 (ADR-015). Primary open-access comparator when built.
+  pin_required: true      # Zenodo record versions change (V14 -> V15 Sept 2026): pin exact version + md5 in data/manifests
+  doi_status: "confirm the exact DOI/version on the Zenodo record before citing (not re-verified in v1.3)"
+  base_year: 2020         # WIC projections start 2020; comparisons with UN WPP are meaningful from 2025 onward
+
+ihme_gbd_2021:
+  source_id: "ihme_gbd_2021"
+  publisher: "Institute for Health Metrics and Evaluation (IHME)"
+  release_name: "GBD 2021 Fertility & Population Forecasts (The Lancet, 2024; doi:10.6069/f659-na47)"
+  license: "IHME Free-of-Charge Non-Commercial User Agreement (non-commercial use only; redistribution prohibited)"
+  redistributable: false
+  required_attribution: "Source: Institute for Health Metrics and Evaluation. Used with permission. All rights reserved."
+  portal_url: "https://ghdx.healthdata.org/record/ihme-data/global-burden-disease-study-2021-gbd-2021-fertility-1950-2100"
+  tier: "v0_2_extension_optional_noncommercial"  # User downloads directly from GHDx under IHME terms; NEVER bundle in repo
+
+sample_bundle:
+  description: "Zero-friction 15-country curated sample for <60s offline quickstart (ADR-016)"
+  # Built ONCE from a full ingest via `popintel build-sample`, then committed (CC BY 3.0 IGO / CC BY 4.0 permit
+  # redistribution with attribution). Hard size cap enforced by check_consistency.py + a unit test.
+  path: "data/sample/popintel_sample_v1.parquet"
+  manifest_path: "data/sample/popintel_sample_v1.manifest.json"   # sha256, row counts, source release, build date
+  max_size_mb: 15
+  build_command: "popintel build-sample"
+  # data/sample/ is EMPTY in the shipped repo. Build it after the first full UN ingest (T1.6) and commit it; until then
+  # `popintel ingest --sample` cannot run. v1 is UN-only; rebuild and re-commit once the World Bank adapter exists (T4.0).
+  countries_iso3:
+    - "PAK"  # High youth momentum, declining TFR
+    - "JPN"  # Super-aged shrinking population
+    - "IND"  # Largest population, crossing replacement TFR
+    - "CHN"  # Rapid aging, recent peak population
+    - "NGA"  # High fertility, rapid absolute & percentage growth
+    - "USA"  # Moderate growth, migration-supported
+    - "DEU"  # Aging European economy, migration buffer
+    - "KOR"  # Ultra-low fertility outlier
+    - "BRA"  # Completed rapid demographic transition
+    - "QAT"  # Extreme labor-migration outlier
+    - "IDN"  # Middle-income demographic dividend window
+    - "EGY"  # MENA youth bulge
+    - "BGD"  # Rapid fertility decline case study
+    - "UKR"  # Exogenous conflict/migration shock case study
+    - "KEN"  # Sub-Saharan transition trajectory
+
+# ---------------------------------------------------------------------------------------------------------------
+# UN Demographic Indicators column contract (WPP2024_Demographic_Indicators_Medium.csv.gz, 67 columns, 1 row per
+# location x year). `Time` = year (1950..2100). Units are as published (population/births/deaths in THOUSANDS).
+# The adapter MUST assert every `un_column` below exists (see WPP2024_Demographic_Indicators_notes.csv) and convert
+# `scale` to canonical units BEFORE storage (persons, not thousands). First --full ingest is the verification step.
+# ---------------------------------------------------------------------------------------------------------------
+un_indicator_map:
+  - {un_column: "TPopulation1Jan",  canonical_id: "population_jan1",             unit: "persons",             scale: 1000.0, domain: "population"}
+  - {un_column: "TPopulation1July", canonical_id: "population_july1",            unit: "persons",             scale: 1000.0, domain: "population"}
+  - {un_column: "Births",           canonical_id: "births",                      unit: "persons",             scale: 1000.0, domain: "fertility"}
+  - {un_column: "Deaths",           canonical_id: "deaths",                      unit: "persons",             scale: 1000.0, domain: "mortality"}
+  - {un_column: "NetMigrations",    canonical_id: "net_migrants",                unit: "persons",             scale: 1000.0, domain: "migration"}
+  - {un_column: "CNMR",             canonical_id: "net_migration_rate_per_1000", unit: "per_1000_population", scale: 1.0,    domain: "migration"}
+  - {un_column: "TFR",              canonical_id: "tfr",                         unit: "births_per_woman",    scale: 1.0,    domain: "fertility"}
+  - {un_column: "NRR",              canonical_id: "nrr",                         unit: "daughters_per_woman", scale: 1.0,    domain: "fertility"}
+  - {un_column: "SRB",              canonical_id: "srb",                         unit: "male_per_100_female_births", scale: 1.0, domain: "fertility"}
+  - {un_column: "CBR",              canonical_id: "crude_birth_rate",            unit: "per_1000_population", scale: 1.0,    domain: "fertility"}
+  - {un_column: "CDR",              canonical_id: "crude_death_rate",            unit: "per_1000_population", scale: 1.0,    domain: "mortality"}
+  - {un_column: "MedianAgePop",     canonical_id: "median_age",                  unit: "years",               scale: 1.0,    domain: "age_structure"}
+  - {un_column: "LEx",              canonical_id: "life_expectancy_both",        unit: "years",               scale: 1.0,    domain: "mortality"}
+  - {un_column: "LExMale",          canonical_id: "life_expectancy_male",        unit: "years",               scale: 1.0,    domain: "mortality"}
+  - {un_column: "LExFemale",        canonical_id: "life_expectancy_female",      unit: "years",               scale: 1.0,    domain: "mortality"}
+  - {un_column: "IMR",              canonical_id: "infant_mortality_per_1000",   unit: "per_1000_live_births", scale: 1.0,   domain: "mortality"}
+  - {un_column: "PopGrowthRate",    canonical_id: "un_pop_growth_rate_pct",      unit: "percent",             scale: 1.0,    domain: "population"}
+
+# Derived indicators (computed by popintel, observation_type = 'derived'; formulas live in docs/TRD.md section 3.1)
+derived_indicators:
+  - {canonical_id: "age_0_14_pct",              source: "country_age_sex_cohorts", formula: "100 * P(0..14) / P(all)"}
+  - {canonical_id: "age_15_64_pct",             source: "country_age_sex_cohorts", formula: "100 * P(15..64) / P(all)"}
+  - {canonical_id: "age_65_plus_pct",           source: "country_age_sex_cohorts", formula: "100 * P(65..100+) / P(all)"}
+  - {canonical_id: "dependency_ratio_total",    source: "country_age_sex_cohorts", formula: "100 * (P(0..14)+P(65+)) / P(15..64)"}
+  - {canonical_id: "dependency_ratio_youth",    source: "country_age_sex_cohorts", formula: "100 * P(0..14) / P(15..64)"}
+  - {canonical_id: "dependency_ratio_old_age",  source: "country_age_sex_cohorts", formula: "100 * P(65+) / P(15..64)"}
+  - {canonical_id: "adolescent_fertility_rate", source: "country_age_sex_cohorts", formula: "mean(ASFR(15..19)) (unweighted, per 1,000 women)"}
+  - {canonical_id: "tfr_delta_5y",              source: "country_demographics",    formula: "tfr(t) - tfr(t-5)"}
+  - {canonical_id: "net_migration_rate_5y_mean", source: "country_demographics",   formula: "mean(net_migration_rate_per_1000 over t-4..t)"}
+
+# Country eligibility for ML / clustering / ranking. `is_sovereign_entity` is a pragmatic data-hygiene flag, not a
+# political statement: TRUE iff (UN location type == Country/Area) AND (present in the World Bank non-aggregate list)
+# AND (iso3 not in non_sovereign_iso3). Extend the list as needed; the population floor removes most micro-territories.
+country_filters:
+  non_sovereign_iso3: ["HKG", "MAC", "PRI", "TWN", "GUM", "VIR", "ASM", "MNP", "PYF", "NCL", "ABW", "CUW", "SXM",
+                       "CYM", "BMU", "GIB", "IMN", "FRO", "GRL", "MAF", "TCA", "VGB", "AIA", "MSR", "FLK", "SPM",
+                       "WLF", "COK", "NIU", "TKL", "REU", "GLP", "MTQ", "GUF", "MYT", "ESH", "BES", "SJM", "ALA"]
+  min_population_for_ml_persons: 1000000   # applied in the feature builder (config-driven, not in SQL)
+
+# Official UN variants usable ONLY as external reference for simulator cross-checks (FORE-06). They are 2024-2100
+# projections, so they are NEVER ML ground truth (AGENTS.md section 1.1). Files are mid-year PopulationBySingleAgeSex.
+un_reference_variants:
+  reference_only: true
+  files:
+    instant_replacement_zero_migration: "WPP2024_PopulationBySingleAgeSex_Instant replacement zero migration_2024-2100.csv.gz"
+    momentum:                           "WPP2024_PopulationBySingleAgeSex_Momentum_2024-2100.csv.gz"
+    zero_migration:                     "WPP2024_PopulationBySingleAgeSex_Zero migration_2024-2100.csv.gz"
+    constant_fertility:                 "WPP2024_PopulationBySingleAgeSex_Constant fertility_2024-2100.csv.gz"
+    no_change:                          "WPP2024_PopulationBySingleAgeSex_No change_2024-2100.csv.gz"

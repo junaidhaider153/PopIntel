@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PopIntel Chat — Evidence-Grounded Demographic Intelligence</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141418',
+            accent: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="/static/styles.css" rel="stylesheet" />
+</head>
+<body class="galaxy-section h-screen overflow-hidden bg-obsidian text-zinc-100 selection:bg-sky-500/30 selection:text-sky-200">
+  <div aria-hidden="true" class="galaxy-layer" data-meteor-count="3" data-star-count="36"></div>
+
+  <div class="relative z-10 flex h-screen flex-col">
+    <!-- Top Header matching code.html brand system -->
+    <header class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 bg-obsidian/85 px-4 backdrop-blur-md sm:px-6">
+      <div class="flex items-center gap-3">
+        <button
+          aria-label="Toggle conversation sidebar"
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-sky-400/40 hover:text-white"
+          id="sidebar-toggle-btn"
+          title="Toggle sidebar"
+          type="button"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <a class="flex items-center gap-2.5 text-white focus:outline-none" href="/">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 3v18h18"></path>
+              <path d="M7 16l4-4 4 4 5-6"></path>
+            </svg>
+          </span>
+          <span class="text-base font-bold tracking-tight">PopIntel</span>
+          <span
+            class="hidden rounded-full border border-sky-400/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-300 sm:inline-block"
+            >Grounded AI</span
+          >
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <span
+          class="hidden items-center gap-1.5 text-xs text-zinc-400 md:inline-flex"
+          id="chat-health-pill"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>UN WPP 2024 • World Bank WDI</span>
+        </span>
+        <a class="text-xs font-medium text-zinc-300 transition-colors hover:text-white sm:text-sm" href="/"
+          >Overview</a
+        >
+        <a
+          class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-sky-400/40 hover:text-white"
+          href="/docs"
+          >API Docs</a
+        >
+      </div>
+    </header>
+
+    <!-- Main Workspace: Collapsible Sidebar + Chat Stream -->
+    <div class="flex min-h-0 flex-1 overflow-hidden">
+      <!-- Collapsible Left Sidebar -->
+      <aside
+        aria-label="Conversation history"
+        class="chat-sidebar flex shrink-0 flex-col border-r border-white/10 bg-obsidian/95 backdrop-blur-xl"
+        id="chat-sidebar"
+      >
+        <div class="p-3">
+          <button
+            class="cta-glow flex w-full items-center justify-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/15 px-3.5 py-2.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/25"
+            id="new-chat-btn"
+            type="button"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        <div class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Recent Conversations
+        </div>
+
+        <div class="flex-1 space-y-1 overflow-y-auto px-2 pb-4" id="thread-list"></div>
+
+        <div class="border-t border-white/10 p-3 text-[11px] text-zinc-500">
+          <p class="font-medium text-zinc-400">Claim-Audited Engine</p>
+          <p class="mt-0.5 leading-relaxed">
+            Every cited number is checked against deterministic DuckDB &amp; Leslie tool traces.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Main Chat Column -->
+      <main class="flex min-w-0 flex-1 flex-col">
+        <!-- Scrollable Messages / Empty State -->
+        <div class="flex-1 overflow-y-auto px-4 py-6 sm:px-6" id="chat-scroll-area">
+          <div class="mx-auto max-w-3xl">
+            <!-- Empty-State Greeting -->
+            <section class="py-10 text-center sm:py-16" id="chat-empty-state">
+              <div
+                class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-500/15 text-sky-400 shadow-lg"
+              >
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 16l4-4 4 4 5-6"></path>
+                </svg>
+              </div>
+              <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Ask anything about <span class="text-sky-400">global population.</span>
+              </h1>
+              <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Get structured demographic reasoning grounded in verified UN WPP 2024 and World Bank
+                WDI data across 200 sovereign countries—audited by PopIntel's zero-tolerance Claim
+                Auditor.
+              </p>
+
+              <!-- Diverse Global Starter Chips -->
+              <div class="mt-8 grid gap-3 text-left sm:grid-cols-2" id="starter-chips">
+                <button
+                  class="starter-chip rounded-2xl border border-white/10 bg-charcoal/90 p-4 text-left"
+                  data-prompt="What is the reason India has the most population?"
+                  type="button"
+                >
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400"
+                    >Historical &amp; Demographic Drivers</span
+                  >
+                  <p class="mt-1 text-sm font-medium text-zinc-100">
+                    What is the reason India has the most population?
+                  </p>
+                </button>
+
+                <button
+                  class="starter-chip rounded-2xl border border-white/10 bg-charcoal/90 p-4 text-left"
+                  data-prompt="Why is Japan's population shrinking?"
+                  type="button"
+                >
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400"
+                    >Aging &amp; Fertility Transition</span
+                  >
+                  <p class="mt-1 text-sm font-medium text-zinc-100">
+                    Why is Japan's population shrinking?
+                  </p>
+                </button>
+
+                <button
+                  class="starter-chip rounded-2xl border border-white/10 bg-charcoal/90 p-4 text-left"
+                  data-prompt="Compare Brazil and Nigeria's demographic momentum over the next 30 years."
+                  type="button"
+                >
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400"
+                    >Cross-Country Momentum</span
+                  >
+                  <p class="mt-1 text-sm font-medium text-zinc-100">
+                    Compare Brazil and Nigeria's demographic momentum
+                  </p>
+                </button>
+
+                <button
+                  class="starter-chip rounded-2xl border border-white/10 bg-charcoal/90 p-4 text-left"
+                  data-prompt="What happens if Indonesia's TFR drops to 1.8 by 2040?"
+                  type="button"
+                >
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400"
+                    >Leslie Cohort Counterfactual</span
+                  >
+                  <p class="mt-1 text-sm font-medium text-zinc-100">
+                    What happens if Indonesia's TFR drops to 1.8 by 2040?
+                  </p>
+                </button>
+              </div>
+            </section>
+
+            <!-- Conversation Message Stream -->
+            <div class="hidden space-y-6 pb-8" id="chat-messages"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Prompt Composer -->
+        <div class="shrink-0 border-t border-white/10 bg-obsidian/90 px-4 py-3.5 backdrop-blur-md sm:px-6">
+          <form class="mx-auto max-w-3xl" id="chat-composer-form">
+            <div
+              class="composer-shell flex items-end gap-2 rounded-2xl border border-white/15 bg-charcoal p-2 shadow-2xl"
+            >
+              <textarea
+                aria-label="Ask PopIntel a demographic question"
+                class="max-h-40 min-h-[44px] flex-1 resize-none border-0 bg-transparent px-3 py-2.5 text-sm text-white placeholder-zinc-500 focus:ring-0"
+                id="chat-input"
+                placeholder="Ask a demographic question or follow up on this conversation..."
+                rows="1"
+              ></textarea>
+              <button
+                class="cta-glow flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                id="chat-send-btn"
+                type="submit"
+              >
+                <span>Send</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="mt-2 flex items-center justify-between px-1 text-[11px] text-zinc-500">
+              <span>Enter to send • Shift+Enter for newline • Multi-turn context enabled</span>
+              <span>Non-causal statistical &amp; scenario analysis</span>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/galaxy.js"></script>
+  <script src="/static/chat.js"></script>
+</body>
+</html>

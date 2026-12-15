@@ -1,0 +1,141 @@
+{
+  "generated_at_utc": "2026-12-15T10:47:50.429728Z",
+  "db_path": "data/processed/popintel.duckdb",
+  "slo_name": "NFR-02",
+  "api_p95_slo_ms": 200.0,
+  "all_within_slo": true,
+  "endpoints": [
+    {
+      "endpoint": "GET /health",
+      "method": "GET",
+      "url": "/health",
+      "cold_ms": 16.52,
+      "warm_p50_ms": 1.56,
+      "warm_p95_ms": 3.52,
+      "warm_max_ms": 3.38,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/countries",
+      "method": "GET",
+      "url": "/v1/countries?sovereign_only=true",
+      "cold_ms": 35.67,
+      "warm_p50_ms": 6.29,
+      "warm_p95_ms": 7.37,
+      "warm_max_ms": 7.36,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/indicators",
+      "method": "GET",
+      "url": "/v1/indicators",
+      "cold_ms": 111.2,
+      "warm_p50_ms": 69.76,
+      "warm_p95_ms": 77.63,
+      "warm_max_ms": 76.59,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/countries/{iso3}",
+      "method": "GET",
+      "url": "/v1/countries/PAK?year=2023",
+      "cold_ms": 45.38,
+      "warm_p50_ms": 13.69,
+      "warm_p95_ms": 14.74,
+      "warm_max_ms": 14.68,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/countries/{iso3}/trends",
+      "method": "GET",
+      "url": "/v1/countries/PAK/trends?indicators=population_total,tfr,wb_tfr&start_year=1980&end_year=2050",
+      "cold_ms": 16.0,
+      "warm_p50_ms": 11.51,
+      "warm_p95_ms": 12.66,
+      "warm_max_ms": 12.64,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "POST /v1/compare",
+      "method": "POST",
+      "url": "/v1/compare",
+      "cold_ms": 24.82,
+      "warm_p50_ms": 19.62,
+      "warm_p95_ms": 30.57,
+      "warm_max_ms": 29.56,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "POST /v1/simulate/cohort",
+      "method": "POST",
+      "url": "/v1/simulate/cohort",
+      "cold_ms": 72.07,
+      "warm_p50_ms": 28.79,
+      "warm_p95_ms": 31.06,
+      "warm_max_ms": 30.97,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/indicators/{id}/snapshot",
+      "method": "GET",
+      "url": "/v1/indicators/tfr/snapshot?year=2023&sovereign_only=true",
+      "cold_ms": 12.53,
+      "warm_p50_ms": 10.96,
+      "warm_p95_ms": 12.4,
+      "warm_max_ms": 12.35,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/ml/benchmarks",
+      "method": "GET",
+      "url": "/v1/ml/benchmarks",
+      "cold_ms": 11.65,
+      "warm_p50_ms": 10.64,
+      "warm_p95_ms": 19.64,
+      "warm_max_ms": 19.17,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "POST /v1/ml/predict",
+      "method": "POST",
+      "url": "/v1/ml/predict",
+      "cold_ms": 32.46,
+      "warm_p50_ms": 12.68,
+      "warm_p95_ms": 16.44,
+      "warm_max_ms": 16.2,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "POST /v1/ml/twins",
+      "method": "POST",
+      "url": "/v1/ml/twins",
+      "cold_ms": 179.37,
+      "warm_p50_ms": 39.16,
+      "warm_p95_ms": 42.56,
+      "warm_max_ms": 42.52,
+      "warm_runs": 15,
+      "within_slo": true
+    },
+    {
+      "endpoint": "GET /v1/ml/clusters",
+      "method": "GET",
+      "url": "/v1/ml/clusters?year=2023",
+      "cold_ms": 4.98,
+      "warm_p50_ms": 4.95,
+      "warm_p95_ms": 6.74,
+      "warm_max_ms": 6.56,
+      "warm_runs": 15,
+      "within_slo": true
+    }
+  ]
+}

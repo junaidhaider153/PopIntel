@@ -1,0 +1,1571 @@
+{
+  "run_id": "holdout_20261214T152301Z_839ee6",
+  "selection_id": "tune_20261214T151013Z_9d0a05",
+  "created_at_utc": "2026-12-14T15:23:16.255163+00:00",
+  "git_commit": "uncommitted",
+  "dataset_version": "2026.12",
+  "fold_id": "fold_3_holdout",
+  "eval_origin": 2018,
+  "holdout_reuse": false,
+  "vintage_caveat": "Features and targets come from ONE data vintage (WPP 2024 / current WDI). Past estimates are revised using later surveys, so this is pseudo-out-of-sample, not a true real-time forecast evaluation. State this in MODEL_CARD.md.",
+  "headline_ml_model_family": "ridge_regression",
+  "best_tree_model_family": "xgboost_regressor",
+  "best_overall_on_holdout": "random_forest_regressor",
+  "headline_model_version": "ridge_regression_conformal_holdout_20261214T152301Z_839ee6",
+  "headline_artifact_path": "artifacts/models/ridge_regression_conformal_holdout_20261214T152301Z_839ee6.joblib",
+  "headline_artifact_sha256": "9a070a6d2a05b815eae3ac16b511207a260d18ddde6ee495c6ee39346156a753",
+  "best_tree_model_version": "xgboost_regressor_conformal_holdout_20261214T152301Z_839ee6",
+  "best_tree_artifact_path": "artifacts/models/xgboost_regressor_conformal_holdout_20261214T152301Z_839ee6.joblib",
+  "best_tree_artifact_sha256": "68a5e8d3c6682c6e0ef1e20b1a583ce933260feed815f4871d2a97ffa7002631",
+  "holdout_results": [
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "persistence_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 0.0001,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.520221,
+        "rmse_pp": 1.087297,
+        "bias_pp": 0.229663,
+        "r2": 0.178424,
+        "rel_mae_vs_persistence": 1.0,
+        "implied_pop_mae_persons": 993515.05,
+        "implied_pop_mape_pct": 2.605102,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.520221,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": 0.0,
+          "diff_ci_low": 0.0,
+          "diff_ci_high": 0.0,
+          "rel_mae_vs_persistence": 1.0,
+          "rel_mae_ci_low": 1.0,
+          "rel_mae_ci_high": 1.0,
+          "beats_persistence_significantly": false
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.471446,
+        "rmse_pp": 0.968549,
+        "bias_pp": 0.177163,
+        "r2": 0.287339,
+        "rel_mae_vs_persistence": 1.0,
+        "implied_pop_mae_persons": 958876.92,
+        "implied_pop_mape_pct": 2.333146,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.471446,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": 0.0,
+          "diff_ci_low": 0.0,
+          "diff_ci_high": 0.0,
+          "rel_mae_vs_persistence": 1.0,
+          "rel_mae_ci_low": 1.0,
+          "rel_mae_ci_high": 1.0,
+          "beats_persistence_significantly": false
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 3.691377,
+          "y_pred_pp": -3.12098,
+          "abs_error_pp": 6.812357,
+          "signed_error_pp": -6.812357,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 6.99851,
+          "abs_error_pp": 5.558082,
+          "signed_error_pp": 5.558082,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.869798,
+          "y_pred_pp": 6.353467,
+          "abs_error_pp": 4.483668,
+          "signed_error_pp": 4.483668,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.277179,
+          "y_pred_pp": -1.923199,
+          "abs_error_pp": 4.200378,
+          "signed_error_pp": -4.200378,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.056396,
+          "y_pred_pp": 2.627123,
+          "abs_error_pp": 3.683519,
+          "signed_error_pp": 3.683519,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 4.060955,
+          "abs_error_pp": 3.40904,
+          "signed_error_pp": 3.40904,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.366244,
+          "abs_error_pp": 3.091253,
+          "signed_error_pp": 3.091253,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.477841,
+          "y_pred_pp": 4.148599,
+          "abs_error_pp": 2.670758,
+          "signed_error_pp": 2.670758,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "VEN",
+          "country_name": "Venezuela (Bolivarian Republic of)",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.408165,
+          "y_pred_pp": 0.393767,
+          "abs_error_pp": 1.801932,
+          "signed_error_pp": 1.801932,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.547926,
+          "y_pred_pp": 4.281363,
+          "abs_error_pp": 1.733437,
+          "signed_error_pp": 1.733437,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "demographic_momentum_baseline",
+      "hyperparams": {},
+      "selected_features_count": 0,
+      "excluded_high_missing_count": 0,
+      "runtime_seconds": 2.0937,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.349086,
+        "rmse_pp": 0.759484,
+        "bias_pp": 0.017054,
+        "r2": 0.599143,
+        "rel_mae_vs_persistence": 0.671033,
+        "implied_pop_mae_persons": 526141.98,
+        "implied_pop_mape_pct": 1.716602,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.349086,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": -0.171135,
+          "diff_ci_low": -0.247222,
+          "diff_ci_high": -0.109109,
+          "rel_mae_vs_persistence": 0.671033,
+          "rel_mae_ci_low": 0.584567,
+          "rel_mae_ci_high": 0.759306,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.315206,
+        "rmse_pp": 0.684696,
+        "bias_pp": -0.021082,
+        "r2": 0.643848,
+        "rel_mae_vs_persistence": 0.668594,
+        "implied_pop_mae_persons": 492729.77,
+        "implied_pop_mape_pct": 1.533055,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.315206,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": -0.15624,
+          "diff_ci_low": -0.228101,
+          "diff_ci_high": -0.097182,
+          "rel_mae_vs_persistence": 0.668594,
+          "rel_mae_ci_low": 0.575013,
+          "rel_mae_ci_high": 0.761273,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 3.691377,
+          "y_pred_pp": -1.132909,
+          "abs_error_pp": 4.824287,
+          "signed_error_pp": -4.824287,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.277179,
+          "y_pred_pp": -2.352425,
+          "abs_error_pp": 4.629604,
+          "signed_error_pp": -4.629604,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 4.658499,
+          "abs_error_pp": 3.218071,
+          "signed_error_pp": 3.218071,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.692206,
+          "abs_error_pp": 2.765291,
+          "signed_error_pp": 2.765291,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.869798,
+          "y_pred_pp": 4.248578,
+          "abs_error_pp": 2.378779,
+          "signed_error_pp": 2.378779,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 2.660673,
+          "abs_error_pp": 2.008757,
+          "signed_error_pp": 2.008757,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LTU",
+          "country_name": "Lithuania",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.223474,
+          "y_pred_pp": -1.201248,
+          "abs_error_pp": 1.424722,
+          "signed_error_pp": -1.424722,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.477841,
+          "y_pred_pp": 2.89792,
+          "abs_error_pp": 1.420079,
+          "signed_error_pp": 1.420079,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "MDA",
+          "country_name": "Republic of Moldova",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -0.584583,
+          "y_pred_pp": -1.915345,
+          "abs_error_pp": 1.330762,
+          "signed_error_pp": -1.330762,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.547926,
+          "y_pred_pp": 3.679415,
+          "abs_error_pp": 1.131489,
+          "signed_error_pp": 1.131489,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "ridge_regression",
+      "hyperparams": {
+        "alpha": 500.0
+      },
+      "selected_features_count": 71,
+      "excluded_high_missing_count": 7,
+      "runtime_seconds": 0.135,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.314081,
+        "rmse_pp": 0.533252,
+        "bias_pp": 0.043447,
+        "r2": 0.802386,
+        "rel_mae_vs_persistence": 0.603745,
+        "implied_pop_mae_persons": 662611.61,
+        "implied_pop_mape_pct": 1.566757,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.314081,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": -0.20614,
+          "diff_ci_low": -0.317051,
+          "diff_ci_high": -0.110418,
+          "rel_mae_vs_persistence": 0.603745,
+          "rel_mae_ci_low": 0.519001,
+          "rel_mae_ci_high": 0.725569,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.284363,
+        "rmse_pp": 0.444729,
+        "bias_pp": 0.010259,
+        "r2": 0.849744,
+        "rel_mae_vs_persistence": 0.603171,
+        "implied_pop_mae_persons": 629099.23,
+        "implied_pop_mape_pct": 1.406166,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.284363,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": -0.187083,
+          "diff_ci_low": -0.276542,
+          "diff_ci_high": -0.101258,
+          "rel_mae_vs_persistence": 0.603171,
+          "rel_mae_ci_low": 0.527596,
+          "rel_mae_ci_high": 0.722197,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.494917,
+          "abs_error_pp": 2.96258,
+          "signed_error_pp": 2.96258,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 3.691377,
+          "y_pred_pp": 0.956108,
+          "abs_error_pp": 2.735269,
+          "signed_error_pp": -2.735269,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 3.742036,
+          "abs_error_pp": 2.301608,
+          "signed_error_pp": 2.301608,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 2.063666,
+          "abs_error_pp": 1.41175,
+          "signed_error_pp": 1.41175,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.277179,
+          "y_pred_pp": 0.900729,
+          "abs_error_pp": 1.376449,
+          "signed_error_pp": -1.376449,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.056396,
+          "y_pred_pp": 0.315629,
+          "abs_error_pp": 1.372025,
+          "signed_error_pp": 1.372025,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.477841,
+          "y_pred_pp": 2.66448,
+          "abs_error_pp": 1.186639,
+          "signed_error_pp": 1.186639,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "JOR",
+          "country_name": "Jordan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.869798,
+          "y_pred_pp": 3.044917,
+          "abs_error_pp": 1.175119,
+          "signed_error_pp": 1.175119,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "VEN",
+          "country_name": "Venezuela (Bolivarian Republic of)",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.408165,
+          "y_pred_pp": -0.256535,
+          "abs_error_pp": 1.15163,
+          "signed_error_pp": 1.15163,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.959532,
+          "y_pred_pp": 2.047577,
+          "abs_error_pp": 1.088045,
+          "signed_error_pp": 1.088045,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "random_forest_regressor",
+      "hyperparams": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "selected_features_count": 71,
+      "excluded_high_missing_count": 7,
+      "runtime_seconds": 8.6056,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.28495,
+        "rmse_pp": 0.488932,
+        "bias_pp": 0.05829,
+        "r2": 0.83387,
+        "rel_mae_vs_persistence": 0.547748,
+        "implied_pop_mae_persons": 661483.1,
+        "implied_pop_mape_pct": 1.419098,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.28495,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": -0.235271,
+          "diff_ci_low": -0.361793,
+          "diff_ci_high": -0.120257,
+          "rel_mae_vs_persistence": 0.547748,
+          "rel_mae_ci_low": 0.442501,
+          "rel_mae_ci_high": 0.704006,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.264028,
+        "rmse_pp": 0.423839,
+        "bias_pp": 0.034462,
+        "r2": 0.863529,
+        "rel_mae_vs_persistence": 0.560038,
+        "implied_pop_mae_persons": 628717.73,
+        "implied_pop_mape_pct": 1.304471,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.264028,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": -0.207418,
+          "diff_ci_low": -0.310506,
+          "diff_ci_high": -0.104949,
+          "rel_mae_vs_persistence": 0.560038,
+          "rel_mae_ci_low": 0.463582,
+          "rel_mae_ci_high": 0.709957,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.445643,
+          "abs_error_pp": 3.011854,
+          "signed_error_pp": 3.011854,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 3.691377,
+          "y_pred_pp": 1.22395,
+          "abs_error_pp": 2.467428,
+          "signed_error_pp": -2.467428,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.959532,
+          "y_pred_pp": 2.703885,
+          "abs_error_pp": 1.744353,
+          "signed_error_pp": 1.744353,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 2.02736,
+          "abs_error_pp": 1.375444,
+          "signed_error_pp": 1.375444,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "YEM",
+          "country_name": "Yemen",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.923903,
+          "y_pred_pp": 1.73496,
+          "abs_error_pp": 1.188942,
+          "signed_error_pp": -1.188942,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "NPL",
+          "country_name": "Nepal",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.174584,
+          "y_pred_pp": 0.002415,
+          "abs_error_pp": 1.172169,
+          "signed_error_pp": -1.172169,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LTU",
+          "country_name": "Lithuania",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.223474,
+          "y_pred_pp": -0.653549,
+          "abs_error_pp": 0.877022,
+          "signed_error_pp": -0.877022,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SSD",
+          "country_name": "South Sudan",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.277179,
+          "y_pred_pp": 1.451532,
+          "abs_error_pp": 0.825646,
+          "signed_error_pp": -0.825646,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.056396,
+          "y_pred_pp": -0.233848,
+          "abs_error_pp": 0.822549,
+          "signed_error_pp": 0.822549,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 2.262344,
+          "abs_error_pp": 0.821916,
+          "signed_error_pp": 0.821916,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "lightgbm_regressor",
+      "hyperparams": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 20
+      },
+      "selected_features_count": 71,
+      "excluded_high_missing_count": 7,
+      "runtime_seconds": 0.5889,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.2948,
+        "rmse_pp": 0.501365,
+        "bias_pp": 0.100825,
+        "r2": 0.825314,
+        "rel_mae_vs_persistence": 0.566683,
+        "implied_pop_mae_persons": 678000.43,
+        "implied_pop_mape_pct": 1.47704,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.2948,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": -0.225421,
+          "diff_ci_low": -0.359599,
+          "diff_ci_high": -0.104787,
+          "rel_mae_vs_persistence": 0.566683,
+          "rel_mae_ci_low": 0.447943,
+          "rel_mae_ci_high": 0.739594,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.271678,
+        "rmse_pp": 0.434774,
+        "bias_pp": 0.075216,
+        "r2": 0.856396,
+        "rel_mae_vs_persistence": 0.576264,
+        "implied_pop_mae_persons": 646031.89,
+        "implied_pop_mape_pct": 1.351532,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.271678,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": -0.199769,
+          "diff_ci_low": -0.321058,
+          "diff_ci_high": -0.093322,
+          "rel_mae_vs_persistence": 0.576264,
+          "rel_mae_ci_low": 0.459762,
+          "rel_mae_ci_high": 0.747652,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.516172,
+          "abs_error_pp": 2.941325,
+          "signed_error_pp": 2.941325,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.547926,
+          "y_pred_pp": 5.091585,
+          "abs_error_pp": 2.543659,
+          "signed_error_pp": 2.543659,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.959532,
+          "y_pred_pp": 2.739976,
+          "abs_error_pp": 1.780444,
+          "signed_error_pp": 1.780444,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.477841,
+          "y_pred_pp": 2.789356,
+          "abs_error_pp": 1.311515,
+          "signed_error_pp": 1.311515,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 2.695864,
+          "abs_error_pp": 1.255436,
+          "signed_error_pp": 1.255436,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "NPL",
+          "country_name": "Nepal",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.174584,
+          "y_pred_pp": -0.029288,
+          "abs_error_pp": 1.203872,
+          "signed_error_pp": -1.203872,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SYR",
+          "country_name": "Syrian Arab Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 3.691377,
+          "y_pred_pp": 2.523917,
+          "abs_error_pp": 1.16746,
+          "signed_error_pp": -1.16746,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 1.810106,
+          "abs_error_pp": 1.15819,
+          "signed_error_pp": 1.15819,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "CHL",
+          "country_name": "Chile",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.923822,
+          "y_pred_pp": 1.986989,
+          "abs_error_pp": 1.063167,
+          "signed_error_pp": 1.063167,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "SGP",
+          "country_name": "Singapore",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.544114,
+          "y_pred_pp": 1.593814,
+          "abs_error_pp": 1.049701,
+          "signed_error_pp": 1.049701,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        }
+      ]
+    },
+    {
+      "fold_id": "fold_3_holdout",
+      "eval_origin": 2018,
+      "is_sealed_holdout": true,
+      "model_family": "xgboost_regressor",
+      "hyperparams": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "selected_features_count": 71,
+      "excluded_high_missing_count": 7,
+      "runtime_seconds": 1.8183,
+      "metrics": {
+        "n_evaluated": 158,
+        "mae_pp": 0.289026,
+        "rmse_pp": 0.489,
+        "bias_pp": 0.115981,
+        "r2": 0.833824,
+        "rel_mae_vs_persistence": 0.555582,
+        "implied_pop_mae_persons": 640824.64,
+        "implied_pop_mape_pct": 1.451205,
+        "bootstrap": {
+          "n_countries": 158,
+          "n_evaluated": 158,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.289026,
+          "mae_persistence_pp": 0.520221,
+          "mae_diff_pp": -0.231195,
+          "diff_ci_low": -0.371405,
+          "diff_ci_high": -0.108957,
+          "rel_mae_vs_persistence": 0.555582,
+          "rel_mae_ci_low": 0.438285,
+          "rel_mae_ci_high": 0.721682,
+          "beats_persistence_significantly": true
+        }
+      },
+      "sensitivity_excluding_country_shocks": {
+        "n_evaluated": 156,
+        "mae_pp": 0.261545,
+        "rmse_pp": 0.405582,
+        "bias_pp": 0.086282,
+        "r2": 0.875033,
+        "rel_mae_vs_persistence": 0.554772,
+        "implied_pop_mae_persons": 609446.67,
+        "implied_pop_mape_pct": 1.303313,
+        "bootstrap": {
+          "n_countries": 156,
+          "n_evaluated": 156,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.261545,
+          "mae_persistence_pp": 0.471446,
+          "mae_diff_pp": -0.209901,
+          "diff_ci_low": -0.335796,
+          "diff_ci_high": -0.097438,
+          "rel_mae_vs_persistence": 0.554772,
+          "rel_mae_ci_low": 0.439004,
+          "rel_mae_ci_high": 0.72969,
+          "beats_persistence_significantly": true
+        }
+      },
+      "worst_errors": [
+        {
+          "iso3": "UKR",
+          "country_name": "Ukraine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -3.457497,
+          "y_pred_pp": -0.647259,
+          "abs_error_pp": 2.810237,
+          "signed_error_pp": 2.810237,
+          "known_shock_flags": [
+            "covid19",
+            "ukraine_war_refugees"
+          ]
+        },
+        {
+          "iso3": "CAF",
+          "country_name": "Central African Republic",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.959532,
+          "y_pred_pp": 3.029077,
+          "abs_error_pp": 2.069545,
+          "signed_error_pp": 2.069545,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "QAT",
+          "country_name": "Qatar",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.440428,
+          "y_pred_pp": 3.495235,
+          "abs_error_pp": 2.054807,
+          "signed_error_pp": 2.054807,
+          "known_shock_flags": [
+            "covid19",
+            "gulf_migration_booms"
+          ]
+        },
+        {
+          "iso3": "SGP",
+          "country_name": "Singapore",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.544114,
+          "y_pred_pp": 2.132638,
+          "abs_error_pp": 1.588525,
+          "signed_error_pp": 1.588525,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "KWT",
+          "country_name": "Kuwait",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.547926,
+          "y_pred_pp": 3.99283,
+          "abs_error_pp": 1.444904,
+          "signed_error_pp": 1.444904,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "LBN",
+          "country_name": "Lebanon",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": -1.056396,
+          "y_pred_pp": 0.226983,
+          "abs_error_pp": 1.283379,
+          "signed_error_pp": 1.283379,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "BHR",
+          "country_name": "Bahrain",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 0.651916,
+          "y_pred_pp": 1.905506,
+          "abs_error_pp": 1.253591,
+          "signed_error_pp": 1.253591,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "NPL",
+          "country_name": "Nepal",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.174584,
+          "y_pred_pp": 0.10254,
+          "abs_error_pp": 1.072043,
+          "signed_error_pp": -1.072043,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "OMN",
+          "country_name": "Oman",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 1.477841,
+          "y_pred_pp": 2.293262,
+          "abs_error_pp": 0.815421,
+          "signed_error_pp": 0.815421,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        },
+        {
+          "iso3": "PSE",
+          "country_name": "State of Palestine",
+          "origin_year": 2018,
+          "target_year": 2023,
+          "y_true_pp": 2.275013,
+          "y_pred_pp": 3.012624,
+          "abs_error_pp": 0.737611,
+          "signed_error_pp": 0.737611,
+          "known_shock_flags": [
+            "covid19"
+          ]
+        }
+      ]
+    }
+  ],
+  "conformal_by_model": {
+    "ridge_regression": {
+      "coverage_reported_as": "empirical_not_guaranteed",
+      "n_evaluated": 158,
+      "empirical_coverage_80": 0.803797,
+      "mean_width_80_pp": 0.821605,
+      "empirical_coverage_90": 0.911392,
+      "mean_width_90_pp": 1.369555
+    },
+    "random_forest_regressor": {
+      "coverage_reported_as": "empirical_not_guaranteed",
+      "n_evaluated": 158,
+      "empirical_coverage_80": 0.822785,
+      "mean_width_80_pp": 0.955899,
+      "empirical_coverage_90": 0.936709,
+      "mean_width_90_pp": 1.641185
+    },
+    "lightgbm_regressor": {
+      "coverage_reported_as": "empirical_not_guaranteed",
+      "n_evaluated": 158,
+      "empirical_coverage_80": 0.829114,
+      "mean_width_80_pp": 0.911765,
+      "empirical_coverage_90": 0.93038,
+      "mean_width_90_pp": 1.574487
+    },
+    "xgboost_regressor": {
+      "coverage_reported_as": "empirical_not_guaranteed",
+      "n_evaluated": 158,
+      "empirical_coverage_80": 0.791139,
+      "mean_width_80_pp": 0.845881,
+      "empirical_coverage_90": 0.936709,
+      "mean_width_90_pp": 1.465981
+    }
+  },
+  "derived_classification": {
+    "derived_model": {
+      "model_name": "ridge_regression",
+      "class_labels": [
+        "negative",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "n_evaluated": 158,
+      "accuracy": 0.772152,
+      "macro_f1": 0.771059,
+      "multiclass_brier_score": 0.324263,
+      "per_class_precision": {
+        "negative": 0.730769,
+        "low": 0.725,
+        "moderate": 0.777778,
+        "high": 0.829787
+      },
+      "per_class_recall": {
+        "negative": 0.826087,
+        "low": 0.644444,
+        "moderate": 0.76087,
+        "high": 0.886364
+      },
+      "confusion_matrix": [
+        [
+          19,
+          4,
+          0,
+          0
+        ],
+        [
+          7,
+          29,
+          7,
+          2
+        ],
+        [
+          0,
+          5,
+          35,
+          6
+        ],
+        [
+          0,
+          2,
+          3,
+          39
+        ]
+      ]
+    },
+    "majority_baseline": {
+      "model_name": "majority_baseline",
+      "class_labels": [
+        "negative",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "n_evaluated": 158,
+      "accuracy": 0.278481,
+      "macro_f1": 0.108911,
+      "multiclass_brier_score": 0.801909,
+      "per_class_precision": {
+        "negative": 0.0,
+        "low": 0.0,
+        "moderate": 0.0,
+        "high": 0.278481
+      },
+      "per_class_recall": {
+        "negative": 0.0,
+        "low": 0.0,
+        "moderate": 0.0,
+        "high": 1.0
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          23
+        ],
+        [
+          0,
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          46
+        ],
+        [
+          0,
+          0,
+          0,
+          44
+        ]
+      ]
+    },
+    "persistence_class_baseline": {
+      "model_name": "persistence_class_baseline",
+      "class_labels": [
+        "negative",
+        "low",
+        "moderate",
+        "high"
+      ],
+      "n_evaluated": 158,
+      "accuracy": 0.753165,
+      "macro_f1": 0.747097,
+      "multiclass_brier_score": 0.493671,
+      "per_class_precision": {
+        "negative": 0.692308,
+        "low": 0.771429,
+        "moderate": 0.75,
+        "high": 0.773585
+      },
+      "per_class_recall": {
+        "negative": 0.782609,
+        "low": 0.6,
+        "moderate": 0.717391,
+        "high": 0.931818
+      },
+      "confusion_matrix": [
+        [
+          18,
+          4,
+          0,
+          1
+        ],
+        [
+          6,
+          27,
+          10,
+          2
+        ],
+        [
+          0,
+          4,
+          33,
+          9
+        ],
+        [
+          2,
+          0,
+          1,
+          41
+        ]
+      ]
+    }
+  },
+  "spatial_audit_folds": [
+    {
+      "fold_index": 0,
+      "model_family": "ridge_regression",
+      "n_train_rows": 6991,
+      "n_eval_rows": 1745,
+      "n_eval_countries": 31,
+      "metrics": {
+        "n_evaluated": 1745,
+        "mae_pp": 0.300795,
+        "rmse_pp": 0.836957,
+        "bias_pp": -0.002032,
+        "r2": 0.659151,
+        "rel_mae_vs_persistence": 0.638975,
+        "implied_pop_mae_persons": 290920.11,
+        "implied_pop_mape_pct": 1.520284,
+        "bootstrap": {
+          "n_countries": 31,
+          "n_evaluated": 1745,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.300795,
+          "mae_persistence_pp": 0.470746,
+          "mae_diff_pp": -0.169951,
+          "diff_ci_low": -0.271371,
+          "diff_ci_high": -0.096996,
+          "rel_mae_vs_persistence": 0.638975,
+          "rel_mae_ci_low": 0.602154,
+          "rel_mae_ci_high": 0.687012,
+          "beats_persistence_significantly": true
+        }
+      }
+    },
+    {
+      "fold_index": 1,
+      "model_family": "ridge_regression",
+      "n_train_rows": 6986,
+      "n_eval_rows": 1750,
+      "n_eval_countries": 32,
+      "metrics": {
+        "n_evaluated": 1750,
+        "mae_pp": 0.308795,
+        "rmse_pp": 0.563109,
+        "bias_pp": -0.060912,
+        "r2": 0.832775,
+        "rel_mae_vs_persistence": 0.765882,
+        "implied_pop_mae_persons": 245876.01,
+        "implied_pop_mape_pct": 1.499604,
+        "bootstrap": {
+          "n_countries": 32,
+          "n_evaluated": 1750,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.308795,
+          "mae_persistence_pp": 0.403189,
+          "mae_diff_pp": -0.094394,
+          "diff_ci_low": -0.134901,
+          "diff_ci_high": -0.055248,
+          "rel_mae_vs_persistence": 0.765882,
+          "rel_mae_ci_low": 0.696432,
+          "rel_mae_ci_high": 0.843465,
+          "beats_persistence_significantly": true
+        }
+      }
+    },
+    {
+      "fold_index": 2,
+      "model_family": "ridge_regression",
+      "n_train_rows": 6988,
+      "n_eval_rows": 1748,
+      "n_eval_countries": 32,
+      "metrics": {
+        "n_evaluated": 1748,
+        "mae_pp": 0.331083,
+        "rmse_pp": 0.728281,
+        "bias_pp": 0.016429,
+        "r2": 0.713109,
+        "rel_mae_vs_persistence": 0.655705,
+        "implied_pop_mae_persons": 652522.52,
+        "implied_pop_mape_pct": 1.635728,
+        "bootstrap": {
+          "n_countries": 32,
+          "n_evaluated": 1748,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.331083,
+          "mae_persistence_pp": 0.504926,
+          "mae_diff_pp": -0.173844,
+          "diff_ci_low": -0.253987,
+          "diff_ci_high": -0.115446,
+          "rel_mae_vs_persistence": 0.655705,
+          "rel_mae_ci_low": 0.595867,
+          "rel_mae_ci_high": 0.710109,
+          "beats_persistence_significantly": true
+        }
+      }
+    },
+    {
+      "fold_index": 3,
+      "model_family": "ridge_regression",
+      "n_train_rows": 6987,
+      "n_eval_rows": 1749,
+      "n_eval_countries": 31,
+      "metrics": {
+        "n_evaluated": 1749,
+        "mae_pp": 0.312153,
+        "rmse_pp": 0.576321,
+        "bias_pp": -0.009557,
+        "r2": 0.831744,
+        "rel_mae_vs_persistence": 0.754392,
+        "implied_pop_mae_persons": 383870.07,
+        "implied_pop_mape_pct": 1.532459,
+        "bootstrap": {
+          "n_countries": 31,
+          "n_evaluated": 1749,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.312153,
+          "mae_persistence_pp": 0.413782,
+          "mae_diff_pp": -0.101628,
+          "diff_ci_low": -0.174631,
+          "diff_ci_high": -0.046375,
+          "rel_mae_vs_persistence": 0.754392,
+          "rel_mae_ci_low": 0.686823,
+          "rel_mae_ci_high": 0.853539,
+          "beats_persistence_significantly": true
+        }
+      }
+    },
+    {
+      "fold_index": 4,
+      "model_family": "ridge_regression",
+      "n_train_rows": 6992,
+      "n_eval_rows": 1744,
+      "n_eval_countries": 32,
+      "metrics": {
+        "n_evaluated": 1744,
+        "mae_pp": 0.365527,
+        "rmse_pp": 0.674497,
+        "bias_pp": 0.048682,
+        "r2": 0.775993,
+        "rel_mae_vs_persistence": 0.722739,
+        "implied_pop_mae_persons": 190926.43,
+        "implied_pop_mape_pct": 1.818642,
+        "bootstrap": {
+          "n_countries": 32,
+          "n_evaluated": 1744,
+          "n_resamples": 1000,
+          "ci_level": 0.95,
+          "random_seed": 42,
+          "mae_model_pp": 0.365527,
+          "mae_persistence_pp": 0.505752,
+          "mae_diff_pp": -0.140226,
+          "diff_ci_low": -0.198213,
+          "diff_ci_high": -0.084178,
+          "rel_mae_vs_persistence": 0.722739,
+          "rel_mae_ci_low": 0.676825,
+          "rel_mae_ci_high": 0.789967,
+          "beats_persistence_significantly": true
+        }
+      }
+    }
+  ]
+}

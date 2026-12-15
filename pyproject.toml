@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "popintel"
+version = "0.1.0"
+description = "Evidence-first global demographic analytics, cohort-component simulation, leakage-safe ML benchmarking, and claim-audited AI intelligence platform."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+# Base = data core + simulator + slim API/MCP + Gemini agent runtime (keeps Vercel < 270 MB).
+# Heavy extras ([ml], [ui], full [agent] with fastembed/openai/anthropic, [dev]) stay optional.
+# Licence policy (NFR-09): only permissive deps (MIT/BSD/Apache). PyMuPDF (AGPL) and MLflow are intentionally absent.
+dependencies = [
+  "duckdb>=2.0,<3",
+  "pandas>=3.0,<4",       # develop/test on pandas 3.x semantics only (str dtype, copy-on-write)
+  "pyarrow>=18",
+  "numpy>=2.0,<3",
+  "pandera>=0.24,<1",     # import as `import pandera.pandas as pa`
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "PyYAML>=6.0",
+  "httpx>=0.28,<1",
+  "typer>=0.15,<1",
+  "rich>=13.9",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "fastmcp>=4.2,<5",
+  "pydantic-ai-slim[google]>=2.0,<3",
+  "pypdf>=5,<8",
+]
+
+[project.optional-dependencies]
+ml = [                    # Phase 3 (scipy arrives transitively via scikit-learn)
+  "scikit-learn>=1.6,<2",
+  "lightgbm>=4.5,<5",
+  "xgboost>=2.1,<4",
+  "mapie>=1.6,<2",
+  "shap>=0.46,<1",
+]
+api = [                   # Slice 2 (fastmcp is added when the MCP phase starts)
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "fastmcp>=4.2,<5",
+]
+agent = [                 # Phase 4. Provider extras: keep only the ones you use.
+  "pydantic-ai-slim[openai,anthropic,google]>=2.0,<3",
+  "fastembed>=0.7,<1",
+  "pypdf>=5,<8",
+]
+ui = [
+  "streamlit>=1.42,<2",
+  "plotly>=6.0,<7",
+]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=0.25,<2",
+  "pytest-cov>=6.0,<8",
+  "ruff>=0.9,<1",
+  "mypy>=1.14,<3",
+  "types-PyYAML>=6.0",
+]
+all = [
+  "popintel[ml,api,agent,ui,dev]",
+]
+
+[project.scripts]
+popintel = "popintel.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["duckdb.*", "sklearn.*", "xgboost.*", "lightgbm.*", "mapie.*", "shap.*", "pandera.*", "fastembed.*", "plotly.*", "streamlit.*", "fastmcp.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: marks tests taking > 5s (deselect with -m not slow)",
+  "needs_data: requires downloaded UN WPP / World Bank datasets in data/raw/",
+  "needs_llm: requires live local Ollama or cloud LLM credentials",
+  "eval: deterministic claim-audit and hallucination benchmark suite",
+]
+
+[tool.coverage.run]
+source = ["popintel"]
+branch = true

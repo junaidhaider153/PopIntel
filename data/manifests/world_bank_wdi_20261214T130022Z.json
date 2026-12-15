@@ -1,0 +1,141 @@
+{
+  "source_id": "world_bank_wdi",
+  "publisher": "World Bank Group",
+  "release_version": "2026.12",
+  "license": "CC BY 4.0",
+  "dataset_version": "2026.12",
+  "schema_version": "1.3",
+  "ingested_at_utc": "2026-12-14T13:00:22.417419+00:00",
+  "files": [],
+  "metrics": {
+    "wall_seconds": 10.755,
+    "peak_ram_mb": 315.46,
+    "row_counts": {
+      "wb_country_metadata_valid": 217,
+      "wb_indicators": 12,
+      "wb_indicator_lineage": 2,
+      "wb_country_demographics": 165888,
+      "countries_income_group_updated": 216
+    },
+    "diagnostics": {
+      "raw_country_records_total": 296,
+      "excluded_aggregates_count": 79,
+      "skipped_unmatched_iso3_count": 1,
+      "namibia_iso2_preserved": true,
+      "hard_cutoff_year": 2023,
+      "indicator_pages_fetched": {
+        "gdp_per_capita_ppp_const": 1,
+        "gdp_growth_annual_pct": 1,
+        "urban_population_pct": 1,
+        "secondary_enrollment_gross_pct": 1,
+        "youth_literacy_rate_pct": 1,
+        "under5_mortality_per_1000": 1,
+        "maternal_mortality_per_100k": 1,
+        "health_exp_per_capita_usd": 1,
+        "labor_force_participation_pct": 1,
+        "unemployment_rate_pct": 1,
+        "wb_population_total": 1,
+        "wb_tfr": 1
+      },
+      "per_indicator_stats": {
+        "gdp_per_capita_ppp_const": {
+          "total_rows": 13824,
+          "non_null_rows": 6597,
+          "missing_rows": 7227,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "gdp_growth_annual_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 11008,
+          "missing_rows": 2816,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "urban_population_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 13824,
+          "missing_rows": 0,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "secondary_enrollment_gross_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 6162,
+          "missing_rows": 7662,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "youth_literacy_rate_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 1241,
+          "missing_rows": 12583,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "under5_mortality_per_1000": {
+          "total_rows": 13824,
+          "non_null_rows": 11665,
+          "missing_rows": 2159,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "maternal_mortality_per_100k": {
+          "total_rows": 13824,
+          "non_null_rows": 7566,
+          "missing_rows": 6258,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "health_exp_per_capita_usd": {
+          "total_rows": 13824,
+          "non_null_rows": 4537,
+          "missing_rows": 9287,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "labor_force_participation_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 6320,
+          "missing_rows": 7504,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "unemployment_rate_pct": {
+          "total_rows": 13824,
+          "non_null_rows": 6134,
+          "missing_rows": 7690,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "wb_population_total": {
+          "total_rows": 13824,
+          "non_null_rows": 13794,
+          "missing_rows": 30,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        },
+        "wb_tfr": {
+          "total_rows": 13824,
+          "non_null_rows": 13792,
+          "missing_rows": 32,
+          "dropped_non_country": 3200,
+          "dropped_out_of_range_year": 0,
+          "pages_fetched": 1
+        }
+      }
+    }
+  },
+  "notes": "World Bank WDI API v2 ingest (T4.0)."
+}

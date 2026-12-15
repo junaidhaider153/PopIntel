@@ -1,0 +1,503 @@
+/* PopIntel Shared Design System & Motion Library (obsidian #0B0B0D, charcoal #141418, sky #38BDF8) */
+
+:root {
+  --pop-obsidian: #0b0b0d;
+  --pop-charcoal: #141418;
+  --pop-accent: #38bdf8;
+  --pop-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---------------------------------------------------------------------------
+   Galaxy Starfield & Shooting Stars (preserved verbatim from code.html)
+   --------------------------------------------------------------------------- */
+
+.galaxy-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #060812;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% 20%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 82% 75%, rgba(139, 92, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(15, 23, 42, 0.75), rgba(6, 8, 18, 0.98));
+}
+
+.galaxy-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.galaxy-star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: 0.4;
+  animation: galaxy-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.shooting-star {
+  position: absolute;
+  width: var(--trail-length, 130px);
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(56, 189, 248, 0.6) 35%,
+    rgba(139, 92, 246, 0) 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+  opacity: 0;
+  transform: rotate(-35deg);
+  animation: shooting-star-fall var(--shoot-duration, 6s) linear infinite;
+  animation-delay: var(--shoot-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(125, 211, 252, 0.9);
+  transform: translateY(-50%);
+}
+
+@keyframes galaxy-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes shooting-star-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-420px, 295px, 0) rotate(-35deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Custom TFR Slider & Fluid Pyramid Bars
+   --------------------------------------------------------------------------- */
+
+input[type='range'].tfr-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #27272a;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].tfr-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #38bdf8;
+  cursor: pointer;
+  border: 2px solid #0b0b0d;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+  transition: transform 180ms var(--pop-ease), box-shadow 180ms var(--pop-ease);
+}
+
+input[type='range'].tfr-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.25);
+}
+
+.pyramid-bar {
+  transition: width 420ms var(--pop-ease), opacity 220ms ease;
+  will-change: width;
+}
+
+/* ---------------------------------------------------------------------------
+   GPU-Accelerated Landing Page Motion (Hero Stagger, Scroll Reveal, Hover, FAQ)
+   --------------------------------------------------------------------------- */
+
+@keyframes hero-fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-fade-rise 680ms var(--pop-ease) forwards;
+}
+
+.hero-stagger-1 {
+  animation-delay: 40ms;
+}
+.hero-stagger-2 {
+  animation-delay: 120ms;
+}
+.hero-stagger-3 {
+  animation-delay: 200ms;
+}
+.hero-stagger-4 {
+  animation-delay: 280ms;
+}
+.hero-stagger-5 {
+  animation-delay: 360ms;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 640ms var(--pop-ease), transform 640ms var(--pop-ease);
+  will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.card-lift {
+  transition:
+    transform 260ms var(--pop-ease),
+    box-shadow 260ms var(--pop-ease),
+    border-color 260ms var(--pop-ease);
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22);
+}
+
+.card-lift-dark {
+  transition:
+    transform 260ms var(--pop-ease),
+    box-shadow 260ms var(--pop-ease),
+    border-color 260ms var(--pop-ease);
+}
+
+.card-lift-dark:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 16px 36px -12px rgba(56, 189, 248, 0.14);
+}
+
+.cta-glow {
+  transition:
+    transform 200ms var(--pop-ease),
+    box-shadow 200ms var(--pop-ease),
+    background-color 200ms ease;
+}
+
+.cta-glow:hover {
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.35);
+}
+
+/* Smooth CSS Grid accordion for FAQ & Evidence Drawer */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms var(--pop-ease), opacity 240ms ease;
+}
+
+.accordion-body.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 260ms var(--pop-ease);
+}
+
+.faq-toggle[aria-expanded='true'] .faq-chevron {
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------------------
+   Gemini-Style /chat Workspace Motion & Typography
+   --------------------------------------------------------------------------- */
+
+.chat-sidebar {
+  width: 280px;
+  transition:
+    transform 280ms var(--pop-ease),
+    width 280ms var(--pop-ease),
+    opacity 220ms ease;
+  will-change: transform, width;
+}
+
+.chat-sidebar.is-collapsed {
+  width: 0;
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+  border-right-width: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .chat-sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: 280px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+  }
+  .chat-sidebar.is-collapsed {
+    width: 280px;
+    transform: translate3d(-105%, 0, 0);
+  }
+}
+
+@keyframes msg-fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.msg-enter {
+  animation: msg-fade-rise 340ms var(--pop-ease) forwards;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.stepper-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.08) 25%,
+    rgba(56, 189, 248, 0.22) 50%,
+    rgba(56, 189, 248, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.8s linear infinite;
+}
+
+.starter-chip {
+  transition:
+    transform 200ms var(--pop-ease),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms var(--pop-ease);
+}
+
+.starter-chip:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: rgba(56, 189, 248, 0.08);
+  box-shadow: 0 8px 22px -10px rgba(56, 189, 248, 0.35);
+}
+
+.composer-shell {
+  transition: border-color 200ms ease, box-shadow 200ms var(--pop-ease);
+}
+
+.composer-shell:focus-within {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 20px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* Safe Markdown Prose Styling */
+.md-prose {
+  color: #e4e4e7;
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+.md-prose > *:first-child {
+  margin-top: 0;
+}
+
+.md-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose p {
+  margin: 0.75rem 0;
+}
+
+.md-prose h2,
+.md-prose h3,
+.md-prose h4 {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.md-prose h2 {
+  font-size: 1.12rem;
+}
+
+.md-prose h3 {
+  font-size: 1.02rem;
+  color: #7dd3fc;
+}
+
+.md-prose h4 {
+  font-size: 0.95rem;
+}
+
+.md-prose ul,
+.md-prose ol {
+  margin: 0.6rem 0 0.85rem 1.25rem;
+  padding-left: 0.25rem;
+}
+
+.md-prose ul {
+  list-style-type: disc;
+}
+
+.md-prose ol {
+  list-style-type: decimal;
+}
+
+.md-prose li {
+  margin: 0.35rem 0;
+}
+
+.md-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.md-prose code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.84em;
+  color: #7dd3fc;
+}
+
+.md-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.md-prose th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+  text-align: left;
+  font-weight: 600;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.md-prose td {
+  padding: 0.48rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+}
+
+.md-prose blockquote {
+  border-left: 3px solid rgba(56, 189, 248, 0.55);
+  padding-left: 0.9rem;
+  color: #a1a1aa;
+  margin: 0.75rem 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: Strict Reduced-Motion Support
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-star,
+  .shooting-star,
+  .hero-stagger,
+  .msg-enter,
+  .stepper-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .shooting-star {
+    display: none !important;
+  }
+
+  .galaxy-star {
+    opacity: 0.45 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-lift,
+  .card-lift-dark,
+  .cta-glow,
+  .accordion-body,
+  .faq-chevron,
+  .pyramid-bar,
+  .chat-sidebar,
+  .starter-chip,
+  .composer-shell {
+    transition: none !important;
+  }
+}
