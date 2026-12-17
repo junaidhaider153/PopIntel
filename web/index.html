@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>PopIntel — Evidence-First Global Population Intelligence</title>
+  <link href="/static/img/icon.png" rel="icon" type="image/png" />
+  <link href="/static/img/icon.png" rel="apple-touch-icon" />
+  <meta content="/static/img/logo.png" property="og:image" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
@@ -34,27 +37,12 @@
   <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a
-        class="flex items-center gap-2.5 text-white focus:outline-none"
+        aria-label="PopIntel Home"
+        class="flex items-center transition-opacity hover:opacity-90 focus:outline-none"
         data-purpose="brand-logo"
         href="/"
       >
-        <span
-          class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400"
-        >
-          <svg
-            class="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2.2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M3 3v18h18"></path>
-            <path d="M7 16l4-4 4 4 5-6"></path>
-          </svg>
-        </span>
-        <span class="text-lg font-bold tracking-tight">PopIntel</span>
+        <img alt="PopIntel" class="h-8 w-auto" src="/static/img/logo.png" />
       </a>
 
       <nav
@@ -1136,7 +1124,13 @@
     <div class="relative z-10 mx-auto max-w-6xl px-6">
       <div class="grid gap-10 md:grid-cols-4">
         <div>
-          <span class="text-base font-bold text-white">PopIntel</span>
+          <a
+            aria-label="PopIntel Home"
+            class="inline-flex items-center transition-opacity hover:opacity-90"
+            href="/"
+          >
+            <img alt="PopIntel" class="h-8 w-auto" src="/static/img/logo.png" />
+          </a>
           <p class="mt-3 text-xs leading-relaxed text-zinc-500">
             Evidence-First Global Population Intelligence. Powered by UN WPP 2024, World Bank WDI,
             and Embedded DuckDB.

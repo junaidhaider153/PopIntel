@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="web/static/img/logo-card.png" />
+    <img src="web/static/img/logo.png" alt="PopIntel" width="320" />
+  </picture>
+</p>
+
 # PopIntel — Evidence-First Global Population Intelligence
 
 [![CI](https://github.com/junaidhaider153/PopIntel/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)

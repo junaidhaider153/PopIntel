@@ -463,6 +463,16 @@ def create_app(
         def chat_page() -> FileResponse:
             return FileResponse(chat_html, media_type="text/html; charset=utf-8")
 
+    favicon_ico = static_dir / "img" / "favicon.ico"
+    favicon_png = static_dir / "img" / "icon.png"
+    favicon_file = favicon_ico if favicon_ico.is_file() else favicon_png
+    if favicon_file.is_file():
+        favicon_media = "image/x-icon" if favicon_file.suffix.lower() == ".ico" else "image/png"
+
+        @application.get("/favicon.ico", include_in_schema=False)
+        def favicon_endpoint() -> FileResponse:
+            return FileResponse(favicon_file, media_type=favicon_media)
+
     return application
 
 

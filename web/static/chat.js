@@ -453,11 +453,10 @@
 
     // Assistant message
     wrapper.classList.add('flex', 'items-start', 'gap-3');
-    const avatar = document.createElement('div');
-    avatar.className =
-      'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400';
-    avatar.innerHTML =
-      '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 16l4-4 4 4 5-6"></path></svg>';
+    const avatar = document.createElement('img');
+    avatar.src = '/static/img/icon.png';
+    avatar.alt = 'PopIntel';
+    avatar.className = 'mt-0.5 h-8 w-8 shrink-0 rounded-lg object-cover ring-1 ring-sky-400/25';
 
     const bodyCol = document.createElement('div');
     bodyCol.className = 'min-w-0 flex-1';
@@ -496,8 +495,9 @@
     node.id = 'active-progress-stepper';
 
     node.innerHTML = `
-      <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400">
-        <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-sky-400"></span>
+      <div class="relative mt-0.5 h-8 w-8 shrink-0">
+        <img src="/static/img/icon.png" alt="PopIntel" class="h-8 w-8 rounded-lg object-cover ring-1 ring-sky-400/40" />
+        <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 animate-pulse rounded-full bg-sky-400 ring-2 ring-obsidian"></span>
       </div>
       <div class="stepper-shimmer flex-1 rounded-2xl border border-sky-400/20 bg-charcoal/90 px-4 py-3.5">
         <div class="flex flex-wrap items-center gap-3 text-xs">

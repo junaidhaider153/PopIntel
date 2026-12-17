@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>PopIntel Chat — Evidence-Grounded Demographic Intelligence</title>
+  <link href="/static/img/icon.png" rel="icon" type="image/png" />
+  <link href="/static/img/icon.png" rel="apple-touch-icon" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
@@ -48,24 +50,12 @@
           </svg>
         </button>
 
-        <a class="flex items-center gap-2.5 text-white focus:outline-none" href="/">
-          <span
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/15 text-sky-400"
-          >
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.2"
-              viewBox="0 0 24 24"
-            >
-              <path d="M3 3v18h18"></path>
-              <path d="M7 16l4-4 4 4 5-6"></path>
-            </svg>
-          </span>
-          <span class="text-base font-bold tracking-tight">PopIntel</span>
+        <a
+          aria-label="PopIntel Home"
+          class="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90 focus:outline-none"
+          href="/"
+        >
+          <img alt="PopIntel" class="h-8 w-auto" src="/static/img/logo.png" />
           <span
             class="hidden rounded-full border border-sky-400/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-300 sm:inline-block"
             >Grounded AI</span
@@ -134,22 +124,11 @@
           <div class="mx-auto max-w-3xl">
             <!-- Empty-State Greeting -->
             <section class="py-10 text-center sm:py-16" id="chat-empty-state">
-              <div
-                class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-500/15 text-sky-400 shadow-lg"
-              >
-                <svg
-                  class="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M3 3v18h18"></path>
-                  <path d="M7 16l4-4 4 4 5-6"></path>
-                </svg>
-              </div>
+              <img
+                alt="PopIntel"
+                class="mx-auto mb-5 h-14 w-14 rounded-2xl object-cover shadow-lg ring-1 ring-sky-400/25"
+                src="/static/img/icon.png"
+              />
               <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
                 Ask anything about <span class="text-sky-400">global population.</span>
               </h1>

@@ -146,6 +146,8 @@ async def test_web_multipage_routes_static_assets_and_api_coexistence(tmp_path: 
             assert "Leslie Pyramid Simulator" in home_html
             assert "/static/styles.css" in home_html
             assert "/static/landing.js" in home_html
+            assert "/static/img/logo.png" in home_html
+            assert "/static/img/icon.png" in home_html
 
             # 2. Gemini-style chatbot page (GET /chat)
             r_chat = await client.get("/chat")
@@ -156,6 +158,8 @@ async def test_web_multipage_routes_static_assets_and_api_coexistence(tmp_path: 
             assert "What is the reason India has the most population?" in chat_html
             assert "Why is Japan's population shrinking?" in chat_html
             assert "/static/chat.js" in chat_html
+            assert "/static/img/logo.png" in chat_html
+            assert "/static/img/icon.png" in chat_html
 
             # 3. Static assets (CSS + JS + reduced-motion + XSS guard + live simulator wiring)
             r_css = await client.get("/static/styles.css")
@@ -177,6 +181,22 @@ async def test_web_multipage_routes_static_assets_and_api_coexistence(tmp_path: 
             assert "renderSafeMarkdown" in r_chat_js.text
             assert "escapeHtml" in r_chat_js.text
             assert "/v1/ask" in r_chat_js.text
+            assert "/static/img/icon.png" in r_chat_js.text
+
+            # 3b. Brand assets & favicon
+            r_logo = await client.get("/static/img/logo.png")
+            assert r_logo.status_code == 200
+            assert "image/png" in r_logo.headers["content-type"]
+            assert len(r_logo.content) > 1000
+
+            r_icon = await client.get("/static/img/icon.png")
+            assert r_icon.status_code == 200
+            assert "image/png" in r_icon.headers["content-type"]
+            assert len(r_icon.content) > 1000
+
+            r_fav = await client.get("/favicon.ico")
+            assert r_fav.status_code == 200
+            assert len(r_fav.content) > 500
 
             # 4. Existing REST API & OpenAPI docs remain untouched
             r_health = await client.get("/health")
