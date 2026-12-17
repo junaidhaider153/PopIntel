@@ -17,7 +17,7 @@ from popintel.exceptions import NotReadyError
 from popintel.rag.embedder import HashingEmbedder, resolve_embedder
 from popintel.rag.indexer import RAG_EMBEDDER_META_KEY, DocumentSpec, index_documents
 from popintel.rag.retriever import HybridMethodologyRetriever
-from popintel.vercel_bootstrap import ensure_vercel_db
+from popintel.vercel_bootstrap import _resolve_target_path, ensure_vercel_db
 
 REPO_ROOT = resolve_repo_root()
 
@@ -60,20 +60,39 @@ def test_ensure_vercel_db_atomic_download_and_secret_safe_errors(
     assert len(payload_bytes) > 0
 
     def _ok_handler(request: httpx.Request) -> httpx.Response:
-        assert request.url.host == "downloads.example.test"
-        return httpx.Response(200, content=payload_bytes)
+        # Simulate GitHub Release 302 redirect to objects.githubusercontent.com
+        if request.url.host == "github.example.test":
+            return httpx.Response(
+                302,
+                headers={"location": "https://objects.example.test/assets/popintel_vercel.duckdb"},
+            )
+        assert request.url.host == "objects.example.test"
+        return httpx.Response(
+            200,
+            headers={"content-length": str(len(payload_bytes))},
+            content=payload_bytes,
+        )
 
     target = tmp_path / "downloaded" / "popintel.duckdb"
-    with httpx.Client(transport=httpx.MockTransport(_ok_handler)) as client:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Plant a stale failed download temp file to verify pre-download cleanup
+    stale_tmp = target.parent / ".popintel.duckdb.99999.1.tmp"
+    stale_tmp.write_bytes(b"stale-leftover-bytes")
+
+    with httpx.Client(
+        transport=httpx.MockTransport(_ok_handler),
+        follow_redirects=True,
+    ) as client:
         resolved = ensure_vercel_db(
             target_path=target,
-            db_url="https://downloads.example.test/releases/popintel.duckdb?token=SECRET_XYZ",
+            db_url="https://github.example.test/releases/download/v0.1.0/popintel.duckdb?token=SECRET_XYZ",
             http_client=client,
         )
 
     assert resolved == target
     assert target.is_file()
     assert target.read_bytes() == payload_bytes
+    assert not stale_tmp.exists()
     assert list(target.parent.glob("*.tmp")) == []
 
     # Verify the downloaded DuckDB opens cleanly in read-only mode.
@@ -106,6 +125,46 @@ def test_ensure_vercel_db_atomic_download_and_secret_safe_errors(
             target_path=tmp_path / "bad_scheme.duckdb",
             db_url="file:///etc/passwd",
         )
+
+
+def test_vercel_bootstrap_forces_tmp_and_reports_safe_errno_on_oserror(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Under VERCEL=1, non-/tmp paths coerce to temp dir and OSError reports errno safely."""
+    monkeypatch.setenv("VERCEL", "1")
+    coerced = _resolve_target_path(Path("data/processed/popintel.duckdb"))
+    assert coerced.name == "popintel.duckdb"
+    assert "data" not in coerced.parts
+
+    # Simulate an OSError(errno=30, Read-only file system) during atomic swap
+    def _ok_bytes(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=b"duckdb-test-bytes")
+
+    def _raise_erofs(_src: object, _dst: object) -> None:
+        raise OSError(30, "Read-only file system")
+
+    monkeypatch.setattr("popintel.vercel_bootstrap.os.replace", _raise_erofs)
+    target = tmp_path / "erofs_test.duckdb"
+    with (
+        httpx.Client(transport=httpx.MockTransport(_ok_bytes)) as client,
+        pytest.raises(NotReadyError) as exc_info,
+    ):
+        ensure_vercel_db(
+            target_path=target,
+            db_url="https://example.test/db.duckdb?token=TOP_SECRET_42",
+            http_client=client,
+        )
+
+    assert "errno=30" in exc_info.value.message
+    assert exc_info.value.details.get("errno") == 30
+    assert "TOP_SECRET_42" not in exc_info.value.message
+    assert "TOP_SECRET_42" not in json.dumps(exc_info.value.details)
+    stderr_out = capsys.readouterr().err
+    assert "errno=30" in stderr_out
+    assert "TOP_SECRET_42" not in stderr_out
+    assert list(tmp_path.glob("*.tmp")) == []
 
 
 def test_ensure_vercel_db_zero_config_sample_fallback_and_concurrency(
