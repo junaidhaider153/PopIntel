@@ -1,20 +1,26 @@
-"""Build a lean, read-only, compacted DuckDB (< 150 MB) for Vercel serverless deployments.
+"""Build a lean, read-only, compacted DuckDB (< 30 MB) for Vercel serverless deployments.
 
 Reads a full ``data/processed/popintel.duckdb`` (~1.15 GB with read-write ART indexes and
 projected 2024-2100 single-age cohort rows) and exports a fresh, compacted OLAP DuckDB
-file (``data/processed/popintel_vercel.duckdb``, git-ignored) with:
+file (``data/processed/popintel_vercel.duckdb``, git-ignored) that fits comfortably inside
+Vercel's ~56 MB free ``/tmp`` ceiling (~24.5 MB final size, leaving >30 MB headroom):
 
 - 100% of ``countries`` (all 200 sovereign countries / 237 entities)
 - 100% of ``indicators`` (all 29 indicators) & ``indicator_lineage``
 - 100% of ``country_demographics`` across 1950-2100 (UN WPP 2024 + World Bank WDI)
-- Historical ``country_age_sex_cohorts`` across ``[cohort_start_year, cohort_end_year]``
-  (default 1950-2023, dropping the 3.69M unused 2024-2100 projected single-age rows while
-  retaining every historical year needed by ``/v1/countries/{iso3}``, ``/v1/compare``,
-  ``/v1/simulate/cohort`` from 2023->2100, and ``/v1/ml/twins``)
-- 100% of ``model_registry``, ``model_predictions``, ``documents``, ``document_chunks``,
-  ``schema_meta``, ``data_sources``, ``forecast_results``, and ``v_ml_observed_panel``
-- Zero dead/uncompacted pages and zero read-write ART index bloat (sorted row groups use
-  DuckDB min-max zone maps for fast read-only queries in ~64 MB vs. 1,152 MB).
+- Full single-age (0-100, M/F) ``country_age_sex_cohorts`` across ``[1960, 2023]``:
+  - Retains full ``DOUBLE`` precision ``population``, ``asfr_per_1000``, and
+    ``survival_ratio`` at ``schedule_year`` (default ``2023``) for exact ``2023 -> 2100``
+    Leslie cohort simulations & momentum decompositions.
+  - Keeps rounded single-age ``population`` across ``1960-2022`` so every historical
+    country pyramid, ``/v1/compare``, and ``/v1/ml/twins`` match the full DB across all
+    200 countries, while nulling pre-2023 ``asfr_per_1000`` / ``survival_ratio`` (28.5 MB)
+    and unused cohort-level ``net_migrants`` (14.5 MB).
+- Re-embeds ``document_chunks`` with deterministic ``HashingEmbedder`` (384-dim) and sets
+  ``schema_meta.rag_embedder_name = 'hashing_embedder_384'`` so Vercel runs hybrid BM25 +
+  vector RRF cleanly without FastEmbed/ONNX.
+- 100% of ``model_registry``, ``model_predictions``, ``documents``, ``schema_meta``,
+  ``data_sources``, ``forecast_results``, and ``v_ml_observed_panel``.
 
 Usage:
     .venv/Scripts/python.exe scripts/build_vercel_db.py
@@ -31,6 +37,9 @@ from pathlib import Path
 from typing import Literal
 
 import duckdb
+
+from popintel.rag.embedder import HashingEmbedder
+from popintel.rag.indexer import RAG_EMBEDDER_META_KEY
 
 BYTES_PER_MIB = 1_048_576
 DEFAULT_SOURCE = Path("data/processed/popintel.duckdb")
@@ -109,21 +118,52 @@ def _cleanup_tmp(tmp_path: Path) -> None:
         Path(f"{tmp_path}.wal").unlink(missing_ok=True)
 
 
+def _reindex_chunks_with_hashing_embedder(conn: duckdb.DuckDBPyConnection) -> int:
+    """Replace FastEmbed vectors with deterministic HashingEmbedder vectors for serverless RAG."""
+    rows = conn.execute(
+        "SELECT chunk_id, chunk_text FROM document_chunks ORDER BY chunk_id"
+    ).fetchall()
+    if not rows:
+        return 0
+
+    embedder = HashingEmbedder(dim=384)
+    texts = [str(r[1]) for r in rows]
+    vectors = embedder.embed_documents(texts)
+    for (chunk_id, _), vec in zip(rows, vectors, strict=True):
+        conn.execute(
+            "UPDATE document_chunks SET embedding = ? WHERE chunk_id = ?",
+            [[float(x) for x in vec.tolist()], str(chunk_id)],
+        )
+
+    conn.execute("DELETE FROM schema_meta WHERE key = ?", [RAG_EMBEDDER_META_KEY])
+    conn.execute(
+        "INSERT INTO schema_meta (key, value) VALUES (?, ?)",
+        [RAG_EMBEDDER_META_KEY, embedder.name],
+    )
+    return len(rows)
+
+
 def build_vercel_db(
     source_path: Path = DEFAULT_SOURCE,
     output_path: Path = DEFAULT_OUTPUT,
     *,
-    cohort_start_year: int = 1950,
+    cohort_start_year: int = 1960,
     cohort_end_year: int = 2023,
+    schedule_year: int = 2023,
     compression: CompressionMode = "auto",
-    max_size_mb: float = 150.0,
+    max_size_mb: float = 30.0,
 ) -> Path:
-    """Export a lean, compacted, read-only DuckDB suitable for Vercel's 500 MB /tmp limit."""
+    """Export a lean (< 30 MB), compacted, read-only DuckDB for Vercel's /tmp ceiling."""
     if not source_path.is_file():
         raise FileNotFoundError(f"Source DuckDB not found: {source_path}")
     if cohort_start_year > cohort_end_year or cohort_end_year > 2023:
         raise ValueError(
             f"Invalid cohort year window [{cohort_start_year}, {cohort_end_year}] (must be <= 2023)"
+        )
+    if not (cohort_start_year <= schedule_year <= cohort_end_year):
+        raise ValueError(
+            f"schedule_year={schedule_year} must fall within "
+            f"[{cohort_start_year}, {cohort_end_year}]"
         )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -140,16 +180,39 @@ def build_vercel_db(
         for tbl, order_clause in _FULL_TABLES_SORTED:
             conn.execute(f"CREATE TABLE {tbl} AS SELECT * FROM src_db.{tbl} {order_clause}")
 
+        # Keep full DOUBLE precision schedules (asfr_per_1000, survival_ratio) for schedule_year
+        # (2023) while stripping 28.5 MB of pre-2023 schedules and 14.5 MB of unused cohort
+        # net_migrants. Every historical year 1960-2023 keeps full single-age M/F populations.
         conn.execute(
             """
             CREATE TABLE country_age_sex_cohorts AS
-            SELECT *
+            SELECT
+                iso3,
+                year,
+                age_year,
+                sex,
+                CAST(
+                    CASE WHEN year = ? THEN population ELSE ROUND(population) END AS DOUBLE
+                ) AS population,
+                CASE WHEN year = ? THEN asfr_per_1000 ELSE NULL END AS asfr_per_1000,
+                CASE WHEN year = ? THEN survival_ratio ELSE NULL END AS survival_ratio,
+                CAST(NULL AS DOUBLE) AS net_migrants,
+                observation_type,
+                variant,
+                source_id
             FROM src_db.country_age_sex_cohorts
             WHERE year BETWEEN ? AND ?
             ORDER BY iso3, year, sex, age_year
             """,
-            [int(cohort_start_year), int(cohort_end_year)],
+            [
+                int(schedule_year),
+                int(schedule_year),
+                int(schedule_year),
+                int(cohort_start_year),
+                int(cohort_end_year),
+            ],
         )
+        _reindex_chunks_with_hashing_embedder(conn)
         conn.execute(_ML_OBSERVED_VIEW_SQL)
         conn.execute("DETACH src_db")
         conn.execute("CHECKPOINT")
@@ -160,32 +223,60 @@ def build_vercel_db(
     else:
         conn.close()
 
-    size_mb = tmp_path.stat().st_size / BYTES_PER_MIB
-    if size_mb > max_size_mb:
+    # Re-export cleanly into a final fresh DuckDB file so UPDATE on document_chunks leaves
+    # zero dead pages on disk.
+    clean_tmp = output_path.with_suffix(f".{os.getpid()}.clean.tmp.duckdb")
+    _cleanup_tmp(clean_tmp)
+    c2 = duckdb.connect(str(clean_tmp))
+    try:
+        if compression == "zstd":
+            c2.execute("SET force_compression = 'zstd'")
+        c2.execute(f"ATTACH '{tmp_path.resolve().as_posix()}' AS stage_db (READ_ONLY)")
+        for tbl, order_clause in (
+            *_FULL_TABLES_SORTED,
+            ("country_age_sex_cohorts", "ORDER BY iso3, year, sex, age_year"),
+        ):
+            c2.execute(f"CREATE TABLE {tbl} AS SELECT * FROM stage_db.{tbl} {order_clause}")
+        c2.execute(_ML_OBSERVED_VIEW_SQL)
+        c2.execute("DETACH stage_db")
+        c2.execute("CHECKPOINT")
+    except Exception:
+        c2.close()
         _cleanup_tmp(tmp_path)
+        _cleanup_tmp(clean_tmp)
+        raise
+    else:
+        c2.close()
+        _cleanup_tmp(tmp_path)
+
+    size_mb = clean_tmp.stat().st_size / BYTES_PER_MIB
+    if size_mb > max_size_mb:
+        _cleanup_tmp(clean_tmp)
         raise RuntimeError(
             f"Built Vercel DB is {size_mb:.2f} MB, exceeding max_size_mb={max_size_mb:.2f} MB."
         )
 
-    os.replace(tmp_path, output_path)
+    os.replace(clean_tmp, output_path)
     elapsed = time.perf_counter() - t0
     src_mb = source_path.stat().st_size / BYTES_PER_MIB
     print(
         f"Built {output_path.as_posix()} ({size_mb:.2f} MB from {src_mb:.2f} MB; "
         f"{src_mb / size_mb:.1f}x reduction, compression={compression}, "
-        f"cohorts={cohort_start_year}..{cohort_end_year}) in {elapsed:.2f}s"
+        f"cohorts={cohort_start_year}..{cohort_end_year}, schedule_year={schedule_year}) "
+        f"in {elapsed:.2f}s"
     )
     return output_path
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build lean <150 MB DuckDB for Vercel /tmp.")
+    parser = argparse.ArgumentParser(description="Build lean <30 MB DuckDB for Vercel /tmp.")
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--cohort-start-year", type=int, default=1950)
+    parser.add_argument("--cohort-start-year", type=int, default=1960)
     parser.add_argument("--cohort-end-year", type=int, default=2023)
+    parser.add_argument("--schedule-year", type=int, default=2023)
     parser.add_argument("--compression", choices=("auto", "zstd"), default="auto")
-    parser.add_argument("--max-size-mb", type=float, default=150.0)
+    parser.add_argument("--max-size-mb", type=float, default=30.0)
     args = parser.parse_args(argv)
 
     print(
@@ -200,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         output_path=args.output,
         cohort_start_year=args.cohort_start_year,
         cohort_end_year=args.cohort_end_year,
+        schedule_year=args.schedule_year,
         compression=args.compression,
         max_size_mb=args.max_size_mb,
     )

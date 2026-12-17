@@ -18,6 +18,7 @@ via three deterministic paths:
 from __future__ import annotations
 
 import contextlib
+import errno
 import os
 import shutil
 import sys
@@ -337,8 +338,19 @@ def ensure_vercel_db(
         eff_url = (
             db_url.strip() if db_url is not None else os.environ.get("POPINTEL_DB_URL", "").strip()
         )
-        if eff_url:
-            return _download_db_atomically(eff_url, dest, http_client=http_client)
-
         root = repo_root if repo_root is not None else resolve_repo_root()
+        if eff_url:
+            try:
+                return _download_db_atomically(eff_url, dest, http_client=http_client)
+            except NotReadyError as exc:
+                if exc.details.get("errno") == errno.ENOSPC:
+                    _sweep_stale_tmp_files(dest.parent)
+                    _log_bootstrap_stderr(
+                        "Remote DB download hit ENOSPC (errno=28) in "
+                        f"{dest.parent.as_posix()}; falling back to bundled 15-country "
+                        "sample Parquet database."
+                    )
+                    return _build_sample_db_atomically(dest, repo_root=root)
+                raise
+
         return _build_sample_db_atomically(dest, repo_root=root)

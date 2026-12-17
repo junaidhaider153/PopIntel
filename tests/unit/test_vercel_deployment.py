@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import importlib.util
 import json
 import threading
@@ -165,6 +166,44 @@ def test_vercel_bootstrap_forces_tmp_and_reports_safe_errno_on_oserror(
     assert "errno=30" in stderr_out
     assert "TOP_SECRET_42" not in stderr_out
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_vercel_bootstrap_enospc_falls_back_to_sample_parquet(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """When POPINTEL_DB_URL streaming hits errno=28 (ENOSPC), fall back cleanly to sample DB."""
+    monkeypatch.delenv("VERCEL", raising=False)
+
+    def _raise_enospc(_request: httpx.Request) -> httpx.Response:
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    target = tmp_path / "enospc_fallback.duckdb"
+    with httpx.Client(transport=httpx.MockTransport(_raise_enospc)) as client:
+        resolved = ensure_vercel_db(
+            target_path=target,
+            db_url="https://example.test/huge.duckdb?token=HIDDEN_TOKEN_777",
+            repo_root=REPO_ROOT,
+            http_client=client,
+        )
+
+    assert resolved == target
+    assert target.is_file() and target.stat().st_size > 0
+    assert list(tmp_path.glob("*.tmp")) == []
+
+    stderr_out = capsys.readouterr().err
+    assert "ENOSPC" in stderr_out
+    assert "HIDDEN_TOKEN_777" not in stderr_out
+
+    with PopIntelStore(target, read_only=True) as store:
+        n_sov = int(
+            store.execute(
+                "SELECT COUNT(*) FROM countries WHERE is_sovereign_entity = TRUE"
+            ).fetchone()[0]  # type: ignore[index]
+        )
+        assert n_sov == 15
+        assert store.get_schema_meta().get("ingest_mode") == "sample"
 
 
 def test_ensure_vercel_db_zero_config_sample_fallback_and_concurrency(
